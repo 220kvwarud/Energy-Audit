@@ -38,6 +38,50 @@ canvas{width:100%;height:320px;border:1px solid var(--line);border-radius:8px;ba
 textarea{min-height:110px;font:12px/1.4 monospace}
 @media(max-width:760px){.two,.f2{grid-template-columns:1fr}.row3{grid-template-columns:1fr}}
 @media print{@page{size:A4 landscape;margin:8mm}:root{padding:0}body{background:#fff;color:#000}header{background:#fff;color:#000;border-bottom:2px solid #000}.noprint{display:none!important}.view{display:none!important}.view.on{display:block!important}.card{border:0;padding:4px}.tw{overflow:visible;border:0}.rep{min-width:0;font-size:8px}th,td{padding:3px 2px;white-space:normal}tr[data-e="0"]{display:none}}
+
+/* ===== Warud Energy Audit: professional responsive interface ===== */
+:root{--bg:#f3f6fb;--card:#ffffff;--ink:#172b45;--mut:#64748b;--line:#dce4ee;--navy:#102c4d;--blue:#1769aa;--pale:#edf4fb;--imp:#eaf3ff;--exp:#eaf8ef;--bad:#b42318;--warn:#fff5d9}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:linear-gradient(180deg,#eaf1f8 0,#f5f7fb 230px);color:var(--ink);font-size:14px}
+header{position:relative;overflow:hidden;padding:23px clamp(16px,3vw,38px);background:linear-gradient(115deg,#102b49 0%,#164c78 58%,#1976a9 100%);box-shadow:0 5px 18px #163b5c22}
+header:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #ffffff20;border-radius:50%;right:5%;top:-150px;box-shadow:0 0 0 25px #ffffff08,0 0 0 55px #ffffff06}
+header h1{position:relative;z-index:1;font-size:clamp(19px,2.2vw,27px);font-weight:750;letter-spacing:.1px}
+header p{position:relative;z-index:1;font-size:12px;letter-spacing:.35px;margin-top:6px;color:#d9e9f7}
+main{max-width:1500px;padding:18px clamp(10px,2vw,24px) 34px}
+.card{background:var(--card);border:1px solid #dfe7f0;border-radius:15px;padding:18px;margin-bottom:15px;box-shadow:0 4px 16px #193b5b0a}
+h2{font-size:17px;font-weight:750;color:#173d61;letter-spacing:.1px;margin-bottom:5px}
+h3{color:#214766}
+.sub{font-size:12px;line-height:1.55;color:#718197}
+/* audit context / quick details strip */
+main>section.card.bar{display:grid;grid-template-columns:repeat(6,minmax(125px,1fr)) minmax(110px,auto);align-items:end;gap:11px;padding:15px 17px;border-top:3px solid #287bb5}
+label{font-size:10px;font-weight:750;color:#647b91;letter-spacing:.55px;gap:6px}
+input,select,textarea{border:1px solid #cfdbe8;border-radius:9px;background:#fbfdff;padding:10px 11px;min-height:39px;color:#19344e;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#3185c2;box-shadow:0 0 0 3px #3185c21c;background:#fff}
+input[readonly]{background:#f0f4f8;color:#50657a}
+button{border:1px solid #cbd8e5;border-radius:9px;padding:9px 14px;background:#fff;color:#23435f;min-height:38px;transition:transform .12s,box-shadow .12s,background .12s}
+button:hover{background:#f2f7fc;box-shadow:0 3px 9px #183b5b14}
+button:active{transform:translateY(1px)}button.p{background:linear-gradient(135deg,#1769aa,#2583bd);border-color:#1769aa;color:#fff;box-shadow:0 3px 8px #1769aa25}button.p:hover{background:#125b95}
+button.d{border-color:#f1c9c6;background:#fff8f7}
+.tabs{position:sticky;top:0;z-index:20;padding:8px;margin:0 0 14px;background:#ffffffed;backdrop-filter:blur(12px);border:1px solid #dce5ee;border-radius:13px;box-shadow:0 4px 14px #183b5b0b;gap:7px}
+.tabs button{border:1px solid transparent;background:transparent;color:#526b83;padding:9px 15px;border-radius:9px;font-size:12px}
+.tabs button.on{background:#153f65;color:white;border-color:#153f65;box-shadow:0 3px 8px #153f6525}
+.view{animation:warudFade .18s ease-out}@keyframes warudFade{from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:none}}
+.two{gap:14px}.f2{gap:11px}.side{border:1px solid #dce6ef;border-radius:13px;padding:15px;box-shadow:inset 0 1px #ffffff80}.side.i{background:linear-gradient(145deg,#f0f6ff,#e8f2ff);border-color:#d4e4f6}.side.e{background:linear-gradient(145deg,#f0faf3,#e7f6ec);border-color:#d2ead9}.side h3{font-size:14px;font-weight:800;margin-bottom:13px;color:#204b70}.side.e h3{color:#236342}
+.pv{border-top:1px solid #cddbe8;margin-top:12px;padding-top:10px;font-size:12px;color:#526b83;line-height:1.8}
+.acts{gap:9px;margin-top:14px}.stats{grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}
+.stat{border:1px solid #e0e9f2;border-radius:12px;padding:13px 14px;background:linear-gradient(145deg,#f5f9fd,#edf4fa);min-height:76px}
+.stat small{font-size:10px;text-transform:uppercase;letter-spacing:.5px;font-weight:750;color:#667f96}.stat b{display:block;margin-top:5px;font-size:20px;color:#173f62;font-weight:800}
+.tw{border:1px solid #dce5ee;border-radius:11px;background:#fff;overflow:auto}
+table{font-size:12px}th,td{padding:9px 10px;border-color:#e5ebf1}th{background:#edf3f8;color:#36536d;font-size:10px;font-weight:800;letter-spacing:.25px;text-transform:uppercase}th.i{background:#e6f0fc;color:#22547f}th.e{background:#e6f5eb;color:#286344}tbody tr:nth-child(even){background:#fafcfe}tbody tr:hover{background:#f2f7fc}
+.flag{border:1px solid #f0d99a;background:#fff8e6;color:#76520b;border-radius:10px;padding:10px 12px}
+canvas{height:340px;border:1px solid #dce5ee;border-radius:12px;padding:8px}
+.row3{gap:10px}.row3 input,.row3 select{min-height:40px}
+textarea{font-family:ui-monospace,Consolas,monospace}
+#st{font-size:11px;font-weight:700}
+@media(max-width:1000px){main>section.card.bar{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){header{padding:18px 15px}main{padding:10px 9px 25px}main>section.card.bar{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:12px}.card{padding:13px;border-radius:12px}.tabs{top:0;overflow-x:auto;flex-wrap:nowrap;padding:6px}.tabs button{padding:9px 12px;flex:0 0 auto}.two,.f2{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{padding:10px;min-height:68px}.stat b{font-size:17px}.acts button{flex:1 1 100%}table{font-size:11px}th,td{padding:8px 7px}canvas{height:260px}}
+@media(max-width:380px){main>section.card.bar{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+@media print{body{background:#fff}header{box-shadow:none}main{max-width:none;padding:0}.card{box-shadow:none;border-radius:0} .tabs{display:none!important}}
+
 </style></head><body>
 <header><h1>220 kV Warud (Benoda) Substation – Daily Energy Audit</h1><p>MSETCL · EHV Trans (O&amp;M) Division, Amravati</p></header>
 <main>
@@ -119,11 +163,11 @@ textarea{min-height:110px;font:12px/1.4 monospace}
  <div class="card"><h2>Google Sheets Cloud Database</h2>
   <p class="sub">Connect this software to a Google Apps Script Web App. Daily audits, bay master and employee master are stored centrally in Google Sheets. Connect once on each computer; the master lists will then synchronise automatically. Entries remain until explicitly deleted.</p>
   <div class="f2">
-   <label>Google Apps Script Web App URL<input id="cloudUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec"></label>
+   <label>Google Apps Script Web App URL<input id="cloudUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off"></label>
    <label>Shared access key<input id="cloudKey" type="password" placeholder="Enter the same key configured in Apps Script"></label>
   </div>
   <div class="acts"><button class="p" data-act="cloudConnect">Connect &amp; Sync All Data</button><button data-act="cloudSettings">Save Bay &amp; Employee Master to Cloud</button></div>
-  <div class="flag" id="cloudStatus">Not connected. Configure the Web App URL and access key after deploying the Google Apps Script.</div>
+  <div class="flag" id="cloudStatus">Not connected. Configure the Web App URL and access key after deploying the Google Apps Script.</div><p class="sub" id="cloudLockNote">The Web App URL will be locked on this browser after the first successful connection. It will not be editable accidentally.</p>
  </div>
  <div class="card"><h2>Backup</h2><p class="sub">Show backup, copy the text and keep it safe. To restore (or move data from your old file), paste the backup text and tap Restore.</p>
   <textarea id="bk" placeholder="Backup text"></textarea><div class="acts"><button data-act="backup">Show backup</button><button class="p" data-act="restore">Restore from text</button></div></div>
@@ -184,7 +228,7 @@ function renderReport(){var c=cur(),ent=bays.filter(function(b){return c[b.id]})
  $("rstats").innerHTML=[["Total import",F(ti)+" "+u],["Total export",F(te)+" "+u],["Assessed energy",F(ta)+" "+u],["Net (import − export)",F(ti-te)+" "+u],["Bays entered",ent.length+" / "+bays.length]].map(function(x){return'<div class="stat"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>'}).join("");
  if(ent.length<bays.length)flags.unshift((bays.length-ent.length)+" bay(s) not entered yet.");
  $("flags").innerHTML=flags.map(function(f){return'<div class="flag">⚠ '+E(f)+'</div>'}).join("");renderDailyReplacements()}
-function renderLoss(){var c=cur(),T=function(t){return bays.filter(function(b){return b.type===t})},S=function(l,p){return l.reduce(function(a,b){return a+(c[b.id]?side(c[b.id],p).tot:0)},0)};
+function renderLoss(){var c=cur(),T=function(t){return bays.filter(function(b){return b.type===t})},S=function(l,p){return l.reduce(function(a,b){return a+(c[b.id]?sideForBay(c[b.id],b,p,D()).tot:0)},0)};
  var L220=T(TYPES[0]),L132=T(TYPES[1]),IH=T(TYPES[2]),IL=T(TYPES[3]),PH=T(TYPES[4]),PL=T(TYPES[5]),I33=T(TYPES[6]),F33=T(TYPES[7]),rows=[];
  if(L220.length)rows.push(["220kV bus",S(L220,"i"),S(L220,"e")+S(IH,"i")]);
  [1,2].forEach(function(n){var re=new RegExp("ICT\\s*"+n+"\\b","i"),h=IH.filter(function(b){return re.test(b.name)}),l=IL.filter(function(b){return re.test(b.name)});if(h.length&&l.length)rows.push(["ICT "+n,S(h,"i"),S(l,"e")])});
@@ -218,7 +262,7 @@ function renderMonthly(){var month=$("auditMonth").value||D().slice(0,7),m=month
  var replacements=[];m.rows.forEach(function(r){(r.replacements||[]).forEach(function(x){replacements.push([r.bay.name,x.when,x.oldSerial,x.newSerial,x.oldI,x.newI,x.oldE,x.newE,x.oldIMF,x.newIMF,x.oldEMF,x.newEMF])})});
  $("monthlyMeterChanges").innerHTML=replacements.map(function(x){return '<tr>'+x.map(function(v){return '<td>'+E(v)+'</td>'}).join('')+'</tr>'}).join('')||'<tr><td colspan="12" class="l mut">No meter replacement recorded for this month.</td></tr>';
  var c={};m.rows.forEach(function(r){var i=r.i,e=r.e;c[r.bay.id]={ip:0,ic:i.total,imf:1,ida:0,ep:0,ec:e.total,emf:1,eda:0}});$("monthlyLossBody").innerHTML=lossRowsFor(c).map(function(r){var d=r[1]-r[2];return'<tr><td class="l">'+r[0]+'</td><td>'+F(r[1])+'</td><td>'+F(r[2])+'</td><td>'+F(d)+'</td><td>'+(r[1]?F(d/r[1]*100)+"%":"—")+'</td></tr>'}).join("");drawTrend(month,m.audits);}
-function drawTrend(month,audits){var cv=$("trendCanvas");if(!cv)return;var ctx=cv.getContext("2d"),w=cv.width,h=cv.height;ctx.clearRect(0,0,w,h);ctx.font="13px Arial";if(!audits.length){ctx.fillText("No saved daily audits for this month",20,35);return}var vals=audits.map(function(a){var im=0,ex=0;Object.keys(a.readings||{}).forEach(function(k){im+=side(a.readings[k],"i").tot;ex+=side(a.readings[k],"e").tot});return{d:a.date.slice(8),i:im,e:ex}}),max=Math.max(1,...vals.map(function(v){return Math.max(v.i,v.e)})),L=65,R=25,T=25,B=48,pw=w-L-R,ph=h-T-B;ctx.strokeStyle="#9aa9b7";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(L,T);ctx.lineTo(L,T+ph);ctx.lineTo(w-R,T+ph);ctx.stroke();for(var j=0;j<=4;j++){var y=T+ph-j*ph/4;ctx.fillStyle="#607386";ctx.fillText(F(max*j/4),4,y+4);ctx.strokeStyle="#e1e7ed";ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(w-R,y);ctx.stroke()}function line(key,color){ctx.strokeStyle=color;ctx.lineWidth=3;ctx.beginPath();vals.forEach(function(v,i){var x=L+(vals.length===1?pw/2:i*pw/(vals.length-1)),y=T+ph-v[key]/max*ph;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.stroke();ctx.fillStyle=color;vals.forEach(function(v,i){var x=L+(vals.length===1?pw/2:i*pw/(vals.length-1)),y=T+ph-v[key]/max*ph;ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill()})}line("i","#24618f");line("e","#23834d");ctx.fillStyle="#607386";vals.forEach(function(v,i){var x=L+(vals.length===1?pw/2:i*pw/(vals.length-1));ctx.fillText(v.d,x-8,h-18)});ctx.fillStyle="#24618f";ctx.fillText("Import",w-150,18);ctx.fillStyle="#23834d";ctx.fillText("Export",w-80,18)}
+function drawTrend(month,audits){var cv=$("trendCanvas");if(!cv)return;var ctx=cv.getContext("2d"),w=cv.width,h=cv.height;ctx.clearRect(0,0,w,h);ctx.font="13px Arial";if(!audits.length){ctx.fillText("No saved daily audits for this month",20,35);return}var vals=audits.map(function(a){var im=0,ex=0;Object.keys(a.readings||{}).forEach(function(k){var bb=bays.filter(function(x){return x.id===k})[0],rr=a.readings[k];im+=(bb?sideForBay(rr,bb,"i",a.date).tot:side(rr,"i").tot);ex+=(bb?sideForBay(rr,bb,"e",a.date).tot:side(rr,"e").tot)});return{d:a.date.slice(8),i:im,e:ex}}),max=Math.max(1,...vals.map(function(v){return Math.max(v.i,v.e)})),L=65,R=25,T=25,B=48,pw=w-L-R,ph=h-T-B;ctx.strokeStyle="#9aa9b7";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(L,T);ctx.lineTo(L,T+ph);ctx.lineTo(w-R,T+ph);ctx.stroke();for(var j=0;j<=4;j++){var y=T+ph-j*ph/4;ctx.fillStyle="#607386";ctx.fillText(F(max*j/4),4,y+4);ctx.strokeStyle="#e1e7ed";ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(w-R,y);ctx.stroke()}function line(key,color){ctx.strokeStyle=color;ctx.lineWidth=3;ctx.beginPath();vals.forEach(function(v,i){var x=L+(vals.length===1?pw/2:i*pw/(vals.length-1)),y=T+ph-v[key]/max*ph;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.stroke();ctx.fillStyle=color;vals.forEach(function(v,i){var x=L+(vals.length===1?pw/2:i*pw/(vals.length-1)),y=T+ph-v[key]/max*ph;ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill()})}line("i","#24618f");line("e","#23834d");ctx.fillStyle="#607386";vals.forEach(function(v,i){var x=L+(vals.length===1?pw/2:i*pw/(vals.length-1));ctx.fillText(v.d,x-8,h-18)});ctx.fillStyle="#24618f";ctx.fillText("Import",w-150,18);ctx.fillStyle="#23834d";ctx.fillText("Export",w-80,18)}
 function printComplete(){show("report");document.body.classList.add("print-combined");renderAll();window.print();setTimeout(function(){document.body.classList.remove("print-combined")},700)}
 function exportExcel(tables,filename,title){var html='<html><head><meta charset="UTF-8"></head><body><h2>'+E(title)+'</h2>'+tables.map(function(x){return'<h3>'+E(x[0])+'</h3>'+x[1].outerHTML}).join("")+'</body></html>',blob=new Blob([html],{type:"application/vnd.ms-excel;charset=utf-8;"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;a.click();setTimeout(function(){URL.revokeObjectURL(url)},1000)}
 function excelComplete(){renderAll();exportExcel([["Audit report",document.querySelector("#v-report table.rep")],["Meter replacement readings",document.querySelector("#v-report #dailyReplacementCard table")],["Loss calculation",document.querySelector("#v-loss table")]],"Warud_Complete_Audit_Report_"+D()+".xls","220 kV Warud – Complete Daily Energy Audit & Loss Report")}
@@ -226,8 +270,11 @@ function monthlyExcel(){renderMonthly();exportExcel([["Monthly energy statement"
 
 /* Google Sheets cloud sync */
 function cloudReady(){return !!(ST("warudEA_cloudUrl","")&&ST("warudEA_cloudKey",""))}
+function cloudUrlLocked(){return !!ST("warudEA_cloudUrlLocked",false)&&!!ST("warudEA_cloudUrl","")}
+function applyCloudUrlLock(){var input=$("cloudUrl"),note=$("cloudLockNote");if(!input)return;var locked=cloudUrlLocked();input.readOnly=locked;input.setAttribute("aria-readonly",locked?"true":"false");input.style.background=locked?"#eef2f7":"";input.title=locked?"This Google Apps Script URL is locked on this browser.":"URL will lock after successful connection.";if(note)note.textContent=locked?"<LOCKED> Google Sheets URL is saved on this browser and cannot be edited here. Use the same browser profile to retain this connection.":"The Web App URL will be locked on this browser after the first successful connection. It will not be editable accidentally."}
+function lockCloudUrl(url){if(url){SV("warudEA_cloudUrl",url);SV("warudEA_cloudUrlLocked",true)}applyCloudUrlLock()}
 function cloudSetStatus(t,isBad){var el=$("cloudStatus");if(el){el.textContent=t;el.style.color=isBad?"var(--bad)":""}}
-function cloudConfig(){var url=$("cloudUrl")?$("cloudUrl").value.trim():ST("warudEA_cloudUrl",""),key=$("cloudKey")?$("cloudKey").value.trim():ST("warudEA_cloudKey","");return{url:url,key:key}}
+function cloudConfig(){var url=cloudUrlLocked()?ST("warudEA_cloudUrl",""):($("cloudUrl")?$("cloudUrl").value.trim():ST("warudEA_cloudUrl","")),key=$("cloudKey")?$("cloudKey").value.trim():ST("warudEA_cloudKey","");return{url:url,key:key}}
 function cloudJsonp(action){
  var c=cloudConfig();if(!c.url||!c.key)return Promise.reject(new Error("Enter the Web App URL and shared access key in Setup."));
  return new Promise(function(resolve,reject){
@@ -260,13 +307,13 @@ function cloudSaveDaily(snap,silent,eventBayId){
 }
 function cloudSaveSettings(){
  var c=cloudConfig();if(!c.url||!c.key){cloudSetStatus("Enter both Web App URL and shared access key.",true);return}
- SV("warudEA_cloudUrl",c.url);SV("warudEA_cloudKey",c.key);
+ if(!cloudUrlLocked())SV("warudEA_cloudUrl",c.url);SV("warudEA_cloudKey",c.key);
  cloudSetStatus("Saving bay and employee master to Google Sheets…");
- cloudPost({action:"saveSettings",settings:{meters:bays,employees:staff}}).then(function(){cloudSetStatus("Bay and employee master saved to Google Sheets.")}).catch(function(e){cloudSetStatus(e.message,true)});
+ cloudPost({action:"saveSettings",settings:{meters:bays,employees:staff}}).then(function(){lockCloudUrl(c.url);cloudSetStatus("Bay and employee master saved to Google Sheets. Web App URL is now locked on this browser.")}).catch(function(e){cloudSetStatus(e.message,true)});
 }
 function cloudConnect(){
  var c=cloudConfig();if(!c.url||!c.key){cloudSetStatus("Enter both Web App URL and shared access key.",true);return}
- SV("warudEA_cloudUrl",c.url);SV("warudEA_cloudKey",c.key);
+ if(!cloudUrlLocked())SV("warudEA_cloudUrl",c.url);SV("warudEA_cloudKey",c.key);
  cloudSetStatus("Connecting… comparing this browser's saved audits with Google Sheets.");
  cloudJsonp("list").then(function(data){
   if(!data||!data.ok)throw new Error(data&&data.error||"Unable to read cloud data.");
@@ -287,7 +334,7 @@ function cloudConnect(){
   var jobs=upload.map(function(a){return cloudSaveDaily(a,true)});
   if(!hasRemoteMeters||!hasRemoteStaff)jobs.push(cloudPost({action:"saveSettings",settings:{meters:bays,employees:staff}}));
   return Promise.all(jobs).then(function(){
-   cloudSetStatus("Connected and synchronised. "+download+" record(s) downloaded; "+upload.length+" local record(s) uploaded. Daily records are shared through Google Sheets.");
+   lockCloudUrl(c.url);cloudSetStatus("Connected and synchronised. "+download+" record(s) downloaded; "+upload.length+" local record(s) uploaded. Google Sheets URL is now locked on this browser.");
   });
  }).catch(function(e){cloudSetStatus("Connection / synchronisation failed: "+e.message,true)});
 }
@@ -347,6 +394,6 @@ $("tabs").innerHTML=TABS.map(function(t){return'<button data-act="tab" data-id="
 $("cards").innerHTML=card("i","IMPORT – incoming energy")+card("e","EXPORT – outgoing energy");
 refreshStaff();
 $("ntype").innerHTML=TYPES.map(function(t){return"<option>"+t+"</option>"}).join("");
-$("auditMonth").value=new Date().toISOString().slice(0,7);$("cloudUrl").value=ST("warudEA_cloudUrl","");$("cloudKey").value=ST("warudEA_cloudKey","");setDate(new Date().toISOString().slice(0,10));show("entry");if(cloudReady()){cloudConnect()}
+$("auditMonth").value=new Date().toISOString().slice(0,7);$("cloudUrl").value=ST("warudEA_cloudUrl","");$("cloudKey").value=ST("warudEA_cloudKey","");applyCloudUrlLock();setDate(new Date().toISOString().slice(0,10));show("entry");if(cloudReady()){cloudConnect()}
 })();
 </script></body></html>
