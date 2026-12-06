@@ -43,6 +43,8 @@ textarea{min-height:110px;font:12px/1.4 monospace}
 <main>
 <section class="card bar noprint">
  <label>Audit date<input id="date" type="date"></label>
+ <label>Reading period – from<input id="pd" type="date"></label>
+ <label>Reading period – to<input id="cd" type="date"></label>
  <label>Unit<select id="unit"><option>MWh</option><option>kWh</option><option>GWh</option></select></label>
  <label>Prepared by<input id="by" list="staff" placeholder="Employee name"></label>
  <label>Designation<input id="desig" placeholder="Designation"></label>
@@ -54,7 +56,7 @@ textarea{min-height:110px;font:12px/1.4 monospace}
 
 <section id="v-entry" class="view on">
  <div class="card"><h2>Bay entry</h2><p class="sub">Choose a bay, enter Import and Export readings together, then use “Save &amp; next bay”. The last reading is filled in from the previous saved audit.</p>
-  <div class="bar"><label>Bay / metering point<select id="bay"></select></label><label>Type<input id="btype" readonly></label><label>Last reading date<input id="pd" type="date"></label><label>Current reading date<input id="cd" type="date"></label></div>
+  <div class="bar"><label>Bay / metering point<select id="bay"></select></label><label>Type<input id="btype" readonly></label><span class="sub">The reading period selected above applies to every bay in this audit.</span></div>
   <div class="two" id="cards" style="margin-top:12px"></div>
   <div class="acts"><button class="p" data-act="saveNext">Save &amp; next bay</button><button data-act="saveBay">Save this bay</button><button data-act="clearBay">Clear form</button></div>
  </div>
@@ -133,8 +135,9 @@ function preview(){var r=read();["i","e"].forEach(function(p){var s=side(r,p);$(
 function loadBay(){var b=bay();if(!b)return;$("btype").value=b.type;var pv=prevAudit(b.id,D()),saved=cur()[b.id]||{};
  var r={ip:pv?pv.rec.ic:"",ep:pv?pv.rec.ec:"",pd:pv?pv.date:"",imf:mfOf(b)||(pv?pv.rec.imf||"":""),emf:mfOf(b)||(pv?pv.rec.emf||"":""),ida:"0",eda:"0",iar:"",ear:"",ic:"",ec:"",cd:D()};
  Object.keys(saved).forEach(function(k){if(saved[k]!==""&&saved[k]!=null)r[k]=saved[k]});
+ r.pd=$("pd").value||r.pd; r.cd=$("cd").value||r.cd;
  FIELDS.forEach(function(k){$(k).value=r[k]==null?"":r[k]});preview()}
-function persist(){var d=D(),snap={date:d,unit:$("unit").value,prepared:$("by").value,designation:$("desig").value,meters:bays,employees:staff,readings:cur(),saved:new Date().toISOString()};SV("warudEA_"+d,snap);return snap}
+function persist(){var d=D(),snap={date:d,periodStart:$("pd").value,periodEnd:$("cd").value,unit:$("unit").value,prepared:$("by").value,designation:$("desig").value,meters:bays,employees:staff,readings:cur(),saved:new Date().toISOString()};SV("warudEA_"+d,snap);return snap}
 function saveBay(next){var b=bay(),r=read();if(!b)return;if(r.ic===""&&r.ec===""){status("Enter at least one current reading first.");return}
  cur()[b.id]=r;var snap=persist();var i=bays.indexOf(b);renderAll();status("Saved locally: "+b.name);if(cloudReady())cloudSaveDaily(snap);
  if(next&&i<bays.length-1){$("bay").value=bays[i+1].id;loadBay()}else{$("bay").value=b.id}}
@@ -251,7 +254,7 @@ function renderSetup(){
 }
 function renderAll(){bayOptions();renderEntry();renderReport();renderLoss();renderHist();renderSetup();if($("auditMonth"))renderMonthly()}
 function show(id){TABS.forEach(function(t){$("v-"+t[0]).classList.toggle("on",t[0]===id)});Array.prototype.forEach.call($("tabs").children,function(b){b.classList.toggle("on",b.dataset.id===id)});if(id!=="entry")renderAll();if(id==="monthly")renderMonthly()}
-function setDate(d){$("date").value=d;var s=ST("warudEA_"+d,null);if(s){$("unit").value=s.unit||"MWh";$("by").value=s.prepared||$("by").value;$("desig").value=s.designation||$("desig").value}renderAll();loadBay()}
+function setDate(d){$("date").value=d;var s=ST("warudEA_"+d,null);if(s){$("unit").value=s.unit||"MWh";$("by").value=s.prepared||$("by").value;$("desig").value=s.designation||$("desig").value;$("pd").value=s.periodStart||"";$("cd").value=s.periodEnd||d}else{$("pd").value="";$("cd").value=d}renderAll();loadBay()}
 var ACT={
  saveAll:function(){if(!D()){status("Choose an audit date.");return}var snap=persist();renderAll();status("Audit saved locally for "+dmy(D()));if(cloudReady())cloudSaveDaily(snap)},
  saveBay:function(){saveBay(false)},saveNext:function(){saveBay(true)},clearBay:function(){var b=bay();if(b){delete cur()[b.id];persist()}loadBay();renderAll()},
