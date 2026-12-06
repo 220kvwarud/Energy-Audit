@@ -89,13 +89,13 @@ textarea{min-height:110px;font:12px/1.4 monospace}
   <div class="tw"><table><thead><tr><th>Bay</th><th>Type</th><th>Default MF</th><th></th></tr></thead><tbody id="sbody"></tbody></table></div>
  </div>
  <div class="card"><h2>Employee name management</h2>
-  <p class="sub">Add or delete employee names used in the “Prepared by” field. Designation is filled automatically when an employee is selected. Changes are saved in this browser.</p>
+  <p class="sub">Add or delete employee names used in the “Prepared by” field. Designation is filled automatically. Once connected, the master list is stored in Google Sheets and shared across computers. Entries remain until you explicitly delete them.</p>
   <div class="row3"><input id="employeeName" placeholder="Employee name"><input id="employeeDesignation" placeholder="Designation"><button class="p" data-act="addEmployee">Add employee</button></div>
   <div class="tw"><table><thead><tr><th class="l">Employee name</th><th class="l">Designation</th><th>Action</th></tr></thead><tbody id="employeeBody"></tbody></table></div>
  </div>
 
  <div class="card"><h2>Google Sheets Cloud Database</h2>
-  <p class="sub">Connect this software to a Google Apps Script Web App. Daily audits, bay master and employee master will be stored centrally and can be loaded on another computer or mobile device.</p>
+  <p class="sub">Connect this software to a Google Apps Script Web App. Daily audits, bay master and employee master are stored centrally in Google Sheets. Connect once on each computer; the master lists will then synchronise automatically. Entries remain until explicitly deleted.</p>
   <div class="f2">
    <label>Google Apps Script Web App URL<input id="cloudUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec"></label>
    <label>Shared access key<input id="cloudKey" type="password" placeholder="Enter the same key configured in Apps Script"></label>
@@ -235,9 +235,9 @@ function cloudConnect(){
    else {SV("warudEA_"+d,remote);download++}
   });
   (data.audits||[]).forEach(function(a){if(a&&a.date&&localDates.indexOf(a.date)<0){SV("warudEA_"+a.date,a);download++}});
-  var settings=data.settings||{},hasRemoteMeters=Array.isArray(settings.meters)&&settings.meters.length>0,hasRemoteStaff=Array.isArray(settings.employees)&&settings.employees.length>0;
-  if(hasRemoteMeters){bays=settings.meters;SV("warudEA_meters",bays)}
-  if(hasRemoteStaff){staff=settings.employees;SV("warudEA_staff",staff);refreshStaff()}
+  var settings=data.settings||{},hasRemoteMeters=!!settings.hasMeters,hasRemoteStaff=!!settings.hasEmployees;
+  if(hasRemoteMeters&&Array.isArray(settings.meters)){bays=settings.meters;SV("warudEA_meters",bays)}
+  if(hasRemoteStaff&&Array.isArray(settings.employees)){staff=settings.employees;SV("warudEA_staff",staff);refreshStaff()}
   rec={};renderAll();setDate(D());
   var jobs=upload.map(function(a){return cloudSaveDaily(a,true)});
   if(!hasRemoteMeters||!hasRemoteStaff)jobs.push(cloudPost({action:"saveSettings",settings:{meters:bays,employees:staff}}));
@@ -283,12 +283,12 @@ document.addEventListener("click",function(ev){var b=ev.target.closest("[data-ac
  if(ACT[b.dataset.act])ACT[b.dataset.act](b.dataset.id)});
 function refreshStaff(){$("staff").innerHTML=staff.map(function(x){return '<option value="'+E(x[0])+'">'}).join("")}
 document.addEventListener("input",function(ev){var t=ev.target;if(FIELDS.indexOf(t.id)>-1)preview();if(t.id==="by"){var m=staff.filter(function(x){return x[0]===t.value})[0];if(m)$("desig").value=m[1]||""}});
-document.addEventListener("change",function(ev){var t=ev.target;if(t.dataset&&t.dataset.mf){var b=bays.filter(function(x){return x.id===t.dataset.mf})[0];if(b){b.meterDetails={common:{mf:t.value}};SV("warudEA_meters",bays)}}
+document.addEventListener("change",function(ev){var t=ev.target;if(t.dataset&&t.dataset.mf){var b=bays.filter(function(x){return x.id===t.dataset.mf})[0];if(b){b.meterDetails={common:{mf:t.value}};SV("warudEA_meters",bays);if(cloudReady())cloudSaveSettings()}}
  if(t.id==="bay")loadBay();if(t.id==="date")setDate(t.value);if(t.id==="unit")renderAll()});
 $("tabs").innerHTML=TABS.map(function(t){return'<button data-act="tab" data-id="'+t[0]+'">'+t[1]+'</button>'}).join("");
 $("cards").innerHTML=card("i","IMPORT – incoming energy")+card("e","EXPORT – outgoing energy");
 refreshStaff();
 $("ntype").innerHTML=TYPES.map(function(t){return"<option>"+t+"</option>"}).join("");
-$("auditMonth").value=new Date().toISOString().slice(0,7);$("cloudUrl").value=ST("warudEA_cloudUrl","");$("cloudKey").value=ST("warudEA_cloudKey","");setDate(new Date().toISOString().slice(0,10));show("entry");
+$("auditMonth").value=new Date().toISOString().slice(0,7);$("cloudUrl").value=ST("warudEA_cloudUrl","");$("cloudKey").value=ST("warudEA_cloudKey","");setDate(new Date().toISOString().slice(0,10));show("entry");if(cloudReady()){cloudConnect()}
 })();
 </script></body></html>
