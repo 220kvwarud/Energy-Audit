@@ -1,3 +1,4 @@
+<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>220 kV Warud – Energy Audit</title>
@@ -138,7 +139,7 @@ function loadBay(){var b=bay();if(!b)return;$("btype").value=b.type;var pv=prevA
  FIELDS.forEach(function(k){$(k).value=r[k]==null?"":r[k]});preview()}
 function persist(){var d=D(),snap={date:d,periodStart:$("pd").value,periodEnd:$("cd").value,unit:$("unit").value,prepared:$("by").value,designation:$("desig").value,meters:bays,employees:staff,readings:cur(),saved:new Date().toISOString()};SV("warudEA_"+d,snap);return snap}
 function saveBay(next){var b=bay(),r=read();if(!b)return;if(r.ic===""&&r.ec===""){status("Enter at least one current reading first.");return}
- cur()[b.id]=r;var snap=persist();var i=bays.indexOf(b);renderAll();status("Saved locally: "+b.name);if(cloudReady())cloudSaveDaily(snap);
+ cur()[b.id]=r;var snap=persist();var i=bays.indexOf(b);renderAll();status("Saved locally: "+b.name);if(cloudReady())cloudSaveDaily(snap,false,b.id);
  if(next&&i<bays.length-1){$("bay").value=bays[i+1].id;loadBay()}else{$("bay").value=b.id}}
 function bayOptions(){var old=$("bay").value,c=cur();$("bay").innerHTML=bays.map(function(b){return'<option value="'+E(b.id)+'">'+(c[b.id]?"✓ ":"")+E(b.name)+'</option>'}).join("");if(bays.some(function(b){return b.id===old}))$("bay").value=old}
 function renderEntry(){var c=cur();$("elist").innerHTML=bays.filter(function(b){return c[b.id]}).map(function(b){var i=side(c[b.id],"i"),e=side(c[b.id],"e");return'<tr><td>'+E(b.name)+'</td><td>'+F(i.tot)+'</td><td>'+F(e.tot)+'</td><td><button data-act="edit" data-id="'+E(b.id)+'">Edit</button></td></tr>'}).join("")||'<tr><td colspan="4" class="l mut">No bays saved for this date yet.</td></tr>'}
@@ -169,6 +170,16 @@ function monthlyData(month){var audits=monthAudits(month),out={rows:[],totals:{i
  });return out}
 function lossRowsFor(c){var T=function(t){return bays.filter(function(b){return b.type===t})},S=function(l,p){return l.reduce(function(a,b){return a+(c[b.id]?side(c[b.id],p).tot:0)},0)};var L220=T(TYPES[0]),L132=T(TYPES[1]),IH=T(TYPES[2]),IL=T(TYPES[3]),PH=T(TYPES[4]),PL=T(TYPES[5]),I33=T(TYPES[6]),F33=T(TYPES[7]),rows=[];
  if(L220.length)rows.push(["220kV bus",S(L220,"i"),S(L220,"e")+S(IH,"i")]);[1,2].forEach(function(n){var re=new RegExp("ICT\\s*"+n+"\\b","i"),h=IH.filter(function(b){return re.test(b.name)}),l=IL.filter(function(b){return re.test(b.name)});if(h.length&&l.length)rows.push(["ICT "+n,S(h,"i"),S(l,"e")])});if(L132.length||IL.length)rows.push(["132kV bus",S(L132,"i")+S(IL,"e"),S(L132,"e")+S(PH,"i")]);if(F33.length&&(PL.length||I33.length))rows.push(["33kV bus",S(PL,"e")+S(I33,"i"),S(F33,"e")]);rows.push(["Whole substation",S(L220,"i")+S(L132,"i"),S(L220,"e")+S(L132,"e")+S(F33,"e")]);return rows}
+function monthlyCloudPayload(snap){
+ var readings=snap.readings||{},rows=[];
+ bays.forEach(function(b){
+  var r=readings[b.id];if(!r)return;
+  var i=side(r,"i"),e=side(r,"e");
+  rows.push([b.name,r.pd||snap.periodStart||snap.date,r.cd||snap.periodEnd||snap.date,r.ip===""?"":N(r.ip),r.ic===""?"":N(r.ic),N(r.imf),i.met,N(r.ida),i.tot,r.ep===""?"":N(r.ep),r.ec===""?"":N(r.ec),N(r.emf),e.met,N(r.eda),e.tot,i.tot-e.tot]);
+ });
+ var loss=lossRowsFor(readings).map(function(x){var d=x[1]-x[2];return[x[0],x[1],x[2],d,x[1]?(d/x[1]):""];});
+ return {month:(snap.periodStart||snap.date||"").slice(0,7),periodStart:snap.periodStart||"",periodEnd:snap.periodEnd||snap.date||"",unit:snap.unit||"MWh",prepared:snap.prepared||"",designation:snap.designation||"",auditDate:snap.date||"",rows:rows,losses:loss,totalBays:bays.length,enteredBays:rows.length};
+}
 function renderMonthly(){var month=$("auditMonth").value||D().slice(0,7),m=monthlyData(month),u=$("unit").value;$("auditMonth").value=month;$("monthlyHeading").textContent="Monthly Energy Audit – "+month;
  $("monthlyStats").innerHTML=[["First audit date",m.audits.length?dmy(m.audits[0].date):"—"],["Last audit date",m.audits.length?dmy(m.audits[m.audits.length-1].date):"—"],["Audit days",m.audits.length],["Monthly Import",F(m.totals.i)+" "+u],["Monthly Export",F(m.totals.e)+" "+u],["Net Import − Export",F(m.totals.i-m.totals.e)+" "+u]].map(function(x){return'<div class="stat"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>'}).join("");
  $("monthlyBody").innerHTML=m.rows.map(function(r){return'<tr><td class="l">'+E(r.bay.name)+'</td><td>'+dmy(r.first)+'</td><td>'+dmy(r.last)+'</td><td>'+F(r.i.opening)+'</td><td>'+F(r.i.closing)+'</td><td>'+F(r.i.mf)+'</td><td>'+F(r.i.metered)+'</td><td>'+F(r.i.assessed)+'</td><td><b>'+F(r.i.total)+'</b></td><td>'+F(r.e.opening)+'</td><td>'+F(r.e.closing)+'</td><td>'+F(r.e.mf)+'</td><td>'+F(r.e.metered)+'</td><td>'+F(r.e.assessed)+'</td><td><b>'+F(r.e.total)+'</b></td><td>'+F(r.i.total-r.e.total)+'</td></tr>'}).join("")||'<tr><td colspan="16" class="l">No saved audits for this month.</td></tr>';
@@ -207,10 +218,11 @@ function cloudPost(payload){
   window.addEventListener("message",onMsg);document.body.appendChild(frame);document.body.appendChild(form);form.submit();
  });
 }
-function cloudSaveDaily(snap,silent){
+function cloudSaveDaily(snap,silent,eventBayId){
  if(!cloudReady())return Promise.resolve();
- if(!silent)cloudSetStatus("Saving daily audit to Google Sheets…");
- return cloudPost({action:"saveDaily",audit:snap,settings:{meters:bays,employees:staff}}).then(function(){if(!silent)cloudSetStatus("Daily audit saved to Google Sheets successfully.")}).catch(function(e){cloudSetStatus("Cloud save issue: "+e.message,true);status("Saved on this browser. Cloud save needs attention.");throw e});
+ if(!silent)cloudSetStatus("Saving daily audit, monthly statement and entry log to Google Sheets…");
+ var eventBay=bays.filter(function(b){return b.id===eventBayId})[0];
+ return cloudPost({action:"saveDaily",audit:snap,monthly:monthlyCloudPayload(snap),eventBay:eventBay?eventBay.name:"All bays / audit save",settings:{meters:bays,employees:staff}}).then(function(){if(!silent)cloudSetStatus("Daily audit, monthly statement and entry log saved to Google Sheets successfully.")}).catch(function(e){cloudSetStatus("Cloud save issue: "+e.message,true);status("Saved on this browser. Cloud save needs attention.");throw e});
 }
 function cloudSaveSettings(){
  var c=cloudConfig();if(!c.url||!c.key){cloudSetStatus("Enter both Web App URL and shared access key.",true);return}
@@ -255,7 +267,7 @@ function renderAll(){bayOptions();renderEntry();renderReport();renderLoss();rend
 function show(id){TABS.forEach(function(t){$("v-"+t[0]).classList.toggle("on",t[0]===id)});Array.prototype.forEach.call($("tabs").children,function(b){b.classList.toggle("on",b.dataset.id===id)});if(id!=="entry")renderAll();if(id==="monthly")renderMonthly()}
 function setDate(d){$("date").value=d;var s=ST("warudEA_"+d,null);if(s){$("unit").value=s.unit||"MWh";$("by").value=s.prepared||$("by").value;$("desig").value=s.designation||$("desig").value;$("pd").value=s.periodStart||"";$("cd").value=s.periodEnd||d}else{$("pd").value="";$("cd").value=d}renderAll();loadBay()}
 var ACT={
- saveAll:function(){if(!D()){status("Choose an audit date.");return}var snap=persist();renderAll();status("Audit saved locally for "+dmy(D()));if(cloudReady())cloudSaveDaily(snap)},
+ saveAll:function(){if(!D()){status("Choose an audit date.");return}var snap=persist();renderAll();status("Audit saved locally for "+dmy(D()));if(cloudReady())cloudSaveDaily(snap,false,null)},
  saveBay:function(){saveBay(false)},saveNext:function(){saveBay(true)},clearBay:function(){var b=bay();if(b){delete cur()[b.id];persist()}loadBay();renderAll()},
  edit:function(id){$("bay").value=id;loadBay();window.scrollTo(0,0)},
  tab:function(id){show(id)},
