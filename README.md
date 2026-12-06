@@ -77,6 +77,7 @@ textarea{min-height:110px;font:12px/1.4 monospace}
 <section id="v-monthly" class="view">
  <div class="card noprint"><h2>Monthly audit &amp; daily trend analysis</h2><p class="sub">Monthly opening is taken from the previous meter reading recorded in the first saved audit of the selected month. Closing is taken from the current reading in the last saved audit. Assessed energy is added across saved audit dates. Daily import/export totals are plotted date-wise. Missing opening or closing readings are not treated as zero consumption.</p><div class="bar"><label>Select month<input id="auditMonth" type="month"></label><button class="p" data-act="monthlyGenerate">Generate monthly audit</button><button data-act="monthlyPrint">Print / Save monthly report</button><button data-act="monthlyExcel">Export monthly Excel</button></div></div>
  <div class="card"><h2 id="monthlyHeading">Monthly energy audit</h2><div class="stats" id="monthlyStats"></div><div class="tw"><table><thead><tr><th>Bay / Meter</th><th>First audit date</th><th>Last audit date</th><th>Import opening</th><th>Import closing</th><th>Import MF</th><th>Import metered</th><th>Import assessed</th><th>Import total</th><th>Export opening</th><th>Export closing</th><th>Export MF</th><th>Export metered</th><th>Export assessed</th><th>Export total</th><th>Net import-export</th></tr></thead><tbody id="monthlyBody"></tbody></table></div></div>
+ <div class="card"><h2>Meter replacement details</h2><div class="tw"><table><thead><tr><th>Bay / Meter</th><th>Replacement date &amp; time</th><th>Old meter serial</th><th>New meter serial</th><th>Old Import closing</th><th>New Import initial</th><th>Old Export closing</th><th>New Export initial</th><th>Old Import MF</th><th>New Import MF</th><th>Old Export MF</th><th>New Export MF</th></tr></thead><tbody id="monthlyMeterChanges"></tbody></table></div></div>
  <div class="card"><h2>Monthly bus &amp; transformer losses</h2><div class="tw"><table><thead><tr><th>Element</th><th>Incoming</th><th>Outgoing</th><th>Difference</th><th>Loss %</th></tr></thead><tbody id="monthlyLossBody"></tbody></table></div></div>
  <div class="card"><h2>Day-wise Import &amp; Export line graph</h2><p class="sub">Each point represents the total daily energy for all bays saved on that date.</p><canvas id="trendCanvas" width="1200" height="340"></canvas><div class="sub">— Import &nbsp;&nbsp; — Export</div></div>
 </section>
@@ -87,6 +88,25 @@ textarea{min-height:110px;font:12px/1.4 monospace}
  <div class="card"><h2>Bays &amp; default MF</h2><p class="sub">The MF set here is filled in automatically for new entries.</p>
   <div class="row3"><input id="nname" placeholder="New bay name"><select id="ntype"></select><button class="p" data-act="addBay">Add bay</button></div>
   <div class="tw"><table><thead><tr><th>Bay</th><th>Type</th><th>Default MF</th><th></th></tr></thead><tbody id="sbody"></tbody></table></div>
+ </div>
+ <div class="card"><h2>Meter replacement history</h2>
+  <p class="sub">Record each meter replacement here. Enter the old meter closing and new meter initial readings for Import and Export, along with both meter MFs. The monthly audit will calculate the two meter periods separately and add them.</p>
+  <div class="f2">
+   <label>Bay / metering point<select id="mrBay"></select></label>
+   <label>Replacement date &amp; time<input id="mrWhen" type="datetime-local"></label>
+   <label>Old meter serial number<input id="mrOldSerial" placeholder="Old meter serial number"></label>
+   <label>New meter serial number<input id="mrNewSerial" placeholder="New meter serial number"></label>
+   <label>Old meter closing – Import<input id="mrOldI" type="number" step="any"></label>
+   <label>New meter initial – Import<input id="mrNewI" type="number" step="any"></label>
+   <label>Old meter closing – Export<input id="mrOldE" type="number" step="any"></label>
+   <label>New meter initial – Export<input id="mrNewE" type="number" step="any"></label>
+   <label>Old meter MF – Import<input id="mrOldIMF" type="number" step="any"></label>
+   <label>New meter MF – Import<input id="mrNewIMF" type="number" step="any"></label>
+   <label>Old meter MF – Export<input id="mrOldEMF" type="number" step="any"></label>
+   <label>New meter MF – Export<input id="mrNewEMF" type="number" step="any"></label>
+  </div>
+  <div class="acts"><button class="p" data-act="addMeterChange">Save meter replacement</button></div>
+  <div class="tw"><table><thead><tr><th>Bay</th><th>Replacement date &amp; time</th><th>Old meter</th><th>New meter</th><th>Action</th></tr></thead><tbody id="meterChangeBody"></tbody></table></div>
  </div>
  <div class="card"><h2>Employee name management</h2>
   <p class="sub">Add or delete employee names used in the “Prepared by” field. Designation is filled automatically. Once connected, the master list is stored in Google Sheets and shared across computers. Entries remain until you explicitly delete them.</p>
@@ -165,30 +185,35 @@ function renderLoss(){var c=cur(),T=function(t){return bays.filter(function(b){r
  $("lbody").innerHTML=rows.map(function(r){var d=r[1]-r[2];return'<tr><td>'+r[0]+'</td><td>'+F(r[1])+'</td><td>'+F(r[2])+'</td><td>'+F(d)+'</td><td class="'+(r[1]>0&&d<0?"neg":"")+'"><b>'+(r[1]>0?F(d/r[1]*100)+"%":"—")+'</b></td></tr>'}).join("")}
 function monthAudits(month){return savedDates().filter(function(d){return d.slice(0,7)===month}).map(function(d){return ST("warudEA_"+d,{})}).filter(function(x){return x&&x.date}).sort(function(a,b){return a.date.localeCompare(b.date)})}
 function monthlyData(month){var audits=monthAudits(month),out={rows:[],totals:{i:0,e:0,ia:0,ea:0},audits:audits};if(!audits.length)return out;
- bays.forEach(function(b){var entries=audits.filter(function(a){return a.readings&&a.readings[b.id]});if(!entries.length)return;var first=entries[0],last=entries[entries.length-1],fr=first.readings[b.id],lr=last.readings[b.id],row={bay:b,first:first.date,last:last.date};
- ["i","e"].forEach(function(p){var op=fr[p+"p"],cl=lr[p+"c"],mf=N(lr[p+"mf"]||fr[p+"mf"]),ass=entries.reduce(function(a,x){return a+N((x.readings[b.id]||{})[p+"da"]);},0),valid=op!==""&&op!=null&&cl!==""&&cl!=null,diff=valid?N(cl)-N(op):0,metered=valid?diff*mf:0,total=metered+ass;row[p]={opening:op,closing:cl,mf:mf,metered:metered,assessed:ass,total:total,valid:valid};out.totals[p]+=total;out.totals[p+"a"]+=ass;});out.rows.push(row);
+ bays.forEach(function(b){var entries=audits.filter(function(a){return a.readings&&a.readings[b.id]});if(!entries.length)return;var first=entries[0],last=entries[entries.length-1],fr=first.readings[b.id],lr=last.readings[b.id],row={bay:b,first:first.date,last:last.date,replacements:[]};
+ var changes=(b.meterChanges||[]).filter(function(x){return String(x.when||'').slice(0,7)===month}).sort(function(a,z){return a.when.localeCompare(z.when)});
+ ["i","e"].forEach(function(p){var op=fr[p+"p"],cl=lr[p+"c"],baseMF=N(fr[p+"mf"]||lr[p+"mf"]),ass=entries.reduce(function(a,x){return a+N((x.readings[b.id]||{})[p+"da"]);},0),valid=op!==""&&op!=null&&cl!==""&&cl!=null,metered=0,segmentStart=N(op),segmentMF=baseMF,segments=[];
+  changes.forEach(function(ch){var oldClose=N(ch['old'+p.toUpperCase()]),newOpen=N(ch['new'+p.toUpperCase()]),oldMF=N(ch['old'+p.toUpperCase()+'MF']||segmentMF),newMF=N(ch['new'+p.toUpperCase()+'MF']);if(valid){var energy=(oldClose-segmentStart)*oldMF;metered+=energy;segments.push({from:segmentStart,to:oldClose,mf:oldMF,energy:energy,oldSerial:ch.oldSerial,newSerial:ch.newSerial,when:ch.when});}segmentStart=newOpen;segmentMF=newMF;});
+  if(valid){var finalEnergy=(N(cl)-segmentStart)*segmentMF;metered+=finalEnergy;segments.push({from:segmentStart,to:N(cl),mf:segmentMF,energy:finalEnergy});}
+  var total=metered+ass;row[p]={opening:op,closing:cl,mf:changes.length?"Multiple":(N(lr[p+"mf"]||fr[p+"mf"])),metered:metered,assessed:ass,total:total,valid:valid,segments:segments};out.totals[p]+=total;out.totals[p+"a"]+=ass;
+ });
+ row.replacements=changes;out.rows.push(row);
  });return out}
+
 function lossRowsFor(c){var T=function(t){return bays.filter(function(b){return b.type===t})},S=function(l,p){return l.reduce(function(a,b){return a+(c[b.id]?side(c[b.id],p).tot:0)},0)};var L220=T(TYPES[0]),L132=T(TYPES[1]),IH=T(TYPES[2]),IL=T(TYPES[3]),PH=T(TYPES[4]),PL=T(TYPES[5]),I33=T(TYPES[6]),F33=T(TYPES[7]),rows=[];
  if(L220.length)rows.push(["220kV bus",S(L220,"i"),S(L220,"e")+S(IH,"i")]);[1,2].forEach(function(n){var re=new RegExp("ICT\\s*"+n+"\\b","i"),h=IH.filter(function(b){return re.test(b.name)}),l=IL.filter(function(b){return re.test(b.name)});if(h.length&&l.length)rows.push(["ICT "+n,S(h,"i"),S(l,"e")])});if(L132.length||IL.length)rows.push(["132kV bus",S(L132,"i")+S(IL,"e"),S(L132,"e")+S(PH,"i")]);if(F33.length&&(PL.length||I33.length))rows.push(["33kV bus",S(PL,"e")+S(I33,"i"),S(F33,"e")]);rows.push(["Whole substation",S(L220,"i")+S(L132,"i"),S(L220,"e")+S(L132,"e")+S(F33,"e")]);return rows}
 function monthlyCloudPayload(snap){
- var readings=snap.readings||{},rows=[];
- bays.forEach(function(b){
-  var r=readings[b.id];if(!r)return;
-  var i=side(r,"i"),e=side(r,"e");
-  rows.push([b.name,r.pd||snap.periodStart||snap.date,r.cd||snap.periodEnd||snap.date,r.ip===""?"":N(r.ip),r.ic===""?"":N(r.ic),N(r.imf),i.met,N(r.ida),i.tot,r.ep===""?"":N(r.ep),r.ec===""?"":N(r.ec),N(r.emf),e.met,N(r.eda),e.tot,i.tot-e.tot]);
- });
- var loss=lossRowsFor(readings).map(function(x){var d=x[1]-x[2];return[x[0],x[1],x[2],d,x[1]?(d/x[1]):""];});
- return {month:(snap.periodStart||snap.date||"").slice(0,7),periodStart:snap.periodStart||"",periodEnd:snap.periodEnd||snap.date||"",unit:snap.unit||"MWh",prepared:snap.prepared||"",designation:snap.designation||"",auditDate:snap.date||"",rows:rows,losses:loss,totalBays:bays.length,enteredBays:rows.length};
+ var month=(snap.periodStart||snap.date||"").slice(0,7),m=monthlyData(month),rows=m.rows.map(function(r){return [r.bay.name,r.first,r.last,r.i.opening,r.i.closing,r.i.mf,r.i.metered,r.i.assessed,r.i.total,r.e.opening,r.e.closing,r.e.mf,r.e.metered,r.e.assessed,r.e.total,r.i.total-r.e.total]});
+ var loss=lossRowsFor((function(){var c={};m.rows.forEach(function(r){c[r.bay.id]={ip:0,ic:r.i.total,imf:1,ida:0,ep:0,ec:r.e.total,emf:1,eda:0}});return c})()).map(function(x){var d=x[1]-x[2];return[x[0],x[1],x[2],d,x[1]?(d/x[1]):""];});
+ return {month:month,periodStart:snap.periodStart||"",periodEnd:snap.periodEnd||snap.date||"",unit:snap.unit||"MWh",prepared:snap.prepared||"",designation:snap.designation||"",auditDate:snap.date||"",rows:rows,losses:loss,meterChanges:bays.flatMap(function(b){return (b.meterChanges||[]).filter(function(x){return String(x.when||"").slice(0,7)===month}).map(function(x){return [b.name,x.when,x.oldSerial,x.newSerial,x.oldI,x.newI,x.oldE,x.newE,x.oldIMF,x.newIMF,x.oldEMF,x.newEMF]})}),totalBays:bays.length,enteredBays:rows.length};
 }
+
 function renderMonthly(){var month=$("auditMonth").value||D().slice(0,7),m=monthlyData(month),u=$("unit").value;$("auditMonth").value=month;$("monthlyHeading").textContent="Monthly Energy Audit – "+month;
  $("monthlyStats").innerHTML=[["First audit date",m.audits.length?dmy(m.audits[0].date):"—"],["Last audit date",m.audits.length?dmy(m.audits[m.audits.length-1].date):"—"],["Audit days",m.audits.length],["Monthly Import",F(m.totals.i)+" "+u],["Monthly Export",F(m.totals.e)+" "+u],["Net Import − Export",F(m.totals.i-m.totals.e)+" "+u]].map(function(x){return'<div class="stat"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>'}).join("");
  $("monthlyBody").innerHTML=m.rows.map(function(r){return'<tr><td class="l">'+E(r.bay.name)+'</td><td>'+dmy(r.first)+'</td><td>'+dmy(r.last)+'</td><td>'+F(r.i.opening)+'</td><td>'+F(r.i.closing)+'</td><td>'+F(r.i.mf)+'</td><td>'+F(r.i.metered)+'</td><td>'+F(r.i.assessed)+'</td><td><b>'+F(r.i.total)+'</b></td><td>'+F(r.e.opening)+'</td><td>'+F(r.e.closing)+'</td><td>'+F(r.e.mf)+'</td><td>'+F(r.e.metered)+'</td><td>'+F(r.e.assessed)+'</td><td><b>'+F(r.e.total)+'</b></td><td>'+F(r.i.total-r.e.total)+'</td></tr>'}).join("")||'<tr><td colspan="16" class="l">No saved audits for this month.</td></tr>';
- var c={};m.rows.forEach(function(r){var i=r.i,e=r.e;c[r.bay.id]={ip:i.opening,ic:i.closing,imf:i.mf,ida:i.assessed,ep:e.opening,ec:e.closing,emf:e.mf,eda:e.assessed}});$("monthlyLossBody").innerHTML=lossRowsFor(c).map(function(r){var d=r[1]-r[2];return'<tr><td class="l">'+r[0]+'</td><td>'+F(r[1])+'</td><td>'+F(r[2])+'</td><td>'+F(d)+'</td><td>'+(r[1]?F(d/r[1]*100)+"%":"—")+'</td></tr>'}).join("");drawTrend(month,m.audits);}
+ var replacements=[];m.rows.forEach(function(r){(r.replacements||[]).forEach(function(x){replacements.push([r.bay.name,x.when,x.oldSerial,x.newSerial,x.oldI,x.newI,x.oldE,x.newE,x.oldIMF,x.newIMF,x.oldEMF,x.newEMF])})});
+ $("monthlyMeterChanges").innerHTML=replacements.map(function(x){return '<tr>'+x.map(function(v){return '<td>'+E(v)+'</td>'}).join('')+'</tr>'}).join('')||'<tr><td colspan="12" class="l mut">No meter replacement recorded for this month.</td></tr>';
+ var c={};m.rows.forEach(function(r){var i=r.i,e=r.e;c[r.bay.id]={ip:0,ic:i.total,imf:1,ida:0,ep:0,ec:e.total,emf:1,eda:0}});$("monthlyLossBody").innerHTML=lossRowsFor(c).map(function(r){var d=r[1]-r[2];return'<tr><td class="l">'+r[0]+'</td><td>'+F(r[1])+'</td><td>'+F(r[2])+'</td><td>'+F(d)+'</td><td>'+(r[1]?F(d/r[1]*100)+"%":"—")+'</td></tr>'}).join("");drawTrend(month,m.audits);}
 function drawTrend(month,audits){var cv=$("trendCanvas");if(!cv)return;var ctx=cv.getContext("2d"),w=cv.width,h=cv.height;ctx.clearRect(0,0,w,h);ctx.font="13px Arial";if(!audits.length){ctx.fillText("No saved daily audits for this month",20,35);return}var vals=audits.map(function(a){var im=0,ex=0;Object.keys(a.readings||{}).forEach(function(k){im+=side(a.readings[k],"i").tot;ex+=side(a.readings[k],"e").tot});return{d:a.date.slice(8),i:im,e:ex}}),max=Math.max(1,...vals.map(function(v){return Math.max(v.i,v.e)})),L=65,R=25,T=25,B=48,pw=w-L-R,ph=h-T-B;ctx.strokeStyle="#9aa9b7";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(L,T);ctx.lineTo(L,T+ph);ctx.lineTo(w-R,T+ph);ctx.stroke();for(var j=0;j<=4;j++){var y=T+ph-j*ph/4;ctx.fillStyle="#607386";ctx.fillText(F(max*j/4),4,y+4);ctx.strokeStyle="#e1e7ed";ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(w-R,y);ctx.stroke()}function line(key,color){ctx.strokeStyle=color;ctx.lineWidth=3;ctx.beginPath();vals.forEach(function(v,i){var x=L+(vals.length===1?pw/2:i*pw/(vals.length-1)),y=T+ph-v[key]/max*ph;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.stroke();ctx.fillStyle=color;vals.forEach(function(v,i){var x=L+(vals.length===1?pw/2:i*pw/(vals.length-1)),y=T+ph-v[key]/max*ph;ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill()})}line("i","#24618f");line("e","#23834d");ctx.fillStyle="#607386";vals.forEach(function(v,i){var x=L+(vals.length===1?pw/2:i*pw/(vals.length-1));ctx.fillText(v.d,x-8,h-18)});ctx.fillStyle="#24618f";ctx.fillText("Import",w-150,18);ctx.fillStyle="#23834d";ctx.fillText("Export",w-80,18)}
 function printComplete(){show("report");document.body.classList.add("print-combined");renderAll();window.print();setTimeout(function(){document.body.classList.remove("print-combined")},700)}
 function exportExcel(tables,filename,title){var html='<html><head><meta charset="UTF-8"></head><body><h2>'+E(title)+'</h2>'+tables.map(function(x){return'<h3>'+E(x[0])+'</h3>'+x[1].outerHTML}).join("")+'</body></html>',blob=new Blob([html],{type:"application/vnd.ms-excel;charset=utf-8;"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;a.click();setTimeout(function(){URL.revokeObjectURL(url)},1000)}
 function excelComplete(){renderAll();exportExcel([["Audit report",document.querySelector("#v-report table.rep")],["Loss calculation",document.querySelector("#v-loss table")]],"Warud_Complete_Audit_Report_"+D()+".xls","220 kV Warud – Complete Daily Energy Audit & Loss Report")}
-function monthlyExcel(){renderMonthly();exportExcel([["Monthly energy statement",document.querySelector("#v-monthly #monthlyBody").parentNode.parentNode],["Monthly loss",document.querySelector("#v-monthly #monthlyLossBody").parentNode.parentNode]],"Warud_Monthly_Audit_"+$("auditMonth").value+".xls","220 kV Warud – Monthly Energy Audit")}
+function monthlyExcel(){renderMonthly();exportExcel([["Monthly energy statement",document.querySelector("#v-monthly #monthlyBody").parentNode.parentNode],["Meter replacement details",document.querySelector("#v-monthly #monthlyMeterChanges").parentNode.parentNode],["Monthly loss",document.querySelector("#v-monthly #monthlyLossBody").parentNode.parentNode]],"Warud_Monthly_Audit_"+$("auditMonth").value+".xls","220 kV Warud – Monthly Energy Audit")}
 
 /* Google Sheets cloud sync */
 function cloudReady(){return !!(ST("warudEA_cloudUrl","")&&ST("warudEA_cloudKey",""))}
@@ -260,6 +285,9 @@ function cloudConnect(){
 function renderHist(){$("hbody").innerHTML=savedDates().reverse().map(function(d){var s=ST("warudEA_"+d,{}),v=Object.keys(s.readings||{}),im=0,ex=0;v.forEach(function(k){im+=side(s.readings[k],"i").tot;ex+=side(s.readings[k],"e").tot});
   return'<tr><td>'+dmy(d)+'</td><td>'+v.length+'</td><td>'+F(im)+'</td><td>'+F(ex)+'</td><td><button data-act="open" data-id="'+d+'">Open</button> <button class="d" data-act="delDate" data-id="'+d+'" data-two="1">Delete</button></td></tr>'}).join("")||'<tr><td colspan="5" class="l mut">No saved audits yet.</td></tr>'}
 function renderSetup(){
+ $("mrBay").innerHTML=bays.map(function(b){return '<option value="'+E(b.id)+'">'+E(b.name)+'</option>'}).join("");
+ var allChanges=[];bays.forEach(function(b){(b.meterChanges||[]).forEach(function(x,i){allChanges.push({b:b,x:x,i:i})})});
+ $("meterChangeBody").innerHTML=allChanges.sort(function(a,z){return String(z.x.when).localeCompare(String(a.x.when))}).map(function(o){return '<tr><td>'+E(o.b.name)+'</td><td>'+E(String(o.x.when||'').replace('T',' '))+'</td><td>'+E(o.x.oldSerial)+'</td><td>'+E(o.x.newSerial)+'</td><td><button class="d" data-act="removeMeterChange" data-id="'+E(o.b.id)+'|'+o.i+'" data-two="1">Delete</button></td></tr>'}).join("")||'<tr><td colspan="5" class="l mut">No meter replacements recorded.</td></tr>';
  $("sbody").innerHTML=bays.map(function(b){return'<tr><td>'+E(b.name)+'</td><td>'+E(b.type)+'</td><td><input data-mf="'+E(b.id)+'" type="number" step="any" value="'+E(mfOf(b))+'"></td><td><button class="d" data-act="rmBay" data-id="'+E(b.id)+'" data-two="1">Remove</button></td></tr>'}).join("");
  $("employeeBody").innerHTML=staff.map(function(x,i){return'<tr><td class="l">'+E(x[0])+'</td><td class="l">'+E(x[1]||"—")+'</td><td><button class="d" data-act="removeEmployee" data-id="'+i+'" data-two="1">Delete</button></td></tr>'}).join("")||'<tr><td colspan="3" class="l mut">No employee names added.</td></tr>';
 }
@@ -274,6 +302,15 @@ var ACT={
  printComplete:function(){printComplete()},excelComplete:function(){excelComplete()},monthlyGenerate:function(){renderMonthly();status("Monthly report generated.")},monthlyPrint:function(){renderMonthly();show("monthly");window.print()},monthlyExcel:function(){monthlyExcel()},
  open:function(d){setDate(d);show("entry")},
  delDate:function(d){try{localStorage.removeItem("warudEA_"+d)}catch(e){}delete rec[d];renderAll();status("Deleted audit "+dmy(d))},
+ addMeterChange:function(){
+  var id=$("mrBay").value,b=bays.filter(function(x){return x.id===id})[0],when=$("mrWhen").value;
+  var vals={oldI:$('mrOldI').value,newI:$('mrNewI').value,oldE:$('mrOldE').value,newE:$('mrNewE').value,oldIMF:$('mrOldIMF').value,newIMF:$('mrNewIMF').value,oldEMF:$('mrOldEMF').value,newEMF:$('mrNewEMF').value};
+  if(!b||!when||!$('mrOldSerial').value.trim()||!$('mrNewSerial').value.trim()){status('Select bay, replacement date/time and both meter serial numbers.');return}
+  if(Object.keys(vals).some(function(k){return vals[k]===''})){status('Enter all old/new Import, Export readings and MFs.');return}
+  b.meterChanges=b.meterChanges||[];b.meterChanges.push({when:when,oldSerial:$('mrOldSerial').value.trim(),newSerial:$('mrNewSerial').value.trim(),oldI:vals.oldI,newI:vals.newI,oldE:vals.oldE,newE:vals.newE,oldIMF:vals.oldIMF,newIMF:vals.newIMF,oldEMF:vals.oldEMF,newEMF:vals.newEMF});
+  SV('warudEA_meters',bays);['mrWhen','mrOldSerial','mrNewSerial','mrOldI','mrNewI','mrOldE','mrNewE','mrOldIMF','mrNewIMF','mrOldEMF','mrNewEMF'].forEach(function(k){$(k).value=''});renderAll();status('Meter replacement saved. Monthly audit will split the meter periods.');if(cloudReady())cloudSaveSettings();
+ },
+ removeMeterChange:function(key){var a=String(key).split('|'),b=bays.filter(function(x){return x.id===a[0]})[0];if(b&&b.meterChanges){b.meterChanges.splice(Number(a[1]),1);SV('warudEA_meters',bays);renderAll();if(cloudReady())cloudSaveSettings()}},
  addBay:function(){var n=$("nname").value.trim();if(!n){status("Enter a bay name.");return}bays.push({id:"x"+Date.now(),name:n,type:$("ntype").value});SV("warudEA_meters",bays);$("nname").value="";renderAll();if(cloudReady())cloudSaveSettings()},
  rmBay:function(id){bays=bays.filter(function(b){return b.id!==id});SV("warudEA_meters",bays);renderAll();loadBay();if(cloudReady())cloudSaveSettings()},
  addEmployee:function(){
