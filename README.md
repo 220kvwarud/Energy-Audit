@@ -78,9 +78,17 @@
 }
 
 *{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+html{
+  scroll-padding-top:env(safe-area-inset-top,0px);
+  -webkit-text-size-adjust:100%;
+  max-width:100%;
+  overflow-x:clip;
+}
 body{
   margin:0;
+  width:100%;
+  max-width:100%;
+  overflow-x:clip;
   background:radial-gradient(1200px 420px at 70% -10%,var(--bg-accent),transparent 65%),var(--bg);
   color:var(--ink);
   font:14px/1.5 "Inter","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
@@ -93,6 +101,8 @@ body{
 .app-shell{
   display:flex;
   min-height:100vh;
+  width:100%;
+  max-width:100%;
 }
 
 /* Desktop Sidebar */
@@ -251,8 +261,10 @@ body{
 
 /* Workspace Column */
 .workspace{
-  flex:1 1 auto;
+  flex:1 1 0%;
   min-width:0;
+  width:100%;
+  max-width:100%;
   display:flex;
   flex-direction:column;
 }
@@ -269,14 +281,18 @@ header.topbar{
   position:sticky;
   top:0;
   z-index:30;
+  width:100%;
+  max-width:100%;
   box-shadow:var(--shadow-sm);
 }
+.topbar-title{min-width:0}
 .topbar-title h1{
   margin:0;
-  font-size:clamp(16px,1.7vw,21px);
+  font-size:clamp(15px,1.7vw,21px);
   font-weight:750;
   color:var(--ink);
   letter-spacing:-.1px;
+  line-height:1.25;
 }
 .topbar-title p{
   margin:2px 0 0;
@@ -320,6 +336,7 @@ header.topbar{
 main{
   max-width:1460px;
   width:100%;
+  min-width:0;
   margin:0 auto;
   padding:18px clamp(12px,2.2vw,26px) 34px;
 }
@@ -330,6 +347,7 @@ main{
   grid-template-columns:repeat(4,minmax(0,1fr));
   gap:12px;
   margin-bottom:14px;
+  width:100%;
 }
 .kpi-card{
   background:var(--surface);
@@ -339,6 +357,7 @@ main{
   box-shadow:var(--shadow-sm);
   position:relative;
   overflow:hidden;
+  min-width:0;
   display:flex;
   flex-direction:column;
   justify-content:space-between;
@@ -372,6 +391,7 @@ main{
   width:30px;
   height:30px;
   border-radius:8px;
+  flex:0 0 30px;
   display:grid;
   place-items:center;
   background:var(--imp);
@@ -382,11 +402,12 @@ main{
 .kpi-card.loss.alert .kpi-ico{background:var(--bad-bg);color:var(--bad)}
 .kpi-card.month .kpi-ico{background:var(--teal-soft);color:var(--teal-ink)}
 .kpi-val{
-  font-size:clamp(18px,1.8vw,23px);
+  font-size:clamp(17px,1.8vw,23px);
   font-weight:800;
   color:var(--ink);
   font-variant-numeric:tabular-nums;
   line-height:1.2;
+  word-break:break-word;
 }
 .kpi-sub{
   font-size:11.5px;
@@ -420,6 +441,9 @@ main{
   padding:18px;
   margin-bottom:14px;
   box-shadow:var(--shadow-sm);
+  width:100%;
+  max-width:100%;
+  min-width:0;
 }
 .card-head{
   display:flex;
@@ -444,14 +468,14 @@ h3{margin:0 0 10px;font-size:14.5px;font-weight:750;color:var(--ink)}
 /* Audit Context Bar */
 section.card.bar.context-bar{
   display:grid;
-  grid-template-columns:repeat(6,minmax(120px,1fr)) auto;
+  grid-template-columns:repeat(6,minmax(0,1fr)) auto;
   align-items:end;
   gap:11px;
   padding:15px 17px;
   border-top:3px solid var(--teal);
 }
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
-.bar>*{flex:1 1 150px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;min-width:0}
+.bar>*{flex:1 1 150px;min-width:0}
 
 label{
   display:flex;
@@ -462,6 +486,7 @@ label{
   color:var(--mut);
   text-transform:uppercase;
   letter-spacing:.45px;
+  min-width:0;
 }
 input,select,textarea,button{
   font:inherit;
@@ -471,6 +496,7 @@ input,select,textarea,button{
   border-radius:9px;
   padding:9px 11px;
   min-width:0;
+  max-width:100%;
 }
 input,select,textarea{
   width:100%;
@@ -538,17 +564,20 @@ button.d:hover{filter:brightness(.97);border-color:var(--bad)}
 #st:empty{display:none}
 
 /* Views */
-.view{display:none;animation:fadeSlide .18s ease-out}
+.view{display:none;min-width:0;max-width:100%;animation:fadeSlide .18s ease-out}
 .view.on{display:block}
 @keyframes fadeSlide{from{opacity:.6;transform:translateY(4px)}to{opacity:1;transform:none}}
 
 /* Entry Bay Cards */
-.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;width:100%}
+.two > *{min-width:0}
+.f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:10px;width:100%}
+.f2 > *{min-width:0}
 .side{
   border:1px solid var(--line);
   border-radius:13px;
   padding:15px;
+  min-width:0;
 }
 .side.i{
   background:linear-gradient(160deg,var(--imp),var(--surface));
@@ -564,6 +593,7 @@ button.d:hover{filter:brightness(.97);border-color:var(--bad)}
   display:flex;
   align-items:center;
   gap:8px;
+  flex-wrap:wrap;
 }
 .side.i h3{color:var(--imp-ink)}
 .side.e h3{color:var(--exp-ink)}
@@ -617,7 +647,7 @@ button.d:hover{filter:brightness(.97);border-color:var(--bad)}
 .advanced-fields{
   padding:2px 12px 12px;
   display:grid;
-  grid-template-columns:1fr 1fr;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
   gap:10px;
 }
 .advanced-fields label:last-child{grid-column:1/-1}
@@ -642,7 +672,7 @@ button.d:hover{filter:brightness(.97);border-color:var(--bad)}
 /* Stat grids inside Report & Monthly */
 .stats{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
   gap:10px;
   margin-bottom:14px;
 }
@@ -651,6 +681,7 @@ button.d:hover{filter:brightness(.97);border-color:var(--bad)}
   border:1px solid var(--line);
   border-radius:11px;
   padding:12px 14px;
+  min-width:0;
 }
 .stat small{
   display:block;
@@ -671,7 +702,11 @@ button.d:hover{filter:brightness(.97);border-color:var(--bad)}
 
 /* Tables */
 .tw{
+  width:100%;
+  max-width:100%;
+  min-width:0;
   overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
   border:1px solid var(--line);
   border-radius:11px;
   background:var(--surface);
@@ -719,12 +754,14 @@ tbody tr:hover{background:rgba(13,148,136,.06)}
   font-weight:550;
 }
 
-.row3{display:grid;grid-template-columns:2fr 1fr auto;gap:9px;margin-bottom:10px;align-items:end}
+.row3{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:9px;margin-bottom:10px;align-items:end}
 textarea{min-height:110px;font:12px/1.45 ui-monospace,Consolas,monospace}
 
 canvas#trendCanvas{
-  width:100%;
-  height:340px;
+  width:100% !important;
+  max-width:100%;
+  min-width:0;
+  height:320px;
   border:1px solid var(--line);
   border-radius:12px;
   background:var(--surface-2);
@@ -757,22 +794,16 @@ canvas#trendCanvas{
 }
 
 @media(max-width:900px){
-  .app-shell{flex-direction:column;padding-bottom:74px}
-  .sidebar{
-    position:static;
-    width:100%;
-    height:auto;
-    background:transparent;
-    border:0;
-    box-shadow:none;
-  }
+  .app-shell{flex-direction:column;padding-bottom:72px}
+  /* Collapse desktop sidebar wrapper completely so zero top space is consumed */
+  .sidebar{display:contents}
   .brand,.sidebar-foot{display:none}
   .mobile-theme-btn{display:inline-flex}
   /* Compact Bottom Navigation */
   .tabs{
     position:fixed;
     left:0;right:0;bottom:0;
-    z-index:60;
+    z-index:80;
     flex-direction:row;
     justify-content:space-around;
     align-items:stretch;
@@ -781,19 +812,26 @@ canvas#trendCanvas{
     background:var(--navy);
     border-top:1px solid rgba(255,255,255,.14);
     box-shadow:0 -6px 24px rgba(0,0,0,.22);
-    overflow-x:auto;
+    overflow-x:hidden;
   }
   .tabs button{
     flex:1 1 0;
+    min-width:0;
     flex-direction:column;
     justify-content:center;
     align-items:center;
     gap:3px;
-    padding:6px 4px;
+    padding:6px 3px;
     min-height:50px;
     font-size:10px;
     text-align:center;
     border-radius:8px;
+  }
+  .tabs button span{
+    display:block;
+    max-width:100%;
+    overflow:hidden;
+    text-overflow:ellipsis;
     white-space:nowrap;
   }
   .tabs button.on{
@@ -809,18 +847,23 @@ canvas#trendCanvas{
   .topbar-title p{font-size:11px}
   main{padding:12px 10px 26px}
   section.card.bar.context-bar{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:13px}
-  .two,.f2,.row3{grid-template-columns:1fr}
+  section.card.bar.context-bar > button[data-act="saveAll"]{grid-column:1/-1;width:100%}
+  .two,.f2,.row3,.advanced-fields{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .card{padding:14px;border-radius:12px}
   .acts button{flex:1 1 100%}
   .kpi-grid{gap:9px}
   .kpi-card{padding:12px}
   .kpi-val{font-size:17px}
-  canvas#trendCanvas{height:250px}
+  canvas#trendCanvas{height:240px}
 }
 
 @media(max-width:420px){
-  section.card.bar.context-bar{grid-template-columns:1fr}
   .status-chip{display:none}
+}
+
+@media(max-width:360px){
+  section.card.bar.context-bar{grid-template-columns:minmax(0,1fr)}
 }
 
 /* Print Rules */
@@ -1104,25 +1147,23 @@ canvas#trendCanvas{
           </div>
         </div>
 
-        <div class="two">
-          <div class="card">
-            <h2>Monthly bus &amp; transformer losses</h2>
-            <div class="tw">
-              <table>
-                <thead><tr><th>Element</th><th>Incoming</th><th>Outgoing</th><th>Difference</th><th>Loss %</th></tr></thead>
-                <tbody id="monthlyLossBody"></tbody>
-              </table>
-            </div>
+        <div class="card">
+          <h2>Monthly bus &amp; transformer losses</h2>
+          <div class="tw">
+            <table>
+              <thead><tr><th>Element</th><th>Incoming</th><th>Outgoing</th><th>Difference</th><th>Loss %</th></tr></thead>
+              <tbody id="monthlyLossBody"></tbody>
+            </table>
           </div>
+        </div>
 
-          <div class="card">
-            <h2>Meter replacement details</h2>
-            <div class="tw">
-              <table>
-                <thead><tr><th>Bay / Meter</th><th>Replacement date &amp; time</th><th>Old meter serial</th><th>New meter serial</th><th>Old Import closing</th><th>New Import initial</th><th>Old Export closing</th><th>New Export initial</th><th>Old Import MF</th><th>New Import MF</th><th>Old Export MF</th><th>New Export MF</th></tr></thead>
-                <tbody id="monthlyMeterChanges"></tbody>
-              </table>
-            </div>
+        <div class="card">
+          <h2>Meter replacement details</h2>
+          <div class="tw">
+            <table>
+              <thead><tr><th>Bay / Meter</th><th>Replacement date &amp; time</th><th>Old meter serial</th><th>New meter serial</th><th>Old Import closing</th><th>New Import initial</th><th>Old Export closing</th><th>New Export initial</th><th>Old Import MF</th><th>New Import MF</th><th>Old Export MF</th><th>New Export MF</th></tr></thead>
+              <tbody id="monthlyMeterChanges"></tbody>
+            </table>
           </div>
         </div>
       </section>
@@ -1248,10 +1289,10 @@ var staff=ST("warudEA_staff",null)||STAFF.map(function(x){return x.slice()}),bay
 var D=function(){return $("date").value};
 var TABS=[
   ["entry","Entry",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>'],
-  ["report","Audit report",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>'],
+  ["report","Report",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>'],
   ["loss","Loss",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>'],
-  ["monthly","Monthly & Trends",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>'],
-  ["hist","Saved audits",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>'],
+  ["monthly","Monthly",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>'],
+  ["hist","Audits",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>'],
   ["setup","Setup",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>']
 ];
 var FIELDS=["ip","ic","imf","ida","iar","ep","ec","emf","eda","ear","pd","cd"];
@@ -1522,7 +1563,7 @@ function renderSetup(){
  $("employeeBody").innerHTML=staff.map(function(x,i){return'<tr><td class="l">'+E(x[0])+'</td><td class="l">'+E(x[1]||"—")+'</td><td><button class="d" data-act="removeEmployee" data-id="'+i+'" data-two="1">Delete</button></td></tr>'}).join("")||'<tr><td colspan="3" class="l mut">No employee names added.</td></tr>';
 }
 function renderAll(){bayOptions();renderEntry();renderReport();renderLoss();renderHist();renderSetup();if($("auditMonth"))renderMonthly();updateKPIs()}
-function show(id){TABS.forEach(function(t){$("v-"+t[0]).classList.toggle("on",t[0]===id)});Array.prototype.forEach.call($("tabs").children,function(b){b.classList.toggle("on",b.dataset.id===id)});if(id!=="entry")renderAll();if(id==="monthly")renderMonthly()}
+function show(id){TABS.forEach(function(t){$("v-"+t[0]).classList.toggle("on",t[0]===id)});Array.prototype.forEach.call($("tabs").children,function(b){b.classList.toggle("on",b.dataset.id===id)});if(id!=="entry")renderAll();if(id==="monthly")renderMonthly();window.scrollTo(0,0)}
 function setDate(d){$("date").value=d;var s=ST("warudEA_"+d,null);if(s){$("unit").value=s.unit||"MWh";$("by").value=s.prepared||$("by").value;$("desig").value=s.designation||$("desig").value;$("pd").value=s.periodStart||"";$("cd").value=s.periodEnd||d}else{$("pd").value="";$("cd").value=d}renderAll();loadBay()}
 
 /* Theme Management */
