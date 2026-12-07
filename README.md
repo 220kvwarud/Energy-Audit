@@ -1,191 +1,1239 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>220 kV Warud – Energy Audit</title>
 <style>
-:root{--bg:#eef3f8;--card:#fff;--ink:#172b3d;--mut:#607386;--line:#d7e0e8;--navy:#153b60;--blue:#24618f;--pale:#eaf2f8;--imp:#e8f2fb;--exp:#e8f6ed;--bad:#b42318;--warn:#fff4d8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1722;--card:#16212e;--ink:#e5edf5;--mut:#9db0c3;--line:#2f4257;--navy:#0d2338;--blue:#3b86c4;--pale:#1d2d40;--imp:#14283d;--exp:#14301f;--bad:#ff8a80;--warn:#3a3217}}
-:root[data-theme=dark]{--bg:#0e1722;--card:#16212e;--ink:#e5edf5;--mut:#9db0c3;--line:#2f4257;--navy:#0d2338;--blue:#3b86c4;--pale:#1d2d40;--imp:#14283d;--exp:#14301f;--bad:#ff8a80;--warn:#3a3217}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Segoe UI",Arial,sans-serif}
-header{background:linear-gradient(115deg,var(--navy),var(--blue));color:#fff;padding:16px}
-header h1{margin:0;font-size:20px}header p{margin:3px 0 0;font-size:12px;opacity:.85}
-main{max-width:1400px;margin:0 auto;padding:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
-.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.bar>*{flex:1 1 150px}
-label{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.3px}
-input,select,textarea,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px;min-width:0}
-input,select,textarea{width:100%;text-transform:none;font-weight:400;letter-spacing:0}
-button{cursor:pointer;font-weight:700}button.p{background:var(--blue);border-color:var(--blue);color:#fff}button.d{color:var(--bad)}
-.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}.tabs button{white-space:nowrap}.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-.view{display:none}.view.on{display:block}
-h2{margin:0 0 4px;font-size:17px;color:var(--navy)}.sub{margin:0 0 12px;color:var(--mut);font-size:12px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.f2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:9px}
-.side{border:1px solid var(--line);border-radius:10px;padding:12px}.side.i{background:var(--imp)}.side.e{background:var(--exp)}.side h3{margin:0 0 10px;font-size:14px}
-.pv{margin-top:10px;font-size:12px;border-top:1px dashed var(--line);padding-top:8px}
-.neg{color:var(--bad);font-weight:700}.mut{color:var(--mut)}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
-.stat{background:var(--pale);border-radius:10px;padding:10px}.stat small{display:block;color:var(--mut)}.stat b{font-size:19px;font-variant-numeric:tabular-nums}
-.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
-table{border-collapse:collapse;width:100%;font-size:12px}th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px 7px;text-align:right;white-space:nowrap}
-th{background:var(--pale);text-align:center}td:first-child,th:first-child,.l{text-align:left}td small{display:block;color:var(--mut);font-size:10px}
-th.i{background:var(--imp)}th.e{background:var(--exp)}.rep{min-width:1380px}
-.flag{background:var(--warn);border-radius:8px;padding:8px 10px;margin:6px 0;font-size:12px}
-.row3{display:grid;grid-template-columns:2fr 1fr auto;gap:8px;margin-bottom:8px}
-canvas{width:100%;height:320px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
-@media print{body.print-combined #v-report,body.print-combined #v-loss{display:block!important}body.print-combined #v-entry,body.print-combined #v-hist,body.print-combined #v-setup,body.print-combined #v-monthly{display:none!important}body.print-combined #v-report,body.print-combined #v-loss{break-inside:avoid}body.print-combined #v-loss{break-before:page}}
-textarea{min-height:110px;font:12px/1.4 monospace}
-@media(max-width:760px){.two,.f2{grid-template-columns:1fr}.row3{grid-template-columns:1fr}}
-@media print{@page{size:A4 landscape;margin:8mm}:root{padding:0}body{background:#fff;color:#000}header{background:#fff;color:#000;border-bottom:2px solid #000}.noprint{display:none!important}.view{display:none!important}.view.on{display:block!important}.card{border:0;padding:4px}.tw{overflow:visible;border:0}.rep{min-width:0;font-size:8px}th,td{padding:3px 2px;white-space:normal}tr[data-e="0"]{display:none}}
+:root{
+  --bg:#f2f6fa;
+  --bg-accent:#e6eef7;
+  --surface:#ffffff;
+  --surface-2:#f7fafe;
+  --ink:#0f243e;
+  --mut:#5a7088;
+  --line:#d8e3ee;
+  --line-strong:#bfd0e2;
+  --navy:#0b223e;
+  --navy-2:#133863;
+  --blue:#155a96;
+  --teal:#0d9488;
+  --teal-soft:#e6f7f5;
+  --teal-ink:#0f6c63;
+  --imp:#edf5ff;
+  --imp-border:#c9dff8;
+  --imp-ink:#134c82;
+  --exp:#eaf8f3;
+  --exp-border:#c1eadc;
+  --exp-ink:#0d6b53;
+  --bad:#c62828;
+  --bad-bg:#fdecec;
+  --warn:#fff8e1;
+  --warn-border:#f1d58a;
+  --warn-ink:#7a5409;
+  --readonly-bg:#edf2f7;
+  --shadow-sm:0 2px 6px rgba(11,34,62,.05);
+  --shadow-md:0 8px 24px rgba(11,34,62,.08);
+  --sidebar-w:260px;
+  --radius:14px;
+  --chart-grid:#e1e9f2;
+  --chart-axis:#8fa3b8;
+  --chart-imp:#155a96;
+  --chart-exp:#0d9488;
+  box-sizing:border-box;
+}
+:root[data-theme="dark"]{
+  --bg:#091320;
+  --bg-accent:#0d1b2d;
+  --surface:#101f33;
+  --surface-2:#152840;
+  --ink:#e7eff8;
+  --mut:#94abc4;
+  --line:#223854;
+  --line-strong:#314d70;
+  --navy:#071527;
+  --navy-2:#113158;
+  --blue:#3b8fd9;
+  --teal:#14b8a6;
+  --teal-soft:#103538;
+  --teal-ink:#5eead4;
+  --imp:#112640;
+  --imp-border:#234670;
+  --imp-ink:#7cc0ff;
+  --exp:#0f2e2b;
+  --exp-border:#1f574f;
+  --exp-ink:#6ee7cf;
+  --bad:#ff7b7b;
+  --bad-bg:#38161a;
+  --warn:#2f260d;
+  --warn-border:#6c5319;
+  --warn-ink:#ffd97d;
+  --readonly-bg:#192c45;
+  --shadow-sm:0 2px 8px rgba(0,0,0,.28);
+  --shadow-md:0 10px 28px rgba(0,0,0,.38);
+  --chart-grid:#1e334d;
+  --chart-axis:#6b85a1;
+  --chart-imp:#4ba3f2;
+  --chart-exp:#2dd4bf;
+}
 
-/* ===== Warud Energy Audit: professional responsive interface ===== */
-:root{--bg:#f3f6fb;--card:#ffffff;--ink:#172b45;--mut:#64748b;--line:#dce4ee;--navy:#102c4d;--blue:#1769aa;--pale:#edf4fb;--imp:#eaf3ff;--exp:#eaf8ef;--bad:#b42318;--warn:#fff5d9}
-body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:linear-gradient(180deg,#eaf1f8 0,#f5f7fb 230px);color:var(--ink);font-size:14px}
-header{position:relative;overflow:hidden;padding:23px clamp(16px,3vw,38px);background:linear-gradient(115deg,#102b49 0%,#164c78 58%,#1976a9 100%);box-shadow:0 5px 18px #163b5c22}
-header:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #ffffff20;border-radius:50%;right:5%;top:-150px;box-shadow:0 0 0 25px #ffffff08,0 0 0 55px #ffffff06}
-header h1{position:relative;z-index:1;font-size:clamp(19px,2.2vw,27px);font-weight:750;letter-spacing:.1px}
-header p{position:relative;z-index:1;font-size:12px;letter-spacing:.35px;margin-top:6px;color:#d9e9f7}
-main{max-width:1500px;padding:18px clamp(10px,2vw,24px) 34px}
-.card{background:var(--card);border:1px solid #dfe7f0;border-radius:15px;padding:18px;margin-bottom:15px;box-shadow:0 4px 16px #193b5b0a}
-h2{font-size:17px;font-weight:750;color:#173d61;letter-spacing:.1px;margin-bottom:5px}
-h3{color:#214766}
-.sub{font-size:12px;line-height:1.55;color:#718197}
-/* audit context / quick details strip */
-main>section.card.bar{display:grid;grid-template-columns:repeat(6,minmax(125px,1fr)) minmax(110px,auto);align-items:end;gap:11px;padding:15px 17px;border-top:3px solid #287bb5}
-label{font-size:10px;font-weight:750;color:#647b91;letter-spacing:.55px;gap:6px}
-input,select,textarea{border:1px solid #cfdbe8;border-radius:9px;background:#fbfdff;padding:10px 11px;min-height:39px;color:#19344e;transition:border-color .15s,box-shadow .15s}
-input:focus,select:focus,textarea:focus{outline:none;border-color:#3185c2;box-shadow:0 0 0 3px #3185c21c;background:#fff}
-input[readonly]{background:#f0f4f8;color:#50657a}
-button{border:1px solid #cbd8e5;border-radius:9px;padding:9px 14px;background:#fff;color:#23435f;min-height:38px;transition:transform .12s,box-shadow .12s,background .12s}
-button:hover{background:#f2f7fc;box-shadow:0 3px 9px #183b5b14}
-button:active{transform:translateY(1px)}button.p{background:linear-gradient(135deg,#1769aa,#2583bd);border-color:#1769aa;color:#fff;box-shadow:0 3px 8px #1769aa25}button.p:hover{background:#125b95}
-button.d{border-color:#f1c9c6;background:#fff8f7}
-.tabs{position:sticky;top:0;z-index:20;padding:8px;margin:0 0 14px;background:#ffffffed;backdrop-filter:blur(12px);border:1px solid #dce5ee;border-radius:13px;box-shadow:0 4px 14px #183b5b0b;gap:7px}
-.tabs button{border:1px solid transparent;background:transparent;color:#526b83;padding:9px 15px;border-radius:9px;font-size:12px}
-.tabs button.on{background:#153f65;color:white;border-color:#153f65;box-shadow:0 3px 8px #153f6525}
-.view{animation:warudFade .18s ease-out}@keyframes warudFade{from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:none}}
-.two{gap:14px}.f2{gap:11px}.side{border:1px solid #dce6ef;border-radius:13px;padding:15px;box-shadow:inset 0 1px #ffffff80}.side.i{background:linear-gradient(145deg,#f0f6ff,#e8f2ff);border-color:#d4e4f6}.side.e{background:linear-gradient(145deg,#f0faf3,#e7f6ec);border-color:#d2ead9}.side h3{font-size:14px;font-weight:800;margin-bottom:13px;color:#204b70}.side.e h3{color:#236342}
-.pv{border-top:1px solid #cddbe8;margin-top:12px;padding-top:10px;font-size:12px;color:#526b83;line-height:1.8}
-.acts{gap:9px;margin-top:14px}.stats{grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}
-.stat{border:1px solid #e0e9f2;border-radius:12px;padding:13px 14px;background:linear-gradient(145deg,#f5f9fd,#edf4fa);min-height:76px}
-.stat small{font-size:10px;text-transform:uppercase;letter-spacing:.5px;font-weight:750;color:#667f96}.stat b{display:block;margin-top:5px;font-size:20px;color:#173f62;font-weight:800}
-.tw{border:1px solid #dce5ee;border-radius:11px;background:#fff;overflow:auto}
-table{font-size:12px}th,td{padding:9px 10px;border-color:#e5ebf1}th{background:#edf3f8;color:#36536d;font-size:10px;font-weight:800;letter-spacing:.25px;text-transform:uppercase}th.i{background:#e6f0fc;color:#22547f}th.e{background:#e6f5eb;color:#286344}tbody tr:nth-child(even){background:#fafcfe}tbody tr:hover{background:#f2f7fc}
-.flag{border:1px solid #f0d99a;background:#fff8e6;color:#76520b;border-radius:10px;padding:10px 12px}
-canvas{height:340px;border:1px solid #dce5ee;border-radius:12px;padding:8px}
-.row3{gap:10px}.row3 input,.row3 select{min-height:40px}
-textarea{font-family:ui-monospace,Consolas,monospace}
-#st{font-size:11px;font-weight:700}
-@media(max-width:1000px){main>section.card.bar{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:650px){header{padding:18px 15px}main{padding:10px 9px 25px}main>section.card.bar{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:12px}.card{padding:13px;border-radius:12px}.tabs{top:0;overflow-x:auto;flex-wrap:nowrap;padding:6px}.tabs button{padding:9px 12px;flex:0 0 auto}.two,.f2{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{padding:10px;min-height:68px}.stat b{font-size:17px}.acts button{flex:1 1 100%}table{font-size:11px}th,td{padding:8px 7px}canvas{height:260px}}
-@media(max-width:380px){main>section.card.bar{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
-@media print{body{background:#fff}header{box-shadow:none}main{max-width:none;padding:0}.card{box-shadow:none;border-radius:0} .tabs{display:none!important}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:radial-gradient(1200px 420px at 70% -10%,var(--bg-accent),transparent 65%),var(--bg);
+  color:var(--ink);
+  font:14px/1.5 "Inter","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  transition:background .2s ease,color .2s ease;
+}
 
+/* App Shell */
+.app-shell{
+  display:flex;
+  min-height:100vh;
+}
 
-/* Compact optional fields: keep routine meter readings prominent */
-.advanced-entry{margin-top:10px;border:1px dashed #b9cadb;border-radius:10px;background:#ffffff9c;overflow:hidden}
-.advanced-entry summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;cursor:pointer;color:#315674;font-size:12px;font-weight:800}
+/* Desktop Sidebar */
+.sidebar{
+  width:var(--sidebar-w);
+  flex:0 0 var(--sidebar-w);
+  background:linear-gradient(180deg,#08192f 0%,#0d2647 55%,#0b213d 100%);
+  color:#e8f1fa;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  height:100vh;
+  border-right:1px solid rgba(255,255,255,.08);
+  box-shadow:4px 0 24px rgba(5,16,32,.18);
+  z-index:40;
+}
+.brand{
+  padding:20px 18px 16px;
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+.brand-top{
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
+.brand-badge{
+  width:40px;
+  height:40px;
+  border-radius:11px;
+  background:linear-gradient(135deg,#0d9488,#1d70b8);
+  display:grid;
+  place-items:center;
+  color:#fff;
+  flex:0 0 40px;
+  box-shadow:0 4px 12px rgba(13,148,136,.35);
+}
+.brand h1{
+  margin:0;
+  font-size:15px;
+  font-weight:750;
+  line-height:1.25;
+  color:#fff;
+  letter-spacing:.15px;
+}
+.brand p{
+  margin:3px 0 0;
+  font-size:11px;
+  color:#9ab6d4;
+  line-height:1.35;
+}
+.scada-pill{
+  margin-top:12px;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:5px 10px;
+  border-radius:999px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.12);
+  font-size:11px;
+  font-weight:600;
+  color:#cbe0f5;
+}
+.pulse-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#14b8a6;
+  box-shadow:0 0 0 3px rgba(20,184,166,.25);
+  flex:0 0 8px;
+}
+.pulse-dot.offline{
+  background:#f59e0b;
+  box-shadow:0 0 0 3px rgba(245,158,11,.22);
+}
+
+/* Navigation Tabs (Sidebar on Desktop, Bottom Bar on Mobile) */
+.tabs{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  padding:14px 12px;
+  flex:1 1 auto;
+  overflow-y:auto;
+}
+.tabs button{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  width:100%;
+  text-align:left;
+  padding:11px 13px;
+  border-radius:10px;
+  border:1px solid transparent;
+  background:transparent;
+  color:#b8cde3;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  transition:background .15s,color .15s,border-color .15s,transform .12s;
+  min-height:42px;
+}
+.tabs button svg{
+  width:18px;
+  height:18px;
+  flex:0 0 18px;
+  opacity:.85;
+}
+.tabs button:hover{
+  background:rgba(255,255,255,.08);
+  color:#fff;
+}
+.tabs button.on{
+  background:linear-gradient(90deg,rgba(13,148,136,.24),rgba(29,112,184,.28));
+  color:#fff;
+  border-color:rgba(94,234,212,.35);
+  box-shadow:inset 3px 0 0 #14b8a6;
+}
+.tabs button.on svg{
+  opacity:1;
+  color:#5eead4;
+}
+
+.sidebar-foot{
+  padding:14px 16px;
+  border-top:1px solid rgba(255,255,255,.1);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.theme-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  width:100%;
+  padding:9px 12px;
+  border-radius:9px;
+  background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.16);
+  color:#e9f2fb;
+  font-size:12px;
+  font-weight:650;
+  cursor:pointer;
+}
+.theme-btn:hover{background:rgba(255,255,255,.16)}
+.dev-credit{
+  font-size:11px;
+  color:#8da9c7;
+  text-align:center;
+  line-height:1.4;
+}
+.dev-credit b{color:#d7e7f7;font-weight:650}
+
+/* Workspace Column */
+.workspace{
+  flex:1 1 auto;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+}
+
+/* Top Utility Header */
+header.topbar{
+  background:var(--surface);
+  border-bottom:1px solid var(--line);
+  padding:14px clamp(14px,2.4vw,28px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  position:sticky;
+  top:0;
+  z-index:30;
+  box-shadow:var(--shadow-sm);
+}
+.topbar-title h1{
+  margin:0;
+  font-size:clamp(16px,1.7vw,21px);
+  font-weight:750;
+  color:var(--ink);
+  letter-spacing:-.1px;
+}
+.topbar-title p{
+  margin:2px 0 0;
+  font-size:12px;
+  color:var(--mut);
+}
+.topbar-actions{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  flex-shrink:0;
+}
+.status-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:6px 11px;
+  border-radius:999px;
+  background:var(--teal-soft);
+  color:var(--teal-ink);
+  border:1px solid rgba(13,148,136,.25);
+  font-size:11px;
+  font-weight:700;
+  white-space:nowrap;
+}
+.status-chip.local{
+  background:var(--surface-2);
+  color:var(--mut);
+  border-color:var(--line);
+}
+.mobile-theme-btn{
+  display:none;
+  align-items:center;
+  justify-content:center;
+  width:38px;
+  height:38px;
+  padding:0;
+  border-radius:10px;
+}
+
+main{
+  max-width:1460px;
+  width:100%;
+  margin:0 auto;
+  padding:18px clamp(12px,2.2vw,26px) 34px;
+}
+
+/* KPI Summary Strip */
+.kpi-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+  margin-bottom:14px;
+}
+.kpi-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:14px 16px;
+  box-shadow:var(--shadow-sm);
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:8px;
+}
+.kpi-card::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;
+  height:3px;
+  background:var(--blue);
+}
+.kpi-card.exp::before{background:var(--teal)}
+.kpi-card.loss::before{background:#d97706}
+.kpi-card.loss.alert::before{background:var(--bad)}
+.kpi-card.month::before{background:#1d4ed8}
+.kpi-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.kpi-label{
+  font-size:11px;
+  font-weight:750;
+  text-transform:uppercase;
+  letter-spacing:.55px;
+  color:var(--mut);
+}
+.kpi-ico{
+  width:30px;
+  height:30px;
+  border-radius:8px;
+  display:grid;
+  place-items:center;
+  background:var(--imp);
+  color:var(--imp-ink);
+}
+.kpi-card.exp .kpi-ico{background:var(--exp);color:var(--exp-ink)}
+.kpi-card.loss .kpi-ico{background:var(--warn);color:var(--warn-ink)}
+.kpi-card.loss.alert .kpi-ico{background:var(--bad-bg);color:var(--bad)}
+.kpi-card.month .kpi-ico{background:var(--teal-soft);color:var(--teal-ink)}
+.kpi-val{
+  font-size:clamp(18px,1.8vw,23px);
+  font-weight:800;
+  color:var(--ink);
+  font-variant-numeric:tabular-nums;
+  line-height:1.2;
+}
+.kpi-sub{
+  font-size:11.5px;
+  color:var(--mut);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+}
+.kpi-progress{
+  width:100%;
+  height:6px;
+  border-radius:999px;
+  background:var(--line);
+  overflow:hidden;
+  margin-top:2px;
+}
+.kpi-progress > span{
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg,var(--blue),var(--teal));
+  border-radius:999px;
+  transition:width .3s ease;
+}
+
+/* Cards & Controls */
+.card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:18px;
+  margin-bottom:14px;
+  box-shadow:var(--shadow-sm);
+}
+.card-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+h2{
+  margin:0 0 4px;
+  font-size:17px;
+  font-weight:750;
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+h3{margin:0 0 10px;font-size:14.5px;font-weight:750;color:var(--ink)}
+.sub{margin:0 0 12px;color:var(--mut);font-size:12.5px;line-height:1.5}
+
+/* Audit Context Bar */
+section.card.bar.context-bar{
+  display:grid;
+  grid-template-columns:repeat(6,minmax(120px,1fr)) auto;
+  align-items:end;
+  gap:11px;
+  padding:15px 17px;
+  border-top:3px solid var(--teal);
+}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.bar>*{flex:1 1 150px}
+
+label{
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  font-size:10.5px;
+  font-weight:750;
+  color:var(--mut);
+  text-transform:uppercase;
+  letter-spacing:.45px;
+}
+input,select,textarea,button{
+  font:inherit;
+  color:var(--ink);
+  background:var(--surface-2);
+  border:1px solid var(--line-strong);
+  border-radius:9px;
+  padding:9px 11px;
+  min-width:0;
+}
+input,select,textarea{
+  width:100%;
+  text-transform:none;
+  font-weight:500;
+  letter-spacing:0;
+  min-height:40px;
+  transition:border-color .15s,box-shadow .15s,background .15s;
+}
+input[type="number"]{font-variant-numeric:tabular-nums}
+input:focus,select:focus,textarea:focus{
+  outline:none;
+  border-color:var(--teal);
+  box-shadow:0 0 0 3px rgba(13,148,136,.18);
+  background:var(--surface);
+}
+input[readonly]{
+  background:var(--readonly-bg)!important;
+  color:var(--mut)!important;
+  cursor:default;
+}
+
+button{
+  cursor:pointer;
+  font-weight:650;
+  min-height:40px;
+  padding:9px 15px;
+  background:var(--surface);
+  transition:transform .1s,box-shadow .15s,background .15s,border-color .15s;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+}
+button:hover{background:var(--surface-2);border-color:var(--blue);box-shadow:var(--shadow-sm)}
+button:active{transform:translateY(1px)}
+button.p{
+  background:linear-gradient(135deg,var(--navy-2),var(--blue));
+  border-color:var(--blue);
+  color:#fff;
+  box-shadow:0 3px 10px rgba(21,90,150,.22);
+}
+button.p:hover{filter:brightness(1.07);border-color:var(--blue)}
+button.teal{
+  background:linear-gradient(135deg,#0f766e,var(--teal));
+  border-color:var(--teal);
+  color:#fff;
+  box-shadow:0 3px 10px rgba(13,148,136,.22);
+}
+button.teal:hover{filter:brightness(1.07)}
+button.d{
+  color:var(--bad);
+  border-color:rgba(198,40,40,.3);
+  background:var(--bad-bg);
+}
+button.d:hover{filter:brightness(.97);border-color:var(--bad)}
+
+#st{
+  grid-column:1/-1;
+  font-size:12px;
+  font-weight:650;
+  color:var(--teal-ink);
+  min-height:16px;
+}
+#st:empty{display:none}
+
+/* Views */
+.view{display:none;animation:fadeSlide .18s ease-out}
+.view.on{display:block}
+@keyframes fadeSlide{from{opacity:.6;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* Entry Bay Cards */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.side{
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:15px;
+}
+.side.i{
+  background:linear-gradient(160deg,var(--imp),var(--surface));
+  border-color:var(--imp-border);
+}
+.side.e{
+  background:linear-gradient(160deg,var(--exp),var(--surface));
+  border-color:var(--exp-border);
+}
+.side h3{
+  margin:0 0 12px;
+  font-size:14px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.side.i h3{color:var(--imp-ink)}
+.side.e h3{color:var(--exp-ink)}
+.side-tag{
+  font-size:10px;
+  font-weight:800;
+  padding:2px 8px;
+  border-radius:999px;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+}
+.side.i .side-tag{background:var(--imp-border);color:var(--imp-ink)}
+.side.e .side-tag{background:var(--exp-border);color:var(--exp-ink)}
+
+.pv{
+  margin-top:11px;
+  font-size:12.5px;
+  border-top:1px dashed var(--line-strong);
+  padding-top:9px;
+  color:var(--mut);
+  line-height:1.7;
+  font-variant-numeric:tabular-nums;
+}
+.pv b{color:var(--ink)}
+.neg{color:var(--bad)!important;font-weight:750}
+.mut{color:var(--mut)}
+
+.advanced-entry{
+  margin-top:8px;
+  border:1px dashed var(--line-strong);
+  border-radius:10px;
+  background:var(--surface);
+  overflow:hidden;
+}
+.advanced-entry summary{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:9px 12px;
+  cursor:pointer;
+  color:var(--ink);
+  font-size:12px;
+  font-weight:700;
+}
 .advanced-entry summary::-webkit-details-marker{display:none}
-.advanced-entry summary:after{content:"＋";font-size:16px;color:#1769aa;margin-left:auto}
-.advanced-entry[open] summary:after{content:"−"}
-.advanced-entry summary small{font-size:10px;font-weight:600;color:#74879a;text-transform:none;letter-spacing:0}
-.advanced-fields{padding:0 11px 11px;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.advanced-entry summary::after{content:"＋";font-size:15px;color:var(--teal);margin-left:auto}
+.advanced-entry[open] summary::after{content:"−"}
+.advanced-entry summary small{font-size:10.5px;font-weight:550;color:var(--mut)}
+.advanced-fields{
+  padding:2px 12px 12px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
 .advanced-fields label:last-child{grid-column:1/-1}
-@media(max-width:650px){.advanced-entry summary{flex-wrap:wrap}.advanced-entry summary small{flex-basis:100%;order:2}.advanced-fields{grid-template-columns:1fr 1fr}}
-@media print{.advanced-entry:not([open]) .advanced-fields{display:none}}
 
-</style></head><body>
-<header><h1>220 kV Warud (Benoda) Substation – Daily Energy Audit</h1><p>MSETCL · EHV Trans (O&amp;M) Division, Amravati</p></header>
-<main>
-<section class="card bar noprint">
- <label>Audit date<input id="date" type="date"></label>
- <label>Reading period – from<input id="pd" type="date"></label>
- <label>Reading period – to<input id="cd" type="date"></label>
- <label>Unit<select id="unit"><option>MWh</option><option>kWh</option><option>GWh</option></select></label>
- <label>Prepared by<input id="by" list="staff" placeholder="Employee name"></label>
- <label>Designation<input id="desig" placeholder="Designation"></label>
- <button class="p" data-act="saveAll">Save audit</button>
- <span id="st" class="mut"></span>
-</section>
-<datalist id="staff"></datalist>
-<nav class="tabs noprint" id="tabs"></nav>
+.bay-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 11px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:700;
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  color:var(--mut);
+}
+.bay-badge.saved{background:var(--teal-soft);border-color:rgba(13,148,136,.3);color:var(--teal-ink)}
+.bay-badge.replaced{background:var(--warn);border-color:var(--warn-border);color:var(--warn-ink)}
 
-<section id="v-entry" class="view on">
- <div class="card"><h2>Bay entry</h2><p class="sub">Choose a bay, enter Import and Export readings together, then use “Save &amp; next bay”. The last reading is filled in from the previous saved audit.</p>
-  <div class="bar"><label>Bay / metering point<select id="bay"></select></label><label>Type<input id="btype" readonly></label><span class="sub">The reading period selected above applies to every bay in this audit.</span></div>
-  <div class="two" id="cards" style="margin-top:12px"></div>
-  <div class="acts"><button class="p" data-act="saveNext">Save &amp; next bay</button><button data-act="saveBay">Save this bay</button><button data-act="clearBay">Clear form</button></div>
- </div>
- <div class="card"><h2>Saved for this date</h2><div class="tw"><table><thead><tr><th>Bay</th><th>Import total</th><th>Export total</th><th></th></tr></thead><tbody id="elist"></tbody></table></div></div>
-</section>
+.acts{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
 
-<section id="v-report" class="view">
- <div class="card"><h2>Audit report</h2><p class="sub" id="rhead"></p><div class="stats" id="rstats"></div><div id="flags"></div>
-  <div class="tw"><table class="rep"><thead><tr><th rowspan="2">Name of bay</th><th colspan="7" class="i">IMPORT</th><th colspan="7" class="e">EXPORT</th></tr>
-  <tr><th class="i">Last reading<br>(date)</th><th class="i">Current reading<br>(date)</th><th class="i">Difference</th><th class="i">MF</th><th class="i">Metered</th><th class="i">Assessment</th><th class="i">Total</th>
-  <th class="e">Last reading<br>(date)</th><th class="e">Current reading<br>(date)</th><th class="e">Difference</th><th class="e">MF</th><th class="e">Metered</th><th class="e">Assessment</th><th class="e">Total</th></tr></thead><tbody id="rbody"></tbody></table></div>
-  <p class="sub" style="margin-top:8px">Difference = Current − Last · Metered = Difference × MF · Total = Metered + Assessment. On a meter replacement date, the old-meter and new-meter intervals are calculated separately.</p>
-  <div class="card" id="dailyReplacementCard" style="margin-top:14px"><h3>Meter replacement readings for this audit date</h3><p class="sub">Both meter readings are shown separately for the replacement date.</p><div class="tw"><table><thead><tr><th>Bay / Line</th><th>Replacement date &amp; time</th><th>Meter</th><th>Serial number</th><th>Import reading</th><th>Export reading</th><th>Import MF</th><th>Export MF</th><th>Calculated energy (Import / Export)</th></tr></thead><tbody id="dailyReplacementBody"></tbody></table></div></div>
-  <div class="acts noprint"><button class="p" data-act="printComplete">Print / Save Complete Audit + Loss Report</button><button data-act="excelComplete">Export Complete Report to Excel</button></div>
- </div>
-</section>
+/* Stat grids inside Report & Monthly */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:10px;
+  margin-bottom:14px;
+}
+.stat{
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:12px 14px;
+}
+.stat small{
+  display:block;
+  font-size:10.5px;
+  font-weight:750;
+  text-transform:uppercase;
+  letter-spacing:.45px;
+  color:var(--mut);
+}
+.stat b{
+  display:block;
+  margin-top:4px;
+  font-size:18px;
+  font-weight:800;
+  color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
 
-<section id="v-loss" class="view"><div class="card"><h2>Bus &amp; transformer loss</h2><p class="sub">Loss % = (Incoming − Outgoing) ÷ Incoming × 100. Check each meter’s direction against the SLD before relying on these figures.</p><div class="tw"><table><thead><tr><th>Element</th><th>Incoming</th><th>Outgoing</th><th>Difference</th><th>Loss %</th></tr></thead><tbody id="lbody"></tbody></table></div></div></section>
+/* Tables */
+.tw{
+  overflow-x:auto;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:var(--surface);
+}
+table{
+  border-collapse:collapse;
+  width:100%;
+  font-size:12.5px;
+  font-variant-numeric:tabular-nums;
+}
+th,td{
+  border-bottom:1px solid var(--line);
+  border-right:1px solid var(--line);
+  padding:8px 10px;
+  text-align:right;
+  white-space:nowrap;
+}
+th:last-child,td:last-child{border-right:0}
+tr:last-child td{border-bottom:0}
+th{
+  background:var(--surface-2);
+  color:var(--ink);
+  text-align:center;
+  font-size:10.5px;
+  font-weight:750;
+  text-transform:uppercase;
+  letter-spacing:.35px;
+}
+td:first-child,th:first-child,.l{text-align:left}
+td small{display:block;color:var(--mut);font-size:10.5px;font-weight:500}
+th.i{background:var(--imp);color:var(--imp-ink)}
+th.e{background:var(--exp);color:var(--exp-ink)}
+tbody tr:nth-child(even){background:var(--surface-2)}
+tbody tr:hover{background:rgba(13,148,136,.06)}
+.rep{min-width:1360px}
 
-<section id="v-monthly" class="view">
- <div class="card noprint"><h2>Monthly audit &amp; daily trend analysis</h2><p class="sub">Monthly opening is taken from the previous meter reading recorded in the first saved audit of the selected month. Closing is taken from the current reading in the last saved audit. Assessed energy is added across saved audit dates. Daily import/export totals are plotted date-wise. Missing opening or closing readings are not treated as zero consumption.</p><div class="bar"><label>Select month<input id="auditMonth" type="month"></label><button class="p" data-act="monthlyGenerate">Generate monthly audit</button><button data-act="monthlyPrint">Print / Save monthly report</button><button data-act="monthlyExcel">Export monthly Excel</button></div></div>
- <div class="card"><h2 id="monthlyHeading">Monthly energy audit</h2><div class="stats" id="monthlyStats"></div><div class="tw"><table><thead><tr><th>Bay / Meter</th><th>First audit date</th><th>Last audit date</th><th>Import opening</th><th>Import closing</th><th>Import MF</th><th>Import metered</th><th>Import assessed</th><th>Import total</th><th>Export opening</th><th>Export closing</th><th>Export MF</th><th>Export metered</th><th>Export assessed</th><th>Export total</th><th>Net import-export</th></tr></thead><tbody id="monthlyBody"></tbody></table></div></div>
- <div class="card"><h2>Meter replacement details</h2><div class="tw"><table><thead><tr><th>Bay / Meter</th><th>Replacement date &amp; time</th><th>Old meter serial</th><th>New meter serial</th><th>Old Import closing</th><th>New Import initial</th><th>Old Export closing</th><th>New Export initial</th><th>Old Import MF</th><th>New Import MF</th><th>Old Export MF</th><th>New Export MF</th></tr></thead><tbody id="monthlyMeterChanges"></tbody></table></div></div>
- <div class="card"><h2>Monthly bus &amp; transformer losses</h2><div class="tw"><table><thead><tr><th>Element</th><th>Incoming</th><th>Outgoing</th><th>Difference</th><th>Loss %</th></tr></thead><tbody id="monthlyLossBody"></tbody></table></div></div>
- <div class="card"><h2>Day-wise Import &amp; Export line graph</h2><p class="sub">Each point represents the total daily energy for all bays saved on that date.</p><canvas id="trendCanvas" width="1200" height="340"></canvas><div class="sub">— Import &nbsp;&nbsp; — Export</div></div>
-</section>
+.flag{
+  background:var(--warn);
+  border:1px solid var(--warn-border);
+  color:var(--warn-ink);
+  border-radius:10px;
+  padding:10px 13px;
+  margin:7px 0;
+  font-size:12.5px;
+  font-weight:550;
+}
 
-<section id="v-hist" class="view"><div class="card"><h2>Saved audits</h2><div class="tw"><table><thead><tr><th>Audit date</th><th>Bays</th><th>Import</th><th>Export</th><th></th></tr></thead><tbody id="hbody"></tbody></table></div></div></section>
+.row3{display:grid;grid-template-columns:2fr 1fr auto;gap:9px;margin-bottom:10px;align-items:end}
+textarea{min-height:110px;font:12px/1.45 ui-monospace,Consolas,monospace}
 
-<section id="v-setup" class="view">
- <div class="card"><h2>Bays &amp; default MF</h2><p class="sub">The MF set here is filled in automatically for new entries.</p>
-  <div class="row3"><input id="nname" placeholder="New bay name"><select id="ntype"></select><button class="p" data-act="addBay">Add bay</button></div>
-  <div class="tw"><table><thead><tr><th>Bay</th><th>Type</th><th>Default MF</th><th></th></tr></thead><tbody id="sbody"></tbody></table></div>
- </div>
- <div class="card"><h2>Meter replacement history</h2>
-  <p class="sub">Record each meter replacement here. Enter the old meter closing and new meter initial readings for Import and Export, along with both meter MFs. The monthly audit will calculate the two meter periods separately and add them.</p>
-  <div class="f2">
-   <label>Bay / metering point<select id="mrBay"></select></label>
-   <label>Replacement date &amp; time<input id="mrWhen" type="datetime-local"></label>
-   <label>Old meter serial number<input id="mrOldSerial" placeholder="Old meter serial number"></label>
-   <label>New meter serial number<input id="mrNewSerial" placeholder="New meter serial number"></label>
-   <label>Old meter closing – Import<input id="mrOldI" type="number" step="any"></label>
-   <label>New meter initial – Import<input id="mrNewI" type="number" step="any"></label>
-   <label>Old meter closing – Export<input id="mrOldE" type="number" step="any"></label>
-   <label>New meter initial – Export<input id="mrNewE" type="number" step="any"></label>
-   <label>Old meter MF – Import<input id="mrOldIMF" type="number" step="any"></label>
-   <label>New meter MF – Import<input id="mrNewIMF" type="number" step="any"></label>
-   <label>Old meter MF – Export<input id="mrOldEMF" type="number" step="any"></label>
-   <label>New meter MF – Export<input id="mrNewEMF" type="number" step="any"></label>
+canvas#trendCanvas{
+  width:100%;
+  height:340px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--surface-2);
+  display:block;
+}
+.chart-legend{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  margin-top:10px;
+  font-size:12px;
+  font-weight:650;
+  color:var(--mut);
+}
+.legend-item{display:inline-flex;align-items:center;gap:7px}
+.legend-swatch{width:14px;height:4px;border-radius:99px}
+
+.app-footer{
+  text-align:center;
+  padding:16px 12px 24px;
+  font-size:12px;
+  color:var(--mut);
+}
+.app-footer b{color:var(--ink)}
+
+/* Responsive Breakpoints */
+@media(max-width:1180px){
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  section.card.bar.context-bar{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+@media(max-width:900px){
+  .app-shell{flex-direction:column;padding-bottom:74px}
+  .sidebar{
+    position:static;
+    width:100%;
+    height:auto;
+    background:transparent;
+    border:0;
+    box-shadow:none;
+  }
+  .brand,.sidebar-foot{display:none}
+  .mobile-theme-btn{display:inline-flex}
+  /* Compact Bottom Navigation */
+  .tabs{
+    position:fixed;
+    left:0;right:0;bottom:0;
+    z-index:60;
+    flex-direction:row;
+    justify-content:space-around;
+    align-items:stretch;
+    gap:2px;
+    padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));
+    background:var(--navy);
+    border-top:1px solid rgba(255,255,255,.14);
+    box-shadow:0 -6px 24px rgba(0,0,0,.22);
+    overflow-x:auto;
+  }
+  .tabs button{
+    flex:1 1 0;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:3px;
+    padding:6px 4px;
+    min-height:50px;
+    font-size:10px;
+    text-align:center;
+    border-radius:8px;
+    white-space:nowrap;
+  }
+  .tabs button.on{
+    box-shadow:none;
+    background:rgba(20,184,166,.22);
+    border-color:rgba(94,234,212,.35);
+  }
+  .tabs button svg{width:17px;height:17px;flex:0 0 17px}
+}
+
+@media(max-width:720px){
+  header.topbar{padding:12px 13px}
+  .topbar-title p{font-size:11px}
+  main{padding:12px 10px 26px}
+  section.card.bar.context-bar{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:13px}
+  .two,.f2,.row3{grid-template-columns:1fr}
+  .card{padding:14px;border-radius:12px}
+  .acts button{flex:1 1 100%}
+  .kpi-grid{gap:9px}
+  .kpi-card{padding:12px}
+  .kpi-val{font-size:17px}
+  canvas#trendCanvas{height:250px}
+}
+
+@media(max-width:420px){
+  section.card.bar.context-bar{grid-template-columns:1fr}
+  .status-chip{display:none}
+}
+
+/* Print Rules */
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  body{background:#fff!important;color:#000!important;padding:0!important}
+  .sidebar,.noprint,.kpi-grid,.app-footer,.mobile-theme-btn,.topbar-actions{display:none!important}
+  .app-shell{display:block;padding:0}
+  header.topbar{position:static;border:0;border-bottom:2px solid #000;box-shadow:none;padding:6px 0 10px;margin-bottom:10px;background:#fff}
+  main{max-width:none;padding:0}
+  .view{display:none!important}
+  .view.on{display:block!important}
+  body.print-combined #v-report,body.print-combined #v-loss{display:block!important}
+  body.print-combined #v-entry,body.print-combined #v-hist,body.print-combined #v-setup,body.print-combined #v-monthly{display:none!important}
+  body.print-combined #v-report,body.print-combined #v-loss{break-inside:avoid}
+  body.print-combined #v-loss{break-before:page}
+  .card{border:0;box-shadow:none;padding:4px 0;background:#fff}
+  .tw{overflow:visible;border:1px solid #999;border-radius:0}
+  .rep{min-width:0;font-size:8px}
+  th,td{padding:3px 3px;white-space:normal;border-color:#999}
+  tr[data-e="0"]{display:none}
+  .advanced-entry:not([open]) .advanced-fields{display:none}
+}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- SCADA Sidebar (Desktop) & Bottom Navigation Host (Mobile) -->
+  <aside class="sidebar noprint" aria-label="Primary navigation">
+    <div>
+      <div class="brand">
+        <div class="brand-top">
+          <div class="brand-badge" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <div>
+            <h1>220 kV Warud</h1>
+            <p>Benoda Substation · SCADA Energy Audit</p>
+          </div>
+        </div>
+        <div class="scada-pill" id="sidebarCloudPill">
+          <span class="pulse-dot offline" id="sidebarCloudDot"></span>
+          <span id="sidebarCloudText">Local Mode</span>
+        </div>
+      </div>
+
+      <nav class="tabs noprint" id="tabs"></nav>
+    </div>
+
+    <div class="sidebar-foot">
+      <button class="theme-btn" type="button" data-act="toggleTheme" id="themeToggle">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <span id="themeToggleLabel">Dark theme</span>
+      </button>
+      <div class="dev-credit">Developed by <b>Prashant D. Patil.</b></div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="workspace">
+    <header class="topbar">
+      <div class="topbar-title">
+        <h1>220 kV Warud (Benoda) Substation – Daily Energy Audit</h1>
+        <p>MSETCL · EHV Trans (O&amp;M) Division, Amravati · Energy Management Console</p>
+      </div>
+      <div class="topbar-actions noprint">
+        <span class="status-chip local" id="headerCloudBadge">Local storage</span>
+        <button type="button" class="mobile-theme-btn" data-act="toggleTheme" aria-label="Toggle theme" title="Switch light / dark theme">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Executive KPI Summary Strip -->
+      <section class="kpi-grid noprint" id="kpi-strip" aria-label="Daily and monthly summary">
+        <div class="kpi-card">
+          <div class="kpi-head">
+            <span class="kpi-label">Daily Import</span>
+            <span class="kpi-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+          </div>
+          <div class="kpi-val" id="kpiImport">0.000 MWh</div>
+          <div class="kpi-sub"><span id="kpiImportSub">0 / 0 bays entered</span></div>
+        </div>
+
+        <div class="kpi-card exp">
+          <div class="kpi-head">
+            <span class="kpi-label">Daily Export</span>
+            <span class="kpi-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 15V3m0 0l-4 4m4-4l4 4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+          </div>
+          <div class="kpi-val" id="kpiExport">0.000 MWh</div>
+          <div class="kpi-sub"><span id="kpiExportSub">Net: 0.000 MWh</span></div>
+        </div>
+
+        <div class="kpi-card loss" id="kpiLossCard">
+          <div class="kpi-head">
+            <span class="kpi-label">Substation Energy Loss</span>
+            <span class="kpi-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+          </div>
+          <div class="kpi-val" id="kpiLoss">—</div>
+          <div class="kpi-sub"><span id="kpiLossSub">Diff: 0.000 MWh</span></div>
+        </div>
+
+        <div class="kpi-card month">
+          <div class="kpi-head">
+            <span class="kpi-label">Monthly Progress</span>
+            <span class="kpi-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+          </div>
+          <div class="kpi-val" id="kpiMonth">0 Days</div>
+          <div class="kpi-sub"><span id="kpiMonthSub">0.000 MWh monthly import</span></div>
+          <div class="kpi-progress"><span id="kpiMonthBar" style="width:0%"></span></div>
+        </div>
+      </section>
+
+      <!-- Audit Context Bar -->
+      <section class="card bar context-bar noprint">
+        <label>Audit date<input id="date" type="date"></label>
+        <label>Reading period – from<input id="pd" type="date"></label>
+        <label>Reading period – to<input id="cd" type="date"></label>
+        <label>Unit<select id="unit"><option>MWh</option><option>kWh</option><option>GWh</option></select></label>
+        <label>Prepared by<input id="by" list="staff" placeholder="Employee name"></label>
+        <label>Designation<input id="desig" placeholder="Designation"></label>
+        <button class="p" data-act="saveAll">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          Save audit
+        </button>
+        <span id="st" class="mut"></span>
+      </section>
+      <datalist id="staff"></datalist>
+
+      <!-- VIEW 1: BAY ENTRY -->
+      <section id="v-entry" class="view on">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Bay meter reading entry</h2>
+              <p class="sub" style="margin-bottom:0">Choose a bay, enter Import and Export readings together, then use “Save &amp; next bay”. Previous readings auto-fill from the last saved audit.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <span class="bay-badge" id="bayStatusBadge">Pending entry</span>
+              <span class="bay-badge replaced" id="bayReplaceBadge" style="display:none">Meter replaced on this date</span>
+            </div>
+          </div>
+
+          <div class="bar" style="margin-top:12px">
+            <label>Bay / metering point<select id="bay"></select></label>
+            <label>Type<input id="btype" readonly></label>
+            <span class="sub" style="margin-bottom:8px">The reading period selected above applies to every bay in this audit.</span>
+          </div>
+
+          <div class="two" id="cards" style="margin-top:12px"></div>
+
+          <div class="acts">
+            <button class="teal" data-act="saveNext">Save &amp; next bay</button>
+            <button class="p" data-act="saveBay">Save this bay</button>
+            <button data-act="clearBay">Clear form</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Saved bays for this date</h2>
+          <p class="sub">Click Edit to inspect or update readings for any bay recorded on the selected audit date.</p>
+          <div class="tw">
+            <table>
+              <thead><tr><th>Bay</th><th>Import total</th><th>Export total</th><th>Action</th></tr></thead>
+              <tbody id="elist"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: AUDIT REPORT -->
+      <section id="v-report" class="view">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Daily energy audit report</h2>
+              <p class="sub" id="rhead" style="margin-bottom:0"></p>
+            </div>
+            <div class="acts noprint" style="margin-top:0">
+              <button class="p" data-act="printComplete">Print / Save Complete Audit + Loss Report</button>
+              <button class="teal" data-act="excelComplete">Export Complete Report to Excel</button>
+            </div>
+          </div>
+
+          <div class="stats" id="rstats"></div>
+          <div id="flags"></div>
+
+          <div class="tw">
+            <table class="rep">
+              <thead>
+                <tr>
+                  <th rowspan="2">Name of bay</th>
+                  <th colspan="7" class="i">IMPORT</th>
+                  <th colspan="7" class="e">EXPORT</th>
+                </tr>
+                <tr>
+                  <th class="i">Last reading<br>(date)</th><th class="i">Current reading<br>(date)</th><th class="i">Difference</th><th class="i">MF</th><th class="i">Metered</th><th class="i">Assessment</th><th class="i">Total</th>
+                  <th class="e">Last reading<br>(date)</th><th class="e">Current reading<br>(date)</th><th class="e">Difference</th><th class="e">MF</th><th class="e">Metered</th><th class="e">Assessment</th><th class="e">Total</th>
+                </tr>
+              </thead>
+              <tbody id="rbody"></tbody>
+            </table>
+          </div>
+          <p class="sub" style="margin-top:10px;margin-bottom:0">Difference = Current − Last · Metered = Difference × MF · Total = Metered + Assessment. On a meter replacement date, the old-meter and new-meter intervals are calculated separately.</p>
+
+          <div class="card" id="dailyReplacementCard" style="margin-top:14px;margin-bottom:0">
+            <h3>Meter replacement readings for this audit date</h3>
+            <p class="sub">Both meter readings are shown separately for the replacement date.</p>
+            <div class="tw">
+              <table>
+                <thead><tr><th>Bay / Line</th><th>Replacement date &amp; time</th><th>Meter</th><th>Serial number</th><th>Import reading</th><th>Export reading</th><th>Import MF</th><th>Export MF</th><th>Calculated energy (Import / Export)</th></tr></thead>
+                <tbody id="dailyReplacementBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: LOSS -->
+      <section id="v-loss" class="view">
+        <div class="card">
+          <h2>Bus &amp; transformer loss statement</h2>
+          <p class="sub">Loss % = (Incoming − Outgoing) ÷ Incoming × 100. Verify each meter’s direction against the SLD before relying on these figures.</p>
+          <div class="tw">
+            <table>
+              <thead><tr><th>Element</th><th>Incoming</th><th>Outgoing</th><th>Difference</th><th>Loss %</th></tr></thead>
+              <tbody id="lbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: MONTHLY & TRENDS -->
+      <section id="v-monthly" class="view">
+        <div class="card noprint">
+          <div class="card-head">
+            <div>
+              <h2>Monthly audit &amp; daily trend analysis</h2>
+              <p class="sub" style="margin-bottom:0">Opening is taken from the previous reading in the first saved audit of the month; closing from the last saved audit. Assessed energy is summed across saved dates.</p>
+            </div>
+            <span class="bay-badge" id="monthlySaveBadge">Select month to generate</span>
+          </div>
+          <div class="bar" style="margin-top:12px">
+            <label>Select month<input id="auditMonth" type="month"></label>
+            <button class="p" data-act="monthlyGenerate">Generate monthly audit</button>
+            <button class="teal" data-act="saveMonthly">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              Save Monthly Audit
+            </button>
+            <button data-act="monthlyPrint">Print / Save monthly report</button>
+            <button data-act="monthlyExcel">Export monthly Excel</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 id="monthlyHeading">Monthly energy audit</h2>
+          <div class="stats" id="monthlyStats"></div>
+          <div class="tw">
+            <table>
+              <thead>
+                <tr>
+                  <th>Bay / Meter</th><th>First audit date</th><th>Last audit date</th>
+                  <th class="i">Import opening</th><th class="i">Import closing</th><th class="i">Import MF</th><th class="i">Import metered</th><th class="i">Import assessed</th><th class="i">Import total</th>
+                  <th class="e">Export opening</th><th class="e">Export closing</th><th class="e">Export MF</th><th class="e">Export metered</th><th class="e">Export assessed</th><th class="e">Export total</th>
+                  <th>Net import-export</th>
+                </tr>
+              </thead>
+              <tbody id="monthlyBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Day-wise Import &amp; Export trend chart</h2>
+          <p class="sub">Each data point shows the total daily substation energy across all bays saved on that date.</p>
+          <canvas id="trendCanvas" width="1200" height="340"></canvas>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-imp)"></span> Import Energy</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-exp)"></span> Export Energy</span>
+          </div>
+        </div>
+
+        <div class="two">
+          <div class="card">
+            <h2>Monthly bus &amp; transformer losses</h2>
+            <div class="tw">
+              <table>
+                <thead><tr><th>Element</th><th>Incoming</th><th>Outgoing</th><th>Difference</th><th>Loss %</th></tr></thead>
+                <tbody id="monthlyLossBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Meter replacement details</h2>
+            <div class="tw">
+              <table>
+                <thead><tr><th>Bay / Meter</th><th>Replacement date &amp; time</th><th>Old meter serial</th><th>New meter serial</th><th>Old Import closing</th><th>New Import initial</th><th>Old Export closing</th><th>New Export initial</th><th>Old Import MF</th><th>New Import MF</th><th>Old Export MF</th><th>New Export MF</th></tr></thead>
+                <tbody id="monthlyMeterChanges"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: SAVED AUDITS -->
+      <section id="v-hist" class="view">
+        <div class="card">
+          <h2>Saved daily audits</h2>
+          <p class="sub">Open any saved date to review or edit readings, or delete local browser records (tap twice to confirm deletion).</p>
+          <div class="tw">
+            <table>
+              <thead><tr><th>Audit date</th><th>Bays</th><th>Import</th><th>Export</th><th>Actions</th></tr></thead>
+              <tbody id="hbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: SETUP -->
+      <section id="v-setup" class="view">
+        <div class="card">
+          <h2>Bays &amp; default MF</h2>
+          <p class="sub">The multiplying factor (MF) configured here is filled in automatically for new entries.</p>
+          <div class="row3">
+            <input id="nname" placeholder="New bay name">
+            <select id="ntype"></select>
+            <button class="p" data-act="addBay">Add bay</button>
+          </div>
+          <div class="tw">
+            <table>
+              <thead><tr><th>Bay</th><th>Type</th><th>Default MF</th><th>Action</th></tr></thead>
+              <tbody id="sbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Meter replacement history</h2>
+          <p class="sub">Record each meter replacement here. Enter the old meter closing and new meter initial readings for Import and Export, along with both meter MFs. Daily and monthly audits calculate the two meter periods separately and add them.</p>
+          <div class="f2">
+            <label>Bay / metering point<select id="mrBay"></select></label>
+            <label>Replacement date &amp; time<input id="mrWhen" type="datetime-local"></label>
+            <label>Old meter serial number<input id="mrOldSerial" placeholder="Old meter serial number"></label>
+            <label>New meter serial number<input id="mrNewSerial" placeholder="New meter serial number"></label>
+            <label>Old meter closing – Import<input id="mrOldI" type="number" step="any"></label>
+            <label>New meter initial – Import<input id="mrNewI" type="number" step="any"></label>
+            <label>Old meter closing – Export<input id="mrOldE" type="number" step="any"></label>
+            <label>New meter initial – Export<input id="mrNewE" type="number" step="any"></label>
+            <label>Old meter MF – Import<input id="mrOldIMF" type="number" step="any"></label>
+            <label>New meter MF – Import<input id="mrNewIMF" type="number" step="any"></label>
+            <label>Old meter MF – Export<input id="mrOldEMF" type="number" step="any"></label>
+            <label>New meter MF – Export<input id="mrNewEMF" type="number" step="any"></label>
+          </div>
+          <div class="acts"><button class="p" data-act="addMeterChange">Save meter replacement</button></div>
+          <div class="tw" style="margin-top:12px">
+            <table>
+              <thead><tr><th>Bay</th><th>Replacement date &amp; time</th><th>Old meter</th><th>New meter</th><th>Action</th></tr></thead>
+              <tbody id="meterChangeBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Employee name management</h2>
+          <p class="sub">Add or delete employee names used in the “Prepared by” field. Designation is filled automatically. Once connected, the master list is stored in Google Sheets and shared across computers.</p>
+          <div class="row3">
+            <input id="employeeName" placeholder="Employee name">
+            <input id="employeeDesignation" placeholder="Designation">
+            <button class="p" data-act="addEmployee">Add employee</button>
+          </div>
+          <div class="tw">
+            <table>
+              <thead><tr><th class="l">Employee name</th><th class="l">Designation</th><th>Action</th></tr></thead>
+              <tbody id="employeeBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Google Sheets Cloud Database</h2>
+          <p class="sub">Connect this software to a Google Apps Script Web App. Daily audits, monthly statements, bay master and employee master are stored centrally in Google Sheets.</p>
+          <div class="f2">
+            <label>Google Apps Script Web App URL<input id="cloudUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off"></label>
+            <label>Shared access key<input id="cloudKey" type="password" placeholder="Enter the same key configured in Apps Script"></label>
+          </div>
+          <div class="acts">
+            <button class="p" data-act="cloudConnect">Connect &amp; Sync All Data</button>
+            <button class="teal" data-act="cloudSettings">Save Bay &amp; Employee Master to Cloud</button>
+          </div>
+          <div class="flag" id="cloudStatus" style="margin-top:12px">Not connected. Configure the Web App URL and access key after deploying the Google Apps Script.</div>
+          <p class="sub" id="cloudLockNote" style="margin-bottom:0">The Web App URL will be locked on this browser after the first successful connection. It will not be editable accidentally.</p>
+        </div>
+
+        <div class="card">
+          <h2>Local Backup &amp; Restore</h2>
+          <p class="sub">Show backup, copy the text and keep it safe. To restore or move data from another file, paste the backup text and tap Restore.</p>
+          <textarea id="bk" placeholder="Backup JSON text"></textarea>
+          <div class="acts">
+            <button data-act="backup">Show backup</button>
+            <button class="p" data-act="restore">Restore from text</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="app-footer">
+        220 kV Warud (Benoda) Substation Energy Audit System · <b>Developed by Prashant D. Patil.</b>
+      </footer>
+    </main>
   </div>
-  <div class="acts"><button class="p" data-act="addMeterChange">Save meter replacement</button></div>
-  <div class="tw"><table><thead><tr><th>Bay</th><th>Replacement date &amp; time</th><th>Old meter</th><th>New meter</th><th>Action</th></tr></thead><tbody id="meterChangeBody"></tbody></table></div>
- </div>
- <div class="card"><h2>Employee name management</h2>
-  <p class="sub">Add or delete employee names used in the “Prepared by” field. Designation is filled automatically. Once connected, the master list is stored in Google Sheets and shared across computers. Entries remain until you explicitly delete them.</p>
-  <div class="row3"><input id="employeeName" placeholder="Employee name"><input id="employeeDesignation" placeholder="Designation"><button class="p" data-act="addEmployee">Add employee</button></div>
-  <div class="tw"><table><thead><tr><th class="l">Employee name</th><th class="l">Designation</th><th>Action</th></tr></thead><tbody id="employeeBody"></tbody></table></div>
- </div>
+</div>
 
- <div class="card"><h2>Google Sheets Cloud Database</h2>
-  <p class="sub">Connect this software to a Google Apps Script Web App. Daily audits, bay master and employee master are stored centrally in Google Sheets. Connect once on each computer; the master lists will then synchronise automatically. Entries remain until explicitly deleted.</p>
-  <div class="f2">
-   <label>Google Apps Script Web App URL<input id="cloudUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off"></label>
-   <label>Shared access key<input id="cloudKey" type="password" placeholder="Enter the same key configured in Apps Script"></label>
-  </div>
-  <div class="acts"><button class="p" data-act="cloudConnect">Connect &amp; Sync All Data</button><button data-act="cloudSettings">Save Bay &amp; Employee Master to Cloud</button></div>
-  <div class="flag" id="cloudStatus">Not connected. Configure the Web App URL and access key after deploying the Google Apps Script.</div><p class="sub" id="cloudLockNote">The Web App URL will be locked on this browser after the first successful connection. It will not be editable accidentally.</p>
- </div>
- <div class="card"><h2>Backup</h2><p class="sub">Show backup, copy the text and keep it safe. To restore (or move data from your old file), paste the backup text and tap Restore.</p>
-  <textarea id="bk" placeholder="Backup text"></textarea><div class="acts"><button data-act="backup">Show backup</button><button class="p" data-act="restore">Restore from text</button></div></div>
-</section>
-</main>
 <script>
 (function(){"use strict";
 var $=function(i){return document.getElementById(i)},E=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
@@ -198,7 +1246,14 @@ function ST(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:
 function SV(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 var staff=ST("warudEA_staff",null)||STAFF.map(function(x){return x.slice()}),bays=ST("warudEA_meters",null)||DEF.map(function(x){return Object.assign({},x)}),rec={};
 var D=function(){return $("date").value};
-var TABS=[["entry","Entry"],["report","Audit report"],["loss","Loss"],["monthly","Monthly & Trends"],["hist","Saved audits"],["setup","Setup"]];
+var TABS=[
+  ["entry","Entry",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>'],
+  ["report","Audit report",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>'],
+  ["loss","Loss",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>'],
+  ["monthly","Monthly & Trends",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>'],
+  ["hist","Saved audits",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>'],
+  ["setup","Setup",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>']
+];
 var FIELDS=["ip","ic","imf","ida","iar","ep","ec","emf","eda","ear","pd","cd"];
 function status(t){$("st").textContent=t}
 function mfOf(b){var d=b.meterDetails||{};return String((d.common||d.import||d.export||{}).mf||"")}
@@ -208,23 +1263,33 @@ function side(r,p){var diff=N(r[p+"c"])-N(r[p+"p"]),mf=N(r[p+"mf"]),met=diff*mf,
 function savedDates(){var o=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^warudEA_\d{4}-\d{2}-\d{2}$/.test(k))o.push(k.slice(8))}}catch(e){}return o.sort()}
 function prevAudit(id,date){var ds=savedDates().filter(function(d){return d<date}).reverse();for(var i=0;i<ds.length;i++){var r=(ST("warudEA_"+ds[i],{}).readings||{})[id];if(r)return{date:ds[i],rec:r}}return null}
 function card(p,t){var f=function(k,l,x){return'<label>'+l+'<input id="'+p+k+'" type="number" step="any" inputmode="decimal"'+(x||"")+'></label>'};
- return'<div class="side '+p+'"><h3>'+t+'</h3><div class="f2">'+f("p","Last reading")+f("c","Current reading")+'</div><details class="advanced-entry"><summary><span>Additional adjustments</span><small>MF · Assessed energy · Reason</small></summary><div class="advanced-fields">'+f("mf","MF")+f("da","Assessed energy")+'<label>Assessment reason<input id="'+p+'ar" placeholder="Outage / meter fault / reference"></label></div></details><div class="pv" id="'+p+'v"></div></div>'}
+ var tag=p==="i"?"Incoming":"Outgoing";
+ return'<div class="side '+p+'"><h3>'+t+' <span class="side-tag">'+tag+'</span></h3><div class="f2">'+f("p","Last reading")+f("c","Current reading")+'</div><details class="advanced-entry"><summary><span>Additional adjustments</span><small>MF · Assessed energy · Reason</small></summary><div class="advanced-fields">'+f("mf","MF")+f("da","Assessed energy")+'<label>Assessment reason<input id="'+p+'ar" placeholder="Outage / meter fault / reference"></label></div></details><div class="pv" id="'+p+'v"></div></div>'}
 function read(){var r={};FIELDS.forEach(function(k){r[k]=$(k).value});return r}
 function preview(){var r=read();["i","e"].forEach(function(p){var s=side(r,p);$(p+"v").innerHTML='Difference <b class="'+(s.diff<0?"neg":"")+'">'+F(s.diff)+'</b> · Metered <b>'+F(s.met)+'</b> · Total <b>'+F(s.tot)+'</b>'+(s.diff<0?'<br><span class="neg">Current is lower than last – check for rollover or a typing error.</span>':"")})}
+function updateBayBadges(b){
+ var badge=$("bayStatusBadge"),repBadge=$("bayReplaceBadge");
+ if(!b||!badge)return;
+ var isSaved=!!cur()[b.id];
+ badge.textContent=isSaved?"Saved for this date":"Pending entry";
+ badge.classList.toggle("saved",isSaved);
+ if(repBadge){
+  var ch=meterChangeForDate(b,D());
+  repBadge.style.display=ch?"inline-flex":"none";
+ }
+}
 function loadBay(){var b=bay();if(!b)return;$("btype").value=b.type;var pv=prevAudit(b.id,D()),saved=cur()[b.id]||{},ch=meterChangeForDate(b,D());
  var r={ip:pv?pv.rec.ic:"",ep:pv?pv.rec.ec:"",pd:pv?pv.date:"",imf:mfOf(b)||(pv?pv.rec.imf||"":""),emf:mfOf(b)||(pv?pv.rec.emf||"":""),ida:"0",eda:"0",iar:"",ear:"",ic:"",ec:"",cd:D()};
  Object.keys(saved).forEach(function(k){if(saved[k]!==""&&saved[k]!=null)r[k]=saved[k]});
- // Replacement date: Last reading fields display the old meter's final reading.
- // The calculation separately uses previous audit -> old closing and new initial -> current.
  if(ch){r.ip=ch.newI;r.ep=ch.newE;r.imf=ch.newIMF;r.emf=ch.newEMF;}
  r.pd=$("pd").value||r.pd; r.cd=$("cd").value||r.cd;
- FIELDS.forEach(function(k){$(k).value=r[k]==null?"":r[k]});preview()}
+ FIELDS.forEach(function(k){$(k).value=r[k]==null?"":r[k]});updateBayBadges(b);preview()}
 function persist(){var d=D(),snap={date:d,periodStart:$("pd").value,periodEnd:$("cd").value,unit:$("unit").value,prepared:$("by").value,designation:$("desig").value,meters:bays,employees:staff,readings:cur(),saved:new Date().toISOString()};SV("warudEA_"+d,snap);return snap}
 function saveBay(next){var b=bay(),r=read();if(!b)return;if(r.ic===""&&r.ec===""){status("Enter at least one current reading first.");return}
  cur()[b.id]=r;var snap=persist();var i=bays.indexOf(b);renderAll();status("Saved locally: "+b.name);if(cloudReady())cloudSaveDaily(snap,false,b.id);
- if(next&&i<bays.length-1){$("bay").value=bays[i+1].id;loadBay()}else{$("bay").value=b.id}}
+ if(next&&i<bays.length-1){$("bay").value=bays[i+1].id;loadBay()}else{$("bay").value=b.id;updateBayBadges(b)}}
 function bayOptions(){var old=$("bay").value,c=cur();$("bay").innerHTML=bays.map(function(b){return'<option value="'+E(b.id)+'">'+(c[b.id]?"✓ ":"")+E(b.name)+'</option>'}).join("");if(bays.some(function(b){return b.id===old}))$("bay").value=old}
-function renderEntry(){var c=cur();$("elist").innerHTML=bays.filter(function(b){return c[b.id]}).map(function(b){var i=sideForBay(c[b.id],b,"i",D()),e=sideForBay(c[b.id],b,"e",D());return'<tr><td>'+E(b.name)+'</td><td>'+F(i.tot)+'</td><td>'+F(e.tot)+'</td><td><button data-act="edit" data-id="'+E(b.id)+'">Edit</button></td></tr>'}).join("")||'<tr><td colspan="4" class="l mut">No bays saved for this date yet.</td></tr>'}
+function renderEntry(){var c=cur();$("elist").innerHTML=bays.filter(function(b){return c[b.id]}).map(function(b){var i=sideForBay(c[b.id],b,"i",D()),e=sideForBay(c[b.id],b,"e",D());return'<tr><td>'+E(b.name)+'</td><td>'+F(i.tot)+'</td><td>'+F(e.tot)+'</td><td><button data-act="edit" data-id="'+E(b.id)+'">Edit</button></td></tr>'}).join("")||'<tr><td colspan="4" class="l mut">No bays saved for this date yet.</td></tr>';updateBayBadges(bay())}
 function meterChangeForDate(b,date){return (b.meterChanges||[]).filter(function(x){return String(x.when||"").slice(0,10)===date}).sort(function(a,z){return String(a.when).localeCompare(String(z.when))})[0]||null}
 function sideForBay(r,b,p,date){var ch=meterChangeForDate(b,date||D());return ch?replacementSide(r,b,ch,p):side(r,p)}
 function replacementSide(r,b,ch,p){var prev=prevAudit(b.id,D()),priorRaw=prev&&prev.rec?prev.rec[p+"c"]:r[p+"p"],prior=N(priorRaw),oldRaw=ch["old"+p.toUpperCase()],newRaw=ch["new"+p.toUpperCase()],curRaw=r[p+"c"],oldClose=N(oldRaw),newOpen=N(newRaw),oldMF=N(ch["old"+p.toUpperCase()+"MF"]||r[p+"mf"]||mfOf(b)),newMF=N(ch["new"+p.toUpperCase()+"MF"]),oldEnergy=(oldClose-prior)*oldMF,newEnergy=(N(curRaw)-newOpen)*newMF,ass=N(r[p+"da"]);return{diff:(oldClose-prior)+(N(curRaw)-newOpen),mf:"Multiple",met:oldEnergy+newEnergy,ass:ass,tot:oldEnergy+newEnergy+ass,prior:prior,oldClose:oldClose,newOpen:newOpen,current:N(curRaw),oldMF:oldMF,newMF:newMF,oldEnergy:oldEnergy,newEnergy:newEnergy,prevDate:prev?prev.date:"",valid:priorRaw!==""&&priorRaw!=null&&oldRaw!==""&&newRaw!==""&&curRaw!==""&&oldMF>0&&newMF>0}}
@@ -269,24 +1334,118 @@ function monthlyCloudPayload(snap){
  return {month:month,periodStart:snap.periodStart||"",periodEnd:snap.periodEnd||snap.date||"",unit:snap.unit||"MWh",prepared:snap.prepared||"",designation:snap.designation||"",auditDate:snap.date||"",rows:rows,losses:loss,meterChanges:bays.flatMap(function(b){return (b.meterChanges||[]).filter(function(x){return String(x.when||"").slice(0,7)===month}).map(function(x){return [b.name,x.when,x.oldSerial,x.newSerial,x.oldI,x.newI,x.oldE,x.newE,x.oldIMF,x.newIMF,x.oldEMF,x.newEMF]})}),totalBays:bays.length,enteredBays:rows.length};
 }
 
+function updateKPIs(){
+ var c=cur(),u=$("unit").value,ent=bays.filter(function(b){return c[b.id]}),ti=0,te=0;
+ ent.forEach(function(b){ti+=sideForBay(c[b.id],b,"i",D()).tot;te+=sideForBay(c[b.id],b,"e",D()).tot});
+ $("kpiImport").textContent=F(ti)+" "+u;
+ $("kpiImportSub").textContent=ent.length+" / "+bays.length+" bays entered";
+ $("kpiExport").textContent=F(te)+" "+u;
+ $("kpiExportSub").textContent="Net: "+F(ti-te)+" "+u;
+
+ var T=function(t){return bays.filter(function(b){return b.type===t})},S=function(l,p){return l.reduce(function(a,b){return a+(c[b.id]?sideForBay(c[b.id],b,p,D()).tot:0)},0)};
+ var L220=T(TYPES[0]),L132=T(TYPES[1]),F33=T(TYPES[7]);
+ var inc=S(L220,"i")+S(L132,"i"),out=S(L220,"e")+S(L132,"e")+S(F33,"e"),diff=inc-out;
+ var lossCard=$("kpiLossCard");
+ $("kpiLoss").textContent=inc>0?F(diff/inc*100)+"%":"—";
+ $("kpiLossSub").textContent="Diff: "+F(diff)+" "+u;
+ if(lossCard)lossCard.classList.toggle("alert",inc>0&&diff<0);
+
+ var month=($("auditMonth")&&$("auditMonth").value)||D().slice(0,7);
+ var m=monthlyData(month);
+ var parts=month.split("-"),daysInMonth=(parts.length===2)?new Date(Number(parts[0]),Number(parts[1]),0).getDate():30;
+ var pct=Math.min(100,Math.round((m.audits.length/Math.max(1,daysInMonth))*100));
+ $("kpiMonth").textContent=m.audits.length+" / "+daysInMonth+" Days";
+ $("kpiMonthSub").textContent=month+" · Import "+F(m.totals.i)+" "+u;
+ if($("kpiMonthBar"))$("kpiMonthBar").style.width=pct+"%";
+}
+
+function updateMonthlyBadge(month){
+ var badge=$("monthlySaveBadge");if(!badge)return;
+ var saved=ST("warudEA_monthly_"+month,null);
+ if(saved&&saved.savedAt){badge.textContent="Saved "+saved.savedAt.slice(0,10);badge.classList.add("saved")}
+ else{badge.textContent="Monthly audit: "+month;badge.classList.remove("saved")}
+}
+
 function renderMonthly(){var month=$("auditMonth").value||D().slice(0,7),m=monthlyData(month),u=$("unit").value;$("auditMonth").value=month;$("monthlyHeading").textContent="Monthly Energy Audit – "+month;
  $("monthlyStats").innerHTML=[["First audit date",m.audits.length?dmy(m.audits[0].date):"—"],["Last audit date",m.audits.length?dmy(m.audits[m.audits.length-1].date):"—"],["Audit days",m.audits.length],["Monthly Import",F(m.totals.i)+" "+u],["Monthly Export",F(m.totals.e)+" "+u],["Net Import − Export",F(m.totals.i-m.totals.e)+" "+u]].map(function(x){return'<div class="stat"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>'}).join("");
  $("monthlyBody").innerHTML=m.rows.map(function(r){return'<tr><td class="l">'+E(r.bay.name)+'</td><td>'+dmy(r.first)+'</td><td>'+dmy(r.last)+'</td><td>'+F(r.i.opening)+'</td><td>'+F(r.i.closing)+'</td><td>'+F(r.i.mf)+'</td><td>'+F(r.i.metered)+'</td><td>'+F(r.i.assessed)+'</td><td><b>'+F(r.i.total)+'</b></td><td>'+F(r.e.opening)+'</td><td>'+F(r.e.closing)+'</td><td>'+F(r.e.mf)+'</td><td>'+F(r.e.metered)+'</td><td>'+F(r.e.assessed)+'</td><td><b>'+F(r.e.total)+'</b></td><td>'+F(r.i.total-r.e.total)+'</td></tr>'}).join("")||'<tr><td colspan="16" class="l">No saved audits for this month.</td></tr>';
  var replacements=[];m.rows.forEach(function(r){(r.replacements||[]).forEach(function(x){replacements.push([r.bay.name,x.when,x.oldSerial,x.newSerial,x.oldI,x.newI,x.oldE,x.newE,x.oldIMF,x.newIMF,x.oldEMF,x.newEMF])})});
  $("monthlyMeterChanges").innerHTML=replacements.map(function(x){return '<tr>'+x.map(function(v){return '<td>'+E(v)+'</td>'}).join('')+'</tr>'}).join('')||'<tr><td colspan="12" class="l mut">No meter replacement recorded for this month.</td></tr>';
- var c={};m.rows.forEach(function(r){var i=r.i,e=r.e;c[r.bay.id]={ip:0,ic:i.total,imf:1,ida:0,ep:0,ec:e.total,emf:1,eda:0}});$("monthlyLossBody").innerHTML=lossRowsFor(c).map(function(r){var d=r[1]-r[2];return'<tr><td class="l">'+r[0]+'</td><td>'+F(r[1])+'</td><td>'+F(r[2])+'</td><td>'+F(d)+'</td><td>'+(r[1]?F(d/r[1]*100)+"%":"—")+'</td></tr>'}).join("");drawTrend(month,m.audits);}
-function drawTrend(month,audits){var cv=$("trendCanvas");if(!cv)return;var ctx=cv.getContext("2d"),w=cv.width,h=cv.height;ctx.clearRect(0,0,w,h);ctx.font="13px Arial";if(!audits.length){ctx.fillText("No saved daily audits for this month",20,35);return}var vals=audits.map(function(a){var im=0,ex=0;Object.keys(a.readings||{}).forEach(function(k){var bb=bays.filter(function(x){return x.id===k})[0],rr=a.readings[k];im+=(bb?sideForBay(rr,bb,"i",a.date).tot:side(rr,"i").tot);ex+=(bb?sideForBay(rr,bb,"e",a.date).tot:side(rr,"e").tot)});return{d:a.date.slice(8),i:im,e:ex}}),max=Math.max(1,...vals.map(function(v){return Math.max(v.i,v.e)})),L=65,R=25,T=25,B=48,pw=w-L-R,ph=h-T-B;ctx.strokeStyle="#9aa9b7";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(L,T);ctx.lineTo(L,T+ph);ctx.lineTo(w-R,T+ph);ctx.stroke();for(var j=0;j<=4;j++){var y=T+ph-j*ph/4;ctx.fillStyle="#607386";ctx.fillText(F(max*j/4),4,y+4);ctx.strokeStyle="#e1e7ed";ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(w-R,y);ctx.stroke()}function line(key,color){ctx.strokeStyle=color;ctx.lineWidth=3;ctx.beginPath();vals.forEach(function(v,i){var x=L+(vals.length===1?pw/2:i*pw/(vals.length-1)),y=T+ph-v[key]/max*ph;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.stroke();ctx.fillStyle=color;vals.forEach(function(v,i){var x=L+(vals.length===1?pw/2:i*pw/(vals.length-1)),y=T+ph-v[key]/max*ph;ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill()})}line("i","#24618f");line("e","#23834d");ctx.fillStyle="#607386";vals.forEach(function(v,i){var x=L+(vals.length===1?pw/2:i*pw/(vals.length-1));ctx.fillText(v.d,x-8,h-18)});ctx.fillStyle="#24618f";ctx.fillText("Import",w-150,18);ctx.fillStyle="#23834d";ctx.fillText("Export",w-80,18)}
+ var c={};m.rows.forEach(function(r){var i=r.i,e=r.e;c[r.bay.id]={ip:0,ic:i.total,imf:1,ida:0,ep:0,ec:e.total,emf:1,eda:0}});$("monthlyLossBody").innerHTML=lossRowsFor(c).map(function(r){var d=r[1]-r[2];return'<tr><td class="l">'+r[0]+'</td><td>'+F(r[1])+'</td><td>'+F(r[2])+'</td><td>'+F(d)+'</td><td class="'+(r[1]>0&&d<0?"neg":"")+'">'+(r[1]?F(d/r[1]*100)+"%":"—")+'</td></tr>'}).join("");updateMonthlyBadge(month);drawTrend(month,m.audits);}
+
+function drawTrend(month,audits){
+ var cv=$("trendCanvas");if(!cv)return;
+ var cs=getComputedStyle(document.documentElement);
+ var gridCol=cs.getPropertyValue("--chart-grid").trim()||"#e1e9f2";
+ var axisCol=cs.getPropertyValue("--chart-axis").trim()||"#8fa3b8";
+ var mutCol=cs.getPropertyValue("--mut").trim()||"#5a7088";
+ var surfCol=cs.getPropertyValue("--surface").trim()||"#ffffff";
+ var impCol=cs.getPropertyValue("--chart-imp").trim()||"#155a96";
+ var expCol=cs.getPropertyValue("--chart-exp").trim()||"#0d9488";
+ var ctx=cv.getContext("2d"),w=cv.width,h=cv.height;
+ ctx.clearRect(0,0,w,h);
+ ctx.font="600 13px Inter,Segoe UI,Arial,sans-serif";
+ if(!audits.length){
+  ctx.fillStyle=mutCol;
+  ctx.fillText("No saved daily audits for "+month+" yet.",28,42);
+  return;
+ }
+ var vals=audits.map(function(a){var im=0,ex=0;Object.keys(a.readings||{}).forEach(function(k){var bb=bays.filter(function(x){return x.id===k})[0],rr=a.readings[k];im+=(bb?sideForBay(rr,bb,"i",a.date).tot:side(rr,"i").tot);ex+=(bb?sideForBay(rr,bb,"e",a.date).tot:side(rr,"e").tot)});return{d:a.date.slice(8),i:im,e:ex}});
+ var max=Math.max(1,...vals.map(function(v){return Math.max(v.i,v.e)})),L=78,R=28,T=28,B=46,pw=w-L-R,ph=h-T-B;
+ for(var j=0;j<=4;j++){
+  var y=T+ph-j*ph/4;
+  ctx.strokeStyle=gridCol;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(w-R,y);ctx.stroke();
+  ctx.fillStyle=mutCol;ctx.textAlign="right";ctx.fillText(F(max*j/4),L-10,y+4);
+ }
+ ctx.textAlign="left";
+ ctx.strokeStyle=axisCol;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(L,T);ctx.lineTo(L,T+ph);ctx.lineTo(w-R,T+ph);ctx.stroke();
+ function line(key,color,alphaFill){
+  var pts=vals.map(function(v,i){return{x:L+(vals.length===1?pw/2:i*pw/(vals.length-1)),y:T+ph-v[key]/max*ph}});
+  if(pts.length>1){
+   var grad=ctx.createLinearGradient(0,T,0,T+ph);
+   grad.addColorStop(0,alphaFill);grad.addColorStop(1,"rgba(0,0,0,0)");
+   ctx.fillStyle=grad;ctx.beginPath();ctx.moveTo(pts[0].x,T+ph);
+   pts.forEach(function(pt){ctx.lineTo(pt.x,pt.y)});
+   ctx.lineTo(pts[pts.length-1].x,T+ph);ctx.closePath();ctx.fill();
+  }
+  ctx.strokeStyle=color;ctx.lineWidth=3;ctx.lineJoin="round";ctx.beginPath();
+  pts.forEach(function(pt,i){if(i===0)ctx.moveTo(pt.x,pt.y);else ctx.lineTo(pt.x,pt.y)});
+  ctx.stroke();
+  pts.forEach(function(pt){
+   ctx.fillStyle=surfCol;ctx.beginPath();ctx.arc(pt.x,pt.y,5.5,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle=color;ctx.beginPath();ctx.arc(pt.x,pt.y,3.8,0,Math.PI*2);ctx.fill();
+  });
+ }
+ line("i",impCol,"rgba(21,90,150,0.14)");
+ line("e",expCol,"rgba(13,148,136,0.14)");
+ ctx.fillStyle=mutCol;ctx.textAlign="center";
+ vals.forEach(function(v,i){var x=L+(vals.length===1?pw/2:i*pw/(vals.length-1));ctx.fillText(v.d,x,h-16)});
+ ctx.textAlign="left";
+}
+
 function printComplete(){show("report");document.body.classList.add("print-combined");renderAll();window.print();setTimeout(function(){document.body.classList.remove("print-combined")},700)}
 function exportExcel(tables,filename,title){var html='<html><head><meta charset="UTF-8"></head><body><h2>'+E(title)+'</h2>'+tables.map(function(x){return'<h3>'+E(x[0])+'</h3>'+x[1].outerHTML}).join("")+'</body></html>',blob=new Blob([html],{type:"application/vnd.ms-excel;charset=utf-8;"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;a.click();setTimeout(function(){URL.revokeObjectURL(url)},1000)}
 function excelComplete(){renderAll();exportExcel([["Audit report",document.querySelector("#v-report table.rep")],["Meter replacement readings",document.querySelector("#v-report #dailyReplacementCard table")],["Loss calculation",document.querySelector("#v-loss table")]],"Warud_Complete_Audit_Report_"+D()+".xls","220 kV Warud – Complete Daily Energy Audit & Loss Report")}
 function monthlyExcel(){renderMonthly();exportExcel([["Monthly energy statement",document.querySelector("#v-monthly #monthlyBody").parentNode.parentNode],["Meter replacement details",document.querySelector("#v-monthly #monthlyMeterChanges").parentNode.parentNode],["Monthly loss",document.querySelector("#v-monthly #monthlyLossBody").parentNode.parentNode]],"Warud_Monthly_Audit_"+$("auditMonth").value+".xls","220 kV Warud – Monthly Energy Audit")}
 
+/* Cloud connection indicators */
+function syncCloudIndicators(){
+ var connected=cloudReady();
+ var dot=$("sidebarCloudDot"),txt=$("sidebarCloudText"),hdr=$("headerCloudBadge");
+ if(dot)dot.classList.toggle("offline",!connected);
+ if(txt)txt.textContent=connected?"Cloud Connected":"Local Mode";
+ if(hdr){
+  hdr.textContent=connected?"Google Sheets Synced":"Local storage";
+  hdr.classList.toggle("local",!connected);
+ }
+}
+
 /* Google Sheets cloud sync */
 function cloudReady(){return !!(ST("warudEA_cloudUrl","")&&ST("warudEA_cloudKey",""))}
 function cloudUrlLocked(){return !!ST("warudEA_cloudUrlLocked",false)&&!!ST("warudEA_cloudUrl","")}
-function applyCloudUrlLock(){var input=$("cloudUrl"),note=$("cloudLockNote");if(!input)return;var locked=cloudUrlLocked();input.readOnly=locked;input.setAttribute("aria-readonly",locked?"true":"false");input.style.background=locked?"#eef2f7":"";input.title=locked?"This Google Apps Script URL is locked on this browser.":"URL will lock after successful connection.";if(note)note.textContent=locked?"<LOCKED> Google Sheets URL is saved on this browser and cannot be edited here. Use the same browser profile to retain this connection.":"The Web App URL will be locked on this browser after the first successful connection. It will not be editable accidentally."}
+function applyCloudUrlLock(){var input=$("cloudUrl"),note=$("cloudLockNote");if(!input)return;var locked=cloudUrlLocked();input.readOnly=locked;input.setAttribute("aria-readonly",locked?"true":"false");input.style.background=locked?"var(--readonly-bg)":"";input.title=locked?"This Google Apps Script URL is locked on this browser.":"URL will lock after successful connection.";if(note)note.textContent=locked?"<LOCKED> Google Sheets URL is saved on this browser and cannot be edited here. Use the same browser profile to retain this connection.":"The Web App URL will be locked on this browser after the first successful connection. It will not be editable accidentally.";syncCloudIndicators()}
 function lockCloudUrl(url){if(url){SV("warudEA_cloudUrl",url);SV("warudEA_cloudUrlLocked",true)}applyCloudUrlLock()}
-function cloudSetStatus(t,isBad){var el=$("cloudStatus");if(el){el.textContent=t;el.style.color=isBad?"var(--bad)":""}}
+function cloudSetStatus(t,isBad){var el=$("cloudStatus");if(el){el.textContent=t;el.style.color=isBad?"var(--bad)":""}syncCloudIndicators()}
 function cloudConfig(){var url=cloudUrlLocked()?ST("warudEA_cloudUrl",""):($("cloudUrl")?$("cloudUrl").value.trim():ST("warudEA_cloudUrl","")),key=$("cloudKey")?$("cloudKey").value.trim():ST("warudEA_cloudKey","");return{url:url,key:key}}
 function cloudJsonp(action){
  var c=cloudConfig();if(!c.url||!c.key)return Promise.reject(new Error("Enter the Web App URL and shared access key in Setup."));
@@ -351,6 +1510,7 @@ function cloudConnect(){
   });
  }).catch(function(e){cloudSetStatus("Connection / synchronisation failed: "+e.message,true)});
 }
+
 function renderHist(){$("hbody").innerHTML=savedDates().reverse().map(function(d){var s=ST("warudEA_"+d,{}),v=Object.keys(s.readings||{}),im=0,ex=0;v.forEach(function(k){var b=bays.filter(function(x){return x.id===k})[0];if(b){im+=sideForBay(s.readings[k],b,"i",d).tot;ex+=sideForBay(s.readings[k],b,"e",d).tot}});
   return'<tr><td>'+dmy(d)+'</td><td>'+v.length+'</td><td>'+F(im)+'</td><td>'+F(ex)+'</td><td><button data-act="open" data-id="'+d+'">Open</button> <button class="d" data-act="delDate" data-id="'+d+'" data-two="1">Delete</button></td></tr>'}).join("")||'<tr><td colspan="5" class="l mut">No saved audits yet.</td></tr>'}
 function fillOldMeterDefaults(){var id=$("mrBay").value,b=bays.filter(function(x){return x.id===id})[0],when=$("mrWhen").value;if(!b||!when)return;var day=when.slice(0,10),pv=prevAudit(b.id,day);if(pv&&pv.rec){if($("mrOldI").value==="")$("mrOldI").value=pv.rec.ic||"";if($("mrOldE").value==="")$("mrOldE").value=pv.rec.ec||"";if($("mrOldIMF").value==="")$("mrOldIMF").value=pv.rec.imf||mfOf(b)||"";if($("mrOldEMF").value==="")$("mrOldEMF").value=pv.rec.emf||mfOf(b)||"";status("Old meter closing readings prefilled from the last saved daily audit ("+dmy(pv.date)+"). Verify against the actual replacement record.")}}
@@ -361,15 +1521,59 @@ function renderSetup(){
  $("sbody").innerHTML=bays.map(function(b){return'<tr><td>'+E(b.name)+'</td><td>'+E(b.type)+'</td><td><input data-mf="'+E(b.id)+'" type="number" step="any" value="'+E(mfOf(b))+'"></td><td><button class="d" data-act="rmBay" data-id="'+E(b.id)+'" data-two="1">Remove</button></td></tr>'}).join("");
  $("employeeBody").innerHTML=staff.map(function(x,i){return'<tr><td class="l">'+E(x[0])+'</td><td class="l">'+E(x[1]||"—")+'</td><td><button class="d" data-act="removeEmployee" data-id="'+i+'" data-two="1">Delete</button></td></tr>'}).join("")||'<tr><td colspan="3" class="l mut">No employee names added.</td></tr>';
 }
-function renderAll(){bayOptions();renderEntry();renderReport();renderLoss();renderHist();renderSetup();if($("auditMonth"))renderMonthly()}
+function renderAll(){bayOptions();renderEntry();renderReport();renderLoss();renderHist();renderSetup();if($("auditMonth"))renderMonthly();updateKPIs()}
 function show(id){TABS.forEach(function(t){$("v-"+t[0]).classList.toggle("on",t[0]===id)});Array.prototype.forEach.call($("tabs").children,function(b){b.classList.toggle("on",b.dataset.id===id)});if(id!=="entry")renderAll();if(id==="monthly")renderMonthly()}
 function setDate(d){$("date").value=d;var s=ST("warudEA_"+d,null);if(s){$("unit").value=s.unit||"MWh";$("by").value=s.prepared||$("by").value;$("desig").value=s.designation||$("desig").value;$("pd").value=s.periodStart||"";$("cd").value=s.periodEnd||d}else{$("pd").value="";$("cd").value=d}renderAll();loadBay()}
+
+/* Theme Management */
+function applyTheme(t){
+ var theme=(t==="dark")?"dark":"light";
+ document.documentElement.setAttribute("data-theme",theme);
+ SV("warudEA_theme",theme);
+ var lbl=$("themeToggleLabel");
+ if(lbl)lbl.textContent=(theme==="dark")?"Light theme":"Dark theme";
+ if($("auditMonth"))renderMonthly();
+}
+function initTheme(){
+ var saved=ST("warudEA_theme","");
+ if(!saved)saved=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";
+ applyTheme(saved);
+}
+
 var ACT={
+ toggleTheme:function(){
+  var curTheme=document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";
+  applyTheme(curTheme==="dark"?"light":"dark");
+ },
  saveAll:function(){if(!D()){status("Choose an audit date.");return}var snap=persist();renderAll();status("Audit saved locally for "+dmy(D()));if(cloudReady())cloudSaveDaily(snap,false,null)},
  saveBay:function(){saveBay(false)},saveNext:function(){saveBay(true)},clearBay:function(){var b=bay();if(b){delete cur()[b.id];persist()}loadBay();renderAll()},
  edit:function(id){$("bay").value=id;loadBay();window.scrollTo(0,0)},
  tab:function(id){show(id)},
- printComplete:function(){printComplete()},excelComplete:function(){excelComplete()},monthlyGenerate:function(){renderMonthly();status("Monthly report generated.")},monthlyPrint:function(){renderMonthly();show("monthly");window.print()},monthlyExcel:function(){monthlyExcel()},
+ printComplete:function(){printComplete()},excelComplete:function(){excelComplete()},
+ monthlyGenerate:function(){renderMonthly();updateKPIs();status("Monthly report generated.")},
+ saveMonthly:function(){
+  var month=$("auditMonth").value||D().slice(0,7);
+  $("auditMonth").value=month;
+  renderMonthly();
+  var audits=monthAudits(month);
+  if(!audits.length){
+   status("No saved daily audits found for "+month+" to save.");
+   return;
+  }
+  var snap=audits[audits.length-1];
+  var payload=monthlyCloudPayload(snap);
+  payload.savedAt=new Date().toISOString();
+  SV("warudEA_monthly_"+month,payload);
+  updateMonthlyBadge(month);
+  updateKPIs();
+  status("Monthly audit saved locally for "+month+".");
+  if(cloudReady()){
+   cloudSaveDaily(snap,false,null).then(function(){
+    status("Monthly audit for "+month+" saved and synced to Google Sheets.");
+   }).catch(function(){});
+  }
+ },
+ monthlyPrint:function(){renderMonthly();show("monthly");window.print()},monthlyExcel:function(){monthlyExcel()},
  open:function(d){setDate(d);show("entry")},
  delDate:function(d){try{localStorage.removeItem("warudEA_"+d)}catch(e){}delete rec[d];renderAll();status("Deleted audit "+dmy(d))},
  addMeterChange:function(){
@@ -402,11 +1606,14 @@ document.addEventListener("click",function(ev){var b=ev.target.closest("[data-ac
 function refreshStaff(){$("staff").innerHTML=staff.map(function(x){return '<option value="'+E(x[0])+'">'}).join("")}
 document.addEventListener("input",function(ev){var t=ev.target;if(FIELDS.indexOf(t.id)>-1)preview();if(t.id==="by"){var m=staff.filter(function(x){return x[0]===t.value})[0];if(m)$("desig").value=m[1]||""}});
 document.addEventListener("change",function(ev){var t=ev.target;if(t.dataset&&t.dataset.mf){var b=bays.filter(function(x){return x.id===t.dataset.mf})[0];if(b){b.meterDetails={common:{mf:t.value}};SV("warudEA_meters",bays);if(cloudReady())cloudSaveSettings()}}
- if(t.id==="bay")loadBay();if(t.id==="date")setDate(t.value);if(t.id==="unit")renderAll();if(t.id==="mrBay"||t.id==="mrWhen")fillOldMeterDefaults()});
-$("tabs").innerHTML=TABS.map(function(t){return'<button data-act="tab" data-id="'+t[0]+'">'+t[1]+'</button>'}).join("");
+ if(t.id==="bay")loadBay();if(t.id==="date")setDate(t.value);if(t.id==="unit")renderAll();if(t.id==="auditMonth"){renderMonthly();updateKPIs()}if(t.id==="mrBay"||t.id==="mrWhen")fillOldMeterDefaults()});
+$("tabs").innerHTML=TABS.map(function(t){return'<button data-act="tab" data-id="'+t[0]+'">'+t[2]+'<span>'+t[1]+'</span></button>'}).join("");
 $("cards").innerHTML=card("i","IMPORT – incoming energy")+card("e","EXPORT – outgoing energy");
 refreshStaff();
 $("ntype").innerHTML=TYPES.map(function(t){return"<option>"+t+"</option>"}).join("");
-$("auditMonth").value=new Date().toISOString().slice(0,7);$("cloudUrl").value=ST("warudEA_cloudUrl","");$("cloudKey").value=ST("warudEA_cloudKey","");applyCloudUrlLock();setDate(new Date().toISOString().slice(0,10));show("entry");if(cloudReady()){cloudConnect()}
+$("auditMonth").value=new Date().toISOString().slice(0,7);$("cloudUrl").value=ST("warudEA_cloudUrl","");$("cloudKey").value=ST("warudEA_cloudKey","");
+initTheme();applyCloudUrlLock();setDate(new Date().toISOString().slice(0,10));show("entry");if(cloudReady()){cloudConnect()}
 })();
-</script></body></html>
+</script>
+</body>
+</html>
