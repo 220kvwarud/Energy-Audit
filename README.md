@@ -82,6 +82,19 @@ textarea{font-family:ui-monospace,Consolas,monospace}
 @media(max-width:380px){main>section.card.bar{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
 @media print{body{background:#fff}header{box-shadow:none}main{max-width:none;padding:0}.card{box-shadow:none;border-radius:0} .tabs{display:none!important}}
 
+
+/* Compact optional fields: keep routine meter readings prominent */
+.advanced-entry{margin-top:10px;border:1px dashed #b9cadb;border-radius:10px;background:#ffffff9c;overflow:hidden}
+.advanced-entry summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;cursor:pointer;color:#315674;font-size:12px;font-weight:800}
+.advanced-entry summary::-webkit-details-marker{display:none}
+.advanced-entry summary:after{content:"＋";font-size:16px;color:#1769aa;margin-left:auto}
+.advanced-entry[open] summary:after{content:"−"}
+.advanced-entry summary small{font-size:10px;font-weight:600;color:#74879a;text-transform:none;letter-spacing:0}
+.advanced-fields{padding:0 11px 11px;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.advanced-fields label:last-child{grid-column:1/-1}
+@media(max-width:650px){.advanced-entry summary{flex-wrap:wrap}.advanced-entry summary small{flex-basis:100%;order:2}.advanced-fields{grid-template-columns:1fr 1fr}}
+@media print{.advanced-entry:not([open]) .advanced-fields{display:none}}
+
 </style></head><body>
 <header><h1>220 kV Warud (Benoda) Substation – Daily Energy Audit</h1><p>MSETCL · EHV Trans (O&amp;M) Division, Amravati</p></header>
 <main>
@@ -195,7 +208,7 @@ function side(r,p){var diff=N(r[p+"c"])-N(r[p+"p"]),mf=N(r[p+"mf"]),met=diff*mf,
 function savedDates(){var o=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/^warudEA_\d{4}-\d{2}-\d{2}$/.test(k))o.push(k.slice(8))}}catch(e){}return o.sort()}
 function prevAudit(id,date){var ds=savedDates().filter(function(d){return d<date}).reverse();for(var i=0;i<ds.length;i++){var r=(ST("warudEA_"+ds[i],{}).readings||{})[id];if(r)return{date:ds[i],rec:r}}return null}
 function card(p,t){var f=function(k,l,x){return'<label>'+l+'<input id="'+p+k+'" type="number" step="any" inputmode="decimal"'+(x||"")+'></label>'};
- return'<div class="side '+p+'"><h3>'+t+'</h3><div class="f2">'+f("p","Last reading")+f("c","Current reading")+f("mf","MF")+f("da","Assessed energy")+'</div><label>Assessment reason<input id="'+p+'ar" placeholder="Outage / meter fault / reference"></label><div class="pv" id="'+p+'v"></div></div>'}
+ return'<div class="side '+p+'"><h3>'+t+'</h3><div class="f2">'+f("p","Last reading")+f("c","Current reading")+'</div><details class="advanced-entry"><summary><span>Additional adjustments</span><small>MF · Assessed energy · Reason</small></summary><div class="advanced-fields">'+f("mf","MF")+f("da","Assessed energy")+'<label>Assessment reason<input id="'+p+'ar" placeholder="Outage / meter fault / reference"></label></div></details><div class="pv" id="'+p+'v"></div></div>'}
 function read(){var r={};FIELDS.forEach(function(k){r[k]=$(k).value});return r}
 function preview(){var r=read();["i","e"].forEach(function(p){var s=side(r,p);$(p+"v").innerHTML='Difference <b class="'+(s.diff<0?"neg":"")+'">'+F(s.diff)+'</b> · Metered <b>'+F(s.met)+'</b> · Total <b>'+F(s.tot)+'</b>'+(s.diff<0?'<br><span class="neg">Current is lower than last – check for rollover or a typing error.</span>':"")})}
 function loadBay(){var b=bay();if(!b)return;$("btype").value=b.type;var pv=prevAudit(b.id,D()),saved=cur()[b.id]||{},ch=meterChangeForDate(b,D());
