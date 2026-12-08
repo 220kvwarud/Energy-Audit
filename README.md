@@ -273,7 +273,7 @@ body{
 header.topbar{
   background:var(--surface);
   border-bottom:1px solid var(--line);
-  padding:14px clamp(14px,2.4vw,28px);
+  padding:12px clamp(14px,2.4vw,28px);
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -288,7 +288,7 @@ header.topbar{
 .topbar-title{min-width:0}
 .topbar-title h1{
   margin:0;
-  font-size:clamp(15px,1.7vw,21px);
+  font-size:clamp(14px,1.7vw,20px);
   font-weight:750;
   color:var(--ink);
   letter-spacing:-.1px;
@@ -296,7 +296,7 @@ header.topbar{
 }
 .topbar-title p{
   margin:2px 0 0;
-  font-size:12px;
+  font-size:11.5px;
   color:var(--mut);
 }
 .topbar-actions{
@@ -338,7 +338,7 @@ main{
   width:100%;
   min-width:0;
   margin:0 auto;
-  padding:18px clamp(12px,2.2vw,26px) 34px;
+  padding:14px clamp(12px,2.2vw,26px) 34px;
 }
 
 /* KPI Summary Strip */
@@ -349,11 +349,12 @@ main{
   margin-bottom:14px;
   width:100%;
 }
+.kpi-grid.hidden{display:none}
 .kpi-card{
   background:var(--surface);
   border:1px solid var(--line);
   border-radius:var(--radius);
-  padding:14px 16px;
+  padding:13px 15px;
   box-shadow:var(--shadow-sm);
   position:relative;
   overflow:hidden;
@@ -361,7 +362,7 @@ main{
   display:flex;
   flex-direction:column;
   justify-content:space-between;
-  gap:8px;
+  gap:6px;
 }
 .kpi-card::before{
   content:"";
@@ -378,20 +379,20 @@ main{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:8px;
+  gap:6px;
 }
 .kpi-label{
-  font-size:11px;
+  font-size:10.5px;
   font-weight:750;
   text-transform:uppercase;
-  letter-spacing:.55px;
+  letter-spacing:.5px;
   color:var(--mut);
 }
 .kpi-ico{
-  width:30px;
-  height:30px;
+  width:28px;
+  height:28px;
   border-radius:8px;
-  flex:0 0 30px;
+  flex:0 0 28px;
   display:grid;
   place-items:center;
   background:var(--imp);
@@ -402,7 +403,7 @@ main{
 .kpi-card.loss.alert .kpi-ico{background:var(--bad-bg);color:var(--bad)}
 .kpi-card.month .kpi-ico{background:var(--teal-soft);color:var(--teal-ink)}
 .kpi-val{
-  font-size:clamp(17px,1.8vw,23px);
+  font-size:clamp(16px,1.8vw,22px);
   font-weight:800;
   color:var(--ink);
   font-variant-numeric:tabular-nums;
@@ -410,7 +411,7 @@ main{
   word-break:break-word;
 }
 .kpi-sub{
-  font-size:11.5px;
+  font-size:11px;
   color:var(--mut);
   display:flex;
   align-items:center;
@@ -419,7 +420,7 @@ main{
 }
 .kpi-progress{
   width:100%;
-  height:6px;
+  height:5px;
   border-radius:999px;
   background:var(--line);
   overflow:hidden;
@@ -438,7 +439,7 @@ main{
   background:var(--surface);
   border:1px solid var(--line);
   border-radius:var(--radius);
-  padding:18px;
+  padding:16px;
   margin-bottom:14px;
   box-shadow:var(--shadow-sm);
   width:100%;
@@ -455,7 +456,7 @@ main{
 }
 h2{
   margin:0 0 4px;
-  font-size:17px;
+  font-size:16.5px;
   font-weight:750;
   color:var(--ink);
   display:flex;
@@ -465,22 +466,28 @@ h2{
 h3{margin:0 0 10px;font-size:14.5px;font-weight:750;color:var(--ink)}
 .sub{margin:0 0 12px;color:var(--mut);font-size:12.5px;line-height:1.5}
 
-/* Audit Context Bar */
+/* Audit Context Bar (Desktop horizontal, Mobile compact collapsible) */
 section.card.bar.context-bar{
   display:grid;
-  grid-template-columns:repeat(6,minmax(0,1fr)) auto;
+  grid-template-columns:minmax(130px,1fr) repeat(5,minmax(115px,1fr)) auto;
   align-items:end;
   gap:11px;
-  padding:15px 17px;
+  padding:14px 16px;
   border-top:3px solid var(--teal);
 }
+section.card.bar.context-bar.hidden{display:none}
+.context-primary{display:contents}
+.context-extra{display:contents}
+.context-toggle-btn{display:none}
+.context-summary{display:none}
+
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;min-width:0}
 .bar>*{flex:1 1 150px;min-width:0}
 
 label{
   display:flex;
   flex-direction:column;
-  gap:5px;
+  gap:4px;
   font-size:10.5px;
   font-weight:750;
   color:var(--mut);
@@ -494,7 +501,7 @@ input,select,textarea,button{
   background:var(--surface-2);
   border:1px solid var(--line-strong);
   border-radius:9px;
-  padding:9px 11px;
+  padding:8px 10px;
   min-width:0;
   max-width:100%;
 }
@@ -503,7 +510,7 @@ input,select,textarea{
   text-transform:none;
   font-weight:500;
   letter-spacing:0;
-  min-height:40px;
+  min-height:39px;
   transition:border-color .15s,box-shadow .15s,background .15s;
 }
 input[type="number"]{font-variant-numeric:tabular-nums}
@@ -522,8 +529,8 @@ input[readonly]{
 button{
   cursor:pointer;
   font-weight:650;
-  min-height:40px;
-  padding:9px 15px;
+  min-height:39px;
+  padding:8px 14px;
   background:var(--surface);
   transition:transform .1s,box-shadow .15s,background .15s,border-color .15s;
   display:inline-flex;
@@ -559,7 +566,6 @@ button.d:hover{filter:brightness(.97);border-color:var(--bad)}
   font-size:12px;
   font-weight:650;
   color:var(--teal-ink);
-  min-height:16px;
 }
 #st:empty{display:none}
 
@@ -672,7 +678,7 @@ button.d:hover{filter:brightness(.97);border-color:var(--bad)}
 /* Stat grids inside Report & Monthly */
 .stats{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
   gap:10px;
   margin-bottom:14px;
 }
@@ -680,12 +686,12 @@ button.d:hover{filter:brightness(.97);border-color:var(--bad)}
   background:var(--surface-2);
   border:1px solid var(--line);
   border-radius:11px;
-  padding:12px 14px;
+  padding:11px 13px;
   min-width:0;
 }
 .stat small{
   display:block;
-  font-size:10.5px;
+  font-size:10px;
   font-weight:750;
   text-transform:uppercase;
   letter-spacing:.45px;
@@ -694,7 +700,7 @@ button.d:hover{filter:brightness(.97);border-color:var(--bad)}
 .stat b{
   display:block;
   margin-top:4px;
-  font-size:18px;
+  font-size:17px;
   font-weight:800;
   color:var(--ink);
   font-variant-numeric:tabular-nums;
@@ -795,10 +801,10 @@ canvas#trendCanvas{
 
 @media(max-width:900px){
   .app-shell{flex-direction:column;padding-bottom:72px}
-  /* Collapse desktop sidebar wrapper completely so zero top space is consumed */
   .sidebar{display:contents}
   .brand,.sidebar-foot{display:none}
   .mobile-theme-btn{display:inline-flex}
+
   /* Compact Bottom Navigation */
   .tabs{
     position:fixed;
@@ -840,30 +846,77 @@ canvas#trendCanvas{
     border-color:rgba(94,234,212,.35);
   }
   .tabs button svg{width:17px;height:17px;flex:0 0 17px}
+
+  /* Compact collapsible context bar on mobile */
+  section.card.bar.context-bar{
+    display:block;
+    padding:11px 12px;
+    margin-bottom:11px;
+  }
+  .context-primary{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto auto;
+    gap:8px;
+    align-items:end;
+  }
+  .context-primary button[data-act="saveAll"]{
+    padding:8px 12px;
+    white-space:nowrap;
+  }
+  .context-toggle-btn{
+    display:inline-flex;
+    padding:8px 10px;
+    font-size:12px;
+    white-space:nowrap;
+    background:var(--surface-2);
+  }
+  .context-summary{
+    display:block;
+    margin-top:7px;
+    font-size:11.5px;
+    color:var(--mut);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .context-extra{
+    display:none;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;
+    margin-top:10px;
+    padding-top:10px;
+    border-top:1px dashed var(--line);
+  }
+  section.card.bar.context-bar.open .context-extra{display:grid}
+  section.card.bar.context-bar.open .context-summary{display:none}
+  .context-extra > label:nth-child(3){grid-column:1/2}
+  .context-extra > label:nth-child(4){grid-column:2/3}
+  .context-extra > label:nth-child(5){grid-column:1/-1}
+  #st{display:block;margin-top:7px}
 }
 
 @media(max-width:720px){
-  header.topbar{padding:12px 13px}
+  header.topbar{padding:10px 12px}
   .topbar-title p{font-size:11px}
-  main{padding:12px 10px 26px}
-  section.card.bar.context-bar{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:13px}
-  section.card.bar.context-bar > button[data-act="saveAll"]{grid-column:1/-1;width:100%}
+  main{padding:10px 10px 24px}
   .two,.f2,.row3,.advanced-fields{grid-template-columns:minmax(0,1fr)}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .card{padding:14px;border-radius:12px}
+  .card{padding:13px;border-radius:12px;margin-bottom:11px}
   .acts button{flex:1 1 100%}
-  .kpi-grid{gap:9px}
-  .kpi-card{padding:12px}
-  .kpi-val{font-size:17px}
-  canvas#trendCanvas{height:240px}
+  .kpi-grid{gap:8px;margin-bottom:11px}
+  .kpi-card{padding:10px 11px;gap:4px}
+  .kpi-ico{width:24px;height:24px;flex:0 0 24px}
+  .kpi-ico svg{width:14px;height:14px}
+  .kpi-val{font-size:16px}
+  .kpi-sub{font-size:10.5px}
+  canvas#trendCanvas{height:230px}
 }
 
 @media(max-width:420px){
   .status-chip{display:none}
-}
-
-@media(max-width:360px){
-  section.card.bar.context-bar{grid-template-columns:minmax(0,1fr)}
+  .context-primary{grid-template-columns:minmax(0,1fr) auto auto;gap:6px}
+  .context-primary button[data-act="saveAll"]{padding:8px 10px;font-size:12px}
+  .context-toggle-btn{padding:8px 9px;font-size:11.5px}
 }
 
 /* Print Rules */
@@ -938,7 +991,29 @@ canvas#trendCanvas{
     </header>
 
     <main>
-      <!-- Executive KPI Summary Strip -->
+      <!-- Audit Context Bar (Shown on Entry, Report, Loss; compact & collapsible on Mobile) -->
+      <section class="card bar context-bar noprint" id="contextBar">
+        <div class="context-primary">
+          <label>Audit date<input id="date" type="date"></label>
+          <div class="context-extra" id="contextExtra">
+            <label>Reading period – from<input id="pd" type="date"></label>
+            <label>Reading period – to<input id="cd" type="date"></label>
+            <label>Unit<select id="unit"><option>MWh</option><option>kWh</option><option>GWh</option></select></label>
+            <label>Prepared by<input id="by" list="staff" placeholder="Employee name"></label>
+            <label>Designation<input id="desig" placeholder="Designation"></label>
+          </div>
+          <button class="p" data-act="saveAll">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            Save audit
+          </button>
+          <button type="button" class="context-toggle-btn" data-act="toggleContext" id="contextToggleBtn">Details ▾</button>
+        </div>
+        <div class="context-summary" id="contextSummary"></div>
+        <span id="st" class="mut"></span>
+      </section>
+      <datalist id="staff"></datalist>
+
+      <!-- Executive KPI Summary Strip (Shown on Entry dashboard) -->
       <section class="kpi-grid noprint" id="kpi-strip" aria-label="Daily and monthly summary">
         <div class="kpi-card">
           <div class="kpi-head">
@@ -960,7 +1035,7 @@ canvas#trendCanvas{
 
         <div class="kpi-card loss" id="kpiLossCard">
           <div class="kpi-head">
-            <span class="kpi-label">Substation Energy Loss</span>
+            <span class="kpi-label">Energy Loss</span>
             <span class="kpi-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
           </div>
           <div class="kpi-val" id="kpiLoss">—</div>
@@ -973,26 +1048,10 @@ canvas#trendCanvas{
             <span class="kpi-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
           </div>
           <div class="kpi-val" id="kpiMonth">0 Days</div>
-          <div class="kpi-sub"><span id="kpiMonthSub">0.000 MWh monthly import</span></div>
+          <div class="kpi-sub"><span id="kpiMonthSub">0.000 MWh import</span></div>
           <div class="kpi-progress"><span id="kpiMonthBar" style="width:0%"></span></div>
         </div>
       </section>
-
-      <!-- Audit Context Bar -->
-      <section class="card bar context-bar noprint">
-        <label>Audit date<input id="date" type="date"></label>
-        <label>Reading period – from<input id="pd" type="date"></label>
-        <label>Reading period – to<input id="cd" type="date"></label>
-        <label>Unit<select id="unit"><option>MWh</option><option>kWh</option><option>GWh</option></select></label>
-        <label>Prepared by<input id="by" list="staff" placeholder="Employee name"></label>
-        <label>Designation<input id="desig" placeholder="Designation"></label>
-        <button class="p" data-act="saveAll">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-          Save audit
-        </button>
-        <span id="st" class="mut"></span>
-      </section>
-      <datalist id="staff"></datalist>
 
       <!-- VIEW 1: BAY ENTRY -->
       <section id="v-entry" class="view on">
@@ -1000,7 +1059,7 @@ canvas#trendCanvas{
           <div class="card-head">
             <div>
               <h2>Bay meter reading entry</h2>
-              <p class="sub" style="margin-bottom:0">Choose a bay, enter Import and Export readings together, then use “Save &amp; next bay”. Previous readings auto-fill from the last saved audit.</p>
+              <p class="sub" style="margin-bottom:0">Choose a bay, enter Import and Export readings together, then tap “Save &amp; next bay”.</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <span class="bay-badge" id="bayStatusBadge">Pending entry</span>
@@ -1011,7 +1070,6 @@ canvas#trendCanvas{
           <div class="bar" style="margin-top:12px">
             <label>Bay / metering point<select id="bay"></select></label>
             <label>Type<input id="btype" readonly></label>
-            <span class="sub" style="margin-bottom:8px">The reading period selected above applies to every bay in this audit.</span>
           </div>
 
           <div class="two" id="cards" style="margin-top:12px"></div>
@@ -1297,6 +1355,11 @@ var TABS=[
 ];
 var FIELDS=["ip","ic","imf","ida","iar","ep","ec","emf","eda","ear","pd","cd"];
 function status(t){$("st").textContent=t}
+function updateContextSummary(){
+ var sum=$("contextSummary");if(!sum)return;
+ var p1=$("pd").value?dmy($("pd").value):"—",p2=$("cd").value?dmy($("cd").value):"—",u=$("unit").value,by=$("by").value.trim();
+ sum.textContent="Period: "+p1+" to "+p2+" · "+u+(by?" · "+by:"");
+}
 function mfOf(b){var d=b.meterDetails||{};return String((d.common||d.import||d.export||{}).mf||"")}
 function cur(){var d=D();if(!rec[d])rec[d]=(ST("warudEA_"+d,{}).readings)||{};return rec[d]}
 function bay(){return bays.filter(function(b){return b.id===$("bay").value})[0]}
@@ -1396,7 +1459,7 @@ function updateKPIs(){
  var parts=month.split("-"),daysInMonth=(parts.length===2)?new Date(Number(parts[0]),Number(parts[1]),0).getDate():30;
  var pct=Math.min(100,Math.round((m.audits.length/Math.max(1,daysInMonth))*100));
  $("kpiMonth").textContent=m.audits.length+" / "+daysInMonth+" Days";
- $("kpiMonthSub").textContent=month+" · Import "+F(m.totals.i)+" "+u;
+ $("kpiMonthSub").textContent=month+" · "+F(m.totals.i)+" "+u;
  if($("kpiMonthBar"))$("kpiMonthBar").style.width=pct+"%";
 }
 
@@ -1562,8 +1625,17 @@ function renderSetup(){
  $("sbody").innerHTML=bays.map(function(b){return'<tr><td>'+E(b.name)+'</td><td>'+E(b.type)+'</td><td><input data-mf="'+E(b.id)+'" type="number" step="any" value="'+E(mfOf(b))+'"></td><td><button class="d" data-act="rmBay" data-id="'+E(b.id)+'" data-two="1">Remove</button></td></tr>'}).join("");
  $("employeeBody").innerHTML=staff.map(function(x,i){return'<tr><td class="l">'+E(x[0])+'</td><td class="l">'+E(x[1]||"—")+'</td><td><button class="d" data-act="removeEmployee" data-id="'+i+'" data-two="1">Delete</button></td></tr>'}).join("")||'<tr><td colspan="3" class="l mut">No employee names added.</td></tr>';
 }
-function renderAll(){bayOptions();renderEntry();renderReport();renderLoss();renderHist();renderSetup();if($("auditMonth"))renderMonthly();updateKPIs()}
-function show(id){TABS.forEach(function(t){$("v-"+t[0]).classList.toggle("on",t[0]===id)});Array.prototype.forEach.call($("tabs").children,function(b){b.classList.toggle("on",b.dataset.id===id)});if(id!=="entry")renderAll();if(id==="monthly")renderMonthly();window.scrollTo(0,0)}
+function renderAll(){bayOptions();renderEntry();renderReport();renderLoss();renderHist();renderSetup();if($("auditMonth"))renderMonthly();updateKPIs();updateContextSummary()}
+function show(id){
+ TABS.forEach(function(t){$("v-"+t[0]).classList.toggle("on",t[0]===id)});
+ Array.prototype.forEach.call($("tabs").children,function(b){b.classList.toggle("on",b.dataset.id===id)});
+ var ctx=$("contextBar"),kpi=$("kpi-strip");
+ if(ctx)ctx.classList.toggle("hidden",id==="monthly"||id==="hist"||id==="setup");
+ if(kpi)kpi.classList.toggle("hidden",id!=="entry");
+ if(id!=="entry")renderAll();
+ if(id==="monthly")renderMonthly();
+ window.scrollTo(0,0);
+}
 function setDate(d){$("date").value=d;var s=ST("warudEA_"+d,null);if(s){$("unit").value=s.unit||"MWh";$("by").value=s.prepared||$("by").value;$("desig").value=s.designation||$("desig").value;$("pd").value=s.periodStart||"";$("cd").value=s.periodEnd||d}else{$("pd").value="";$("cd").value=d}renderAll();loadBay()}
 
 /* Theme Management */
@@ -1585,6 +1657,12 @@ var ACT={
  toggleTheme:function(){
   var curTheme=document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";
   applyTheme(curTheme==="dark"?"light":"dark");
+ },
+ toggleContext:function(){
+  var ctx=$("contextBar"),btn=$("contextToggleBtn");
+  if(!ctx)return;
+  var isOpen=ctx.classList.toggle("open");
+  if(btn)btn.textContent=isOpen?"Hide ▴":"Details ▾";
  },
  saveAll:function(){if(!D()){status("Choose an audit date.");return}var snap=persist();renderAll();status("Audit saved locally for "+dmy(D()));if(cloudReady())cloudSaveDaily(snap,false,null)},
  saveBay:function(){saveBay(false)},saveNext:function(){saveBay(true)},clearBay:function(){var b=bay();if(b){delete cur()[b.id];persist()}loadBay();renderAll()},
@@ -1645,9 +1723,9 @@ document.addEventListener("click",function(ev){var b=ev.target.closest("[data-ac
  if(b.dataset.two&&!b.dataset.armed){b.dataset.armed="1";var t=b.textContent;b.textContent="Tap again to confirm";setTimeout(function(){delete b.dataset.armed;b.textContent=t},3000);return}
  if(ACT[b.dataset.act])ACT[b.dataset.act](b.dataset.id)});
 function refreshStaff(){$("staff").innerHTML=staff.map(function(x){return '<option value="'+E(x[0])+'">'}).join("")}
-document.addEventListener("input",function(ev){var t=ev.target;if(FIELDS.indexOf(t.id)>-1)preview();if(t.id==="by"){var m=staff.filter(function(x){return x[0]===t.value})[0];if(m)$("desig").value=m[1]||""}});
+document.addEventListener("input",function(ev){var t=ev.target;if(FIELDS.indexOf(t.id)>-1)preview();if(t.id==="by"){var m=staff.filter(function(x){return x[0]===t.value})[0];if(m)$("desig").value=m[1]||"";updateContextSummary()}if(t.id==="desig")updateContextSummary()});
 document.addEventListener("change",function(ev){var t=ev.target;if(t.dataset&&t.dataset.mf){var b=bays.filter(function(x){return x.id===t.dataset.mf})[0];if(b){b.meterDetails={common:{mf:t.value}};SV("warudEA_meters",bays);if(cloudReady())cloudSaveSettings()}}
- if(t.id==="bay")loadBay();if(t.id==="date")setDate(t.value);if(t.id==="unit")renderAll();if(t.id==="auditMonth"){renderMonthly();updateKPIs()}if(t.id==="mrBay"||t.id==="mrWhen")fillOldMeterDefaults()});
+ if(t.id==="bay")loadBay();if(t.id==="date")setDate(t.value);if(t.id==="pd"||t.id==="cd")updateContextSummary();if(t.id==="unit")renderAll();if(t.id==="auditMonth"){renderMonthly();updateKPIs()}if(t.id==="mrBay"||t.id==="mrWhen")fillOldMeterDefaults()});
 $("tabs").innerHTML=TABS.map(function(t){return'<button data-act="tab" data-id="'+t[0]+'">'+t[2]+'<span>'+t[1]+'</span></button>'}).join("");
 $("cards").innerHTML=card("i","IMPORT – incoming energy")+card("e","EXPORT – outgoing energy");
 refreshStaff();
