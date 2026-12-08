@@ -1,0 +1,21 @@
+{
+  "name": "Energy-Audit",
+  "short_name": "Energy Audit",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07172b",
+  "theme_color": "#07172b",
+  "icons": [
+    {
+      "src": "./Energy-Audit-Icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./Energy-Audit-Icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
