@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en" data-theme="light"><head>
+<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>220 kV Warud – Energy Audit</title>
