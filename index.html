@@ -1387,7 +1387,8 @@ var TABS=[
   ["setup","Setup",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>']
 ];
 var FIELDS=["ip","ic","imf","ida","iar","ep","ec","emf","eda","ear","pd","cd"];
-function status(t){$("st").textContent=t}
+function status(t){$("st").textContent=t;showToast(t)}
+function showToast(t){var cb=$("contextBar");if(!t||(cb&&!cb.classList.contains("hidden")))return;var el=$("toast2");if(!el){el=document.createElement("div");el.id="toast2";el.setAttribute("role","status");el.style.cssText="position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:92vw;background:#07172b;color:#fff;padding:10px 16px;border-radius:999px;font:600 13px Inter,Segoe UI,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:200;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s";document.body.appendChild(el)}el.textContent=t;el.style.opacity="1";clearTimeout(el._t);el._t=setTimeout(function(){el.style.opacity="0"},3200)}
 function updateContextSummary(){
  var sum=$("contextSummary");if(!sum)return;
  var p1=$("pd").value?dmy($("pd").value):"—",p2=$("cd").value?dmy($("cd").value):"—",u=$("unit").value,by=$("by").value.trim();
@@ -1406,7 +1407,7 @@ function card(p,t){var f=function(k,l,x){return'<label>'+l+'<input id="'+p+k+'" 
   :'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 15V3m0 0l-4 4m4-4l4 4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>';
  return'<div class="side '+p+'"><h3>'+ico+t+' <span class="side-tag">'+tag+'</span></h3><div class="f2">'+f("p","Last reading")+f("c","Current reading")+'</div><details class="advanced-entry"><summary><span>Additional adjustments</span><small>MF · Assessed energy · Reason</small></summary><div class="advanced-fields">'+f("mf","MF")+f("da","Assessed energy")+'<label>Assessment reason<input id="'+p+'ar" placeholder="Outage / meter fault / reference"></label></div></details><div class="pv" id="'+p+'v"></div></div>'}
 function read(){var r={};FIELDS.forEach(function(k){r[k]=$(k).value});return r}
-function preview(){var r=read();["i","e"].forEach(function(p){var s=side(r,p);$(p+"v").innerHTML='Difference <b class="'+(s.diff<0?"neg":"")+'">'+F(s.diff)+'</b> · Metered <b>'+F(s.met)+'</b> · Total <b>'+F(s.tot)+'</b>'+(s.diff<0?'<br><span class="neg">Current is lower than last – check for rollover or a typing error.</span>':"")})}
+function preview(){var r=read();["i","e"].forEach(function(p){var s=previewSide(r,p);$(p+"v").innerHTML='Difference <b class="'+(s.diff<0?"neg":"")+'">'+F(s.diff)+'</b> · Metered <b>'+F(s.met)+'</b> · Total <b>'+F(s.tot)+'</b>'+(s.parts?'<br><span class="mut">Meter replaced: old meter '+F(s.oldEnergy)+' + new meter '+F(s.newEnergy)+'</span>':"")+(s.diff<0?'<br><span class="neg">Current is lower than last – check for rollover or a typing error.</span>':"")})}
 function updateBayBadges(b){
  var badge=$("bayStatusBadge"),repBadge=$("bayReplaceBadge");
  if(!b||!badge)return;
@@ -1418,28 +1419,47 @@ function updateBayBadges(b){
   repBadge.style.display=ch?"inline-flex":"none";
  }
 }
-function loadBay(){var b=bay();if(!b)return;$("btype").value=b.type;var pv=prevAudit(b.id,D()),saved=cur()[b.id]||{},ch=meterChangeForDate(b,D());
- var r={ip:pv?pv.rec.ic:"",ep:pv?pv.rec.ec:"",pd:pv?pv.date:"",imf:mfOf(b)||(pv?pv.rec.imf||"":""),emf:mfOf(b)||(pv?pv.rec.emf||"":""),ida:"0",eda:"0",iar:"",ear:"",ic:"",ec:"",cd:D()};
+var activeEdit=false;
+function setReadingLock(locked){FIELDS.forEach(function(k){var el=$(k);if(el)el.readOnly=!!locked;});}
+function loadBay(allowEdit){var b=bay();if(!b)return;$("btype").value=b.type;var pv=prevAudit(b.id,D()),saved=cur()[b.id]||{},ch=meterChangeForDate(b,D());
+ var r={ip:pv?pv.rec.ic:"",ep:pv?pv.rec.ec:"",pd:pv?pv.date:"",imf:carryMF(b,pv,"i"),emf:carryMF(b,pv,"e"),ida:"0",eda:"0",iar:"",ear:"",ic:"",ec:"",cd:D()};
  Object.keys(saved).forEach(function(k){if(saved[k]!==""&&saved[k]!=null)r[k]=saved[k]});
- if(ch){r.ip=ch.newI;r.ep=ch.newE;r.imf=ch.newIMF;r.emf=ch.newEMF;}
+
  r.pd=$("pd").value||r.pd; r.cd=$("cd").value||r.cd;
- FIELDS.forEach(function(k){$(k).value=r[k]==null?"":r[k]});updateBayBadges(b);preview()}
+ FIELDS.forEach(function(k){$(k).value=r[k]==null?"":r[k]});
+ activeEdit=!!cur()[b.id]&&!!allowEdit;
+ setReadingLock(!!cur()[b.id]&&!activeEdit);
+ updateBayBadges(b);preview()}
 function persist(){var d=D(),snap={date:d,periodStart:$("pd").value,periodEnd:$("cd").value,unit:$("unit").value,prepared:$("by").value,designation:$("desig").value,meters:bays,employees:staff,readings:cur(),saved:new Date().toISOString()};SV("warudEA_"+d,snap);return snap}
-function saveBay(next){var b=bay(),r=read();if(!b)return;if(r.ic===""&&r.ec===""){status("Enter at least one current reading first.");return}
- cur()[b.id]=r;var snap=persist();var i=bays.indexOf(b);renderAll();status("Saved locally: "+b.name);if(cloudReady())cloudSaveDaily(snap,false,b.id);
+function saveBay(next){var b=bay(),r=read();if(!b)return;
+ if(cur()[b.id]&&!activeEdit){status("This bay is already saved. Press Edit before changing its readings.");return}
+ if(r.ic===""&&r.ec===""){status("Enter at least one current reading first.");return}
+ cur()[b.id]=r;activeEdit=false;var snap=persist();var i=bays.indexOf(b);renderAll();setReadingLock(true);status("Saved locally: "+b.name+" · readings locked");if(cloudReady())cloudSaveDaily(snap,false,b.id);
  if(next&&i<bays.length-1){$("bay").value=bays[i+1].id;loadBay()}else{$("bay").value=b.id;updateBayBadges(b)}}
 function bayOptions(){var old=$("bay").value,c=cur();$("bay").innerHTML=bays.map(function(b){return'<option value="'+E(b.id)+'">'+(c[b.id]?"✓ ":"")+E(b.name)+'</option>'}).join("");if(bays.some(function(b){return b.id===old}))$("bay").value=old}
 function renderEntry(){var c=cur();$("elist").innerHTML=bays.filter(function(b){return c[b.id]}).map(function(b){var i=sideForBay(c[b.id],b,"i",D()),e=sideForBay(c[b.id],b,"e",D());return'<tr><td>'+E(b.name)+'</td><td>'+F(i.tot)+'</td><td>'+F(e.tot)+'</td><td><button data-act="edit" data-id="'+E(b.id)+'">Edit</button></td></tr>'}).join("")||'<tr><td colspan="4" class="l mut">No bays saved for this date yet.</td></tr>';updateBayBadges(bay())}
-function meterChangeForDate(b,date){return (b.meterChanges||[]).filter(function(x){return String(x.when||"").slice(0,10)===date}).sort(function(a,z){return String(a.when).localeCompare(String(z.when))})[0]||null}
-function sideForBay(r,b,p,date){var ch=meterChangeForDate(b,date||D());return ch?replacementSide(r,b,ch,p):side(r,p)}
-function replacementSide(r,b,ch,p){var prev=prevAudit(b.id,D()),priorRaw=prev&&prev.rec?prev.rec[p+"c"]:r[p+"p"],prior=N(priorRaw),oldRaw=ch["old"+p.toUpperCase()],newRaw=ch["new"+p.toUpperCase()],curRaw=r[p+"c"],oldClose=N(oldRaw),newOpen=N(newRaw),oldMF=N(ch["old"+p.toUpperCase()+"MF"]||r[p+"mf"]||mfOf(b)),newMF=N(ch["new"+p.toUpperCase()+"MF"]),oldEnergy=(oldClose-prior)*oldMF,newEnergy=(N(curRaw)-newOpen)*newMF,ass=N(r[p+"da"]);return{diff:(oldClose-prior)+(N(curRaw)-newOpen),mf:"Multiple",met:oldEnergy+newEnergy,ass:ass,tot:oldEnergy+newEnergy+ass,prior:prior,oldClose:oldClose,newOpen:newOpen,current:N(curRaw),oldMF:oldMF,newMF:newMF,oldEnergy:oldEnergy,newEnergy:newEnergy,prevDate:prev?prev.date:"",valid:priorRaw!==""&&priorRaw!=null&&oldRaw!==""&&newRaw!==""&&curRaw!==""&&oldMF>0&&newMF>0}}
-function renderDailyReplacements(){var body=$("dailyReplacementBody"),card=$("dailyReplacementCard"),items=[];bays.forEach(function(b){var ch=meterChangeForDate(b,D());if(ch){var r=cur()[b.id]||{},zi=replacementSide(r,b,ch,"i"),ze=replacementSide(r,b,ch,"e");items.push({bay:b,ch:ch,zi:zi,ze:ze})}});if(!items.length){card.style.display="none";body.innerHTML="";return}card.style.display="block";body.innerHTML=items.map(function(o){var x=o.ch,zi=o.zi,ze=o.ze;return '<tr><td rowspan="2">'+E(o.bay.name)+'</td><td rowspan="2">'+E(String(x.when||"").replace("T"," "))+'</td><td>Old meter</td><td>'+E(x.oldSerial)+'</td><td>'+F(x.oldI)+'</td><td>'+F(x.oldE)+'</td><td>'+F(x.oldIMF)+'</td><td>'+F(x.oldEMF)+'</td><td>'+F(zi.oldEnergy)+' / '+F(ze.oldEnergy)+'</td></tr><tr><td>New meter</td><td>'+E(x.newSerial)+'</td><td>'+F(x.newI)+'</td><td>'+F(x.newE)+'</td><td>'+F(x.newIMF)+'</td><td>'+F(x.newEMF)+'</td><td>'+F(zi.newEnergy)+' / '+F(ze.newEnergy)+'</td></tr>'}).join("")}
+function mfTxt(m){return typeof m==="string"?E(m):F(m)}
+function meterChangeForDate(b,date){var pv=prevAudit(b.id,date),since=pv?pv.date:"",a=(b.meterChanges||[]).filter(function(x){var d=String(x.when||"").slice(0,10);return d<=date&&(since?d>since:d===date)}).sort(function(a,z){return String(a.when).localeCompare(String(z.when))});return a.length?a:null}
+function sideForBay(r,b,p,date){var d=date||D(),ch=meterChangeForDate(b,d);return ch?replacementSide(r,b,ch,p,d):side(r,p)}
+function previewSide(r,p){var b=bay(),ch=b?meterChangeForDate(b,D()):null;return ch?replacementSide(r,b,ch,p,D()):side(r,p)}
+function segCalc(start,end,changes,p,baseMF){var P=p.toUpperCase(),s=N(start),mf=N(baseMF),tot=0,diff=0,parts=[],ok=true;
+ changes.forEach(function(ch){var oc=N(ch["old"+P]),no=N(ch["new"+P]),om=N(ch["old"+P+"MF"]||mf),nm=N(ch["new"+P+"MF"]);if(ch["old"+P]===""||ch["new"+P]===""||!(om>0)||!(nm>0))ok=false;var e=(oc-s)*om;tot+=e;diff+=oc-s;parts.push({from:s,to:oc,mf:om,energy:e});s=no;mf=nm});
+ var e2=(N(end)-s)*mf;tot+=e2;diff+=N(end)-s;parts.push({from:s,to:N(end),mf:mf,energy:e2});if(!(mf>0))ok=false;return{met:tot,diff:diff,parts:parts,ok:ok}}
+function replacementSide(r,b,chs,p,date){var dt=date||D(),prev=prevAudit(b.id,dt),pr=prev&&prev.rec?prev.rec[p+"c"]:"",priorRaw=(pr!==""&&pr!=null)?pr:r[p+"p"],
+ baseMF=(prev&&prev.rec&&prev.rec[p+"mf"])||r[p+"mf"]||mfOf(b),curRaw=r[p+"c"],ass=N(r[p+"da"]),P=p.toUpperCase(),sc=segCalc(priorRaw,curRaw,chs,p,baseMF),n=sc.parts.length,
+ oldE=sc.parts.slice(0,n-1).reduce(function(a,x){return a+x.energy},0),newE=sc.parts[n-1].energy;
+ return{diff:sc.diff,mf:sc.parts.map(function(x){return F(x.mf)}).join(" / "),met:sc.met,ass:ass,tot:sc.met+ass,prior:N(priorRaw),oldClose:N(chs[0]["old"+P]),newOpen:N(chs[chs.length-1]["new"+P]),current:N(curRaw),oldEnergy:oldE,newEnergy:newE,parts:sc.parts,prevDate:prev?prev.date:"",valid:priorRaw!==""&&priorRaw!=null&&curRaw!==""&&curRaw!=null&&sc.ok}}
+function carryMF(b,pv,p){var P=p.toUpperCase(),ch=pv?meterChangeForDate(b,pv.date):null;if(ch)return String(ch[ch.length-1]["new"+P+"MF"]||"");return mfOf(b)||(pv?String(pv.rec[p+"mf"]||""):"")}
+function renderDailyReplacements(){var body=$("dailyReplacementBody"),card=$("dailyReplacementCard"),rows=[];
+ bays.forEach(function(b){var chs=meterChangeForDate(b,D());if(!chs)return;var r=cur()[b.id]||{},zi=replacementSide(r,b,chs,"i",D()),ze=replacementSide(r,b,chs,"e",D());
+  chs.forEach(function(x,j){rows.push('<tr><td rowspan="2">'+E(b.name)+'</td><td rowspan="2">'+E(String(x.when||"").replace("T"," "))+'</td><td>Old meter</td><td>'+E(x.oldSerial)+'</td><td>'+F(x.oldI)+'</td><td>'+F(x.oldE)+'</td><td>'+F(x.oldIMF)+'</td><td>'+F(x.oldEMF)+'</td><td>'+F(zi.parts[j].energy)+' / '+F(ze.parts[j].energy)+'</td></tr><tr><td>New meter</td><td>'+E(x.newSerial)+'</td><td>'+F(x.newI)+'</td><td>'+F(x.newE)+'</td><td>'+F(x.newIMF)+'</td><td>'+F(x.newEMF)+'</td><td>'+F(zi.parts[j+1].energy)+' / '+F(ze.parts[j+1].energy)+'</td></tr>')})});
+ if(!rows.length){card.style.display="none";body.innerHTML="";return}card.style.display="block";body.innerHTML=rows.join("")}
 function renderReport(){var lastDate=$("pd").value?dmy($("pd").value).replace(/-/g,"."):"—",currentDate=$("cd").value?dmy($("cd").value).replace(/-/g,"."):dmy(D()).replace(/-/g,".");$("rLastDate").textContent=lastDate;$("rLastDateE").textContent=lastDate;$("rCurrentDate").textContent=currentDate;$("rCurrentDateE").textContent=currentDate;var c=cur(),ent=bays.filter(function(b){return c[b.id]}),ti=0,te=0,ta=0,flags=[];
  var rows=bays.map(function(b){var r=c[b.id];if(!r)return'<tr data-e="0"><td>'+E(b.name)+'<small>'+E(b.type)+'</small></td><td colspan="14" class="l mut">Not entered</td></tr>';
   var h='<tr data-e="1"><td>'+E(b.name)+'<small>'+E(b.type)+'</small></td>';
-  [["i","ip","ic"],["e","ep","ec"]].forEach(function(x){var ch=meterChangeForDate(b,D()),s=ch?replacementSide(r,b,ch,x[0]):side(r,x[0]);if(x[0]==="i")ti+=s.tot;else te+=s.tot;ta+=s.ass;var nm=x[0]==="i"?"Import":"Export";
+  [["i","ip","ic"],["e","ep","ec"]].forEach(function(x){var ch=meterChangeForDate(b,D()),s=ch?replacementSide(r,b,ch,x[0],D()):side(r,x[0]);if(x[0]==="i")ti+=s.tot;else te+=s.tot;ta+=s.ass;var nm=x[0]==="i"?"Import":"Export";
    if(ch&&!s.valid)flags.push(b.name+" – "+nm+": replacement readings/MF incomplete; verify old closing, new initial, current reading and both MFs.");if(s.diff<0)flags.push(b.name+" – "+nm+": negative difference ("+F(s.diff)+"). Check rollover or meter reset.");if(!s.mf)flags.push(b.name+" – "+nm+": MF is missing.");if(s.ass)flags.push(b.name+" – "+nm+": assessed energy "+F(s.ass)+(r[x[0]+"ar"]?" ("+r[x[0]+"ar"]+")":" (no reason given)")+".");
-   h+='<td>'+(ch?('Old: '+F(s.prior)+' → '+F(s.oldClose)):F(r[x[1]]))+'</td><td>'+(ch?('New: '+F(s.newOpen)+' → '+F(s.current)):F(r[x[2]]))+'</td><td class="'+(s.diff<0?"neg":"")+'">'+F(s.diff)+'</td><td>'+F(s.mf)+'</td><td>'+(ch?('Old '+F(s.oldEnergy)+' + New '+F(s.newEnergy)):F(s.met))+'</td><td>'+F(s.ass)+'</td><td><b>'+F(s.tot)+'</b></td>'});
+   h+='<td>'+(ch?('Old: '+F(s.prior)+' → '+F(s.oldClose)):F(r[x[1]]))+'</td><td>'+(ch?('New: '+F(s.newOpen)+' → '+F(s.current)):F(r[x[2]]))+'</td><td class="'+(s.diff<0?"neg":"")+'">'+F(s.diff)+'</td><td>'+mfTxt(s.mf)+'</td><td>'+(ch?('Old '+F(s.oldEnergy)+' + New '+F(s.newEnergy)):F(s.met))+'</td><td>'+F(s.ass)+'</td><td><b>'+F(s.tot)+'</b></td>'});
   return h+'</tr>'}).join("");
  $("rbody").innerHTML=rows;var u=$("unit").value;
  $("rhead").textContent="Audit date "+dmy(D())+" · Unit "+u+" · Prepared by "+([$("by").value,$("desig").value].filter(Boolean).join(", ")||"—");
@@ -1456,21 +1476,22 @@ function renderLoss(){var c=cur(),T=function(t){return bays.filter(function(b){r
  $("lbody").innerHTML=rows.map(function(r){var d=r[1]-r[2];return'<tr><td>'+r[0]+'</td><td>'+F(r[1])+'</td><td>'+F(r[2])+'</td><td>'+F(d)+'</td><td class="'+(r[1]>0&&d<0?"neg":"")+'"><b>'+(r[1]>0?F(d/r[1]*100)+"%":"—")+'</b></td></tr>'}).join("")}
 function monthAudits(month){return savedDates().filter(function(d){return d.slice(0,7)===month}).map(function(d){return ST("warudEA_"+d,{})}).filter(function(x){return x&&x.date}).sort(function(a,b){return a.date.localeCompare(b.date)})}
 function monthlyData(month){var audits=monthAudits(month),out={rows:[],totals:{i:0,e:0,ia:0,ea:0},audits:audits};if(!audits.length)return out;
- bays.forEach(function(b){var entries=audits.filter(function(a){return a.readings&&a.readings[b.id]});if(!entries.length)return;var first=entries[0],last=entries[entries.length-1],fr=first.readings[b.id],lr=last.readings[b.id],row={bay:b,first:first.date,last:last.date,replacements:[]};
- var changes=(b.meterChanges||[]).filter(function(x){return String(x.when||'').slice(0,7)===month}).sort(function(a,z){return a.when.localeCompare(z.when)});
- ["i","e"].forEach(function(p){var firstChange=changes.filter(function(x){return String(x.when||"").slice(0,10)===first.date})[0],priorFirst=firstChange?prevAudit(b.id,first.date):null,op=(firstChange&&priorFirst&&priorFirst.rec)?priorFirst.rec[p+"c"]:fr[p+"p"],cl=lr[p+"c"],baseMF=N(fr[p+"mf"]||lr[p+"mf"]),ass=entries.reduce(function(a,x){return a+N((x.readings[b.id]||{})[p+"da"]);},0),valid=op!==""&&op!=null&&cl!==""&&cl!=null,metered=0,segmentStart=N(op),segmentMF=baseMF,segments=[];
-  changes.forEach(function(ch){var oldClose=N(ch['old'+p.toUpperCase()]),newOpen=N(ch['new'+p.toUpperCase()]),oldMF=N(ch['old'+p.toUpperCase()+'MF']||segmentMF),newMF=N(ch['new'+p.toUpperCase()+'MF']);if(valid){var energy=(oldClose-segmentStart)*oldMF;metered+=energy;segments.push({from:segmentStart,to:oldClose,mf:oldMF,energy:energy,oldSerial:ch.oldSerial,newSerial:ch.newSerial,when:ch.when});}segmentStart=newOpen;segmentMF=newMF;});
-  if(valid){var finalEnergy=(N(cl)-segmentStart)*segmentMF;metered+=finalEnergy;segments.push({from:segmentStart,to:N(cl),mf:segmentMF,energy:finalEnergy});}
-  var total=metered+ass;row[p]={opening:op,closing:cl,mf:changes.length?"Multiple":(N(lr[p+"mf"]||fr[p+"mf"])),metered:metered,assessed:ass,total:total,valid:valid,segments:segments};out.totals[p]+=total;out.totals[p+"a"]+=ass;
- });
- row.replacements=changes;out.rows.push(row);
- });return out}
+ bays.forEach(function(b){var entries=audits.filter(function(a){return a.readings&&a.readings[b.id]});if(!entries.length)return;
+  var first=entries[0],last=entries[entries.length-1],fr=first.readings[b.id],lr=last.readings[b.id],pv=prevAudit(b.id,first.date),since=pv?pv.date:"",
+  changes=(b.meterChanges||[]).filter(function(x){var d=String(x.when||"").slice(0,10);return d>since&&d<=last.date}).sort(function(a,z){return String(a.when).localeCompare(String(z.when))}),
+  row={bay:b,first:first.date,last:last.date,replacements:changes};
+  ["i","e"].forEach(function(p){var pc=pv&&pv.rec?pv.rec[p+"c"]:"",op=(pc!==""&&pc!=null)?pc:fr[p+"p"],cl=lr[p+"c"],
+   ass=entries.reduce(function(a,x){return a+N(x.readings[b.id][p+"da"])},0),valid=op!==""&&op!=null&&cl!==""&&cl!=null,met=0,mf;
+   if(changes.length){var sc=segCalc(op,cl,changes,p,(pv&&pv.rec&&pv.rec[p+"mf"])||fr[p+"mf"]||mfOf(b));met=sc.met;valid=valid&&sc.ok;mf=sc.parts.map(function(x){return F(x.mf)}).join(" / ")}
+   else{mf=N(lr[p+"mf"]||fr[p+"mf"]);met=(N(cl)-N(op))*mf;valid=valid&&mf>0}
+   var m=valid?met:0;row[p]={opening:op,closing:cl,mf:mf,metered:m,assessed:ass,total:m+ass,valid:valid};out.totals[p]+=m+ass;out.totals[p+"a"]+=ass});
+  out.rows.push(row)});return out}
 function lossRowsFor(c){var T=function(t){return bays.filter(function(b){return b.type===t})},S=function(l,p){return l.reduce(function(a,b){return a+(c[b.id]?side(c[b.id],p).tot:0)},0)};var L220=T(TYPES[0]),L132=T(TYPES[1]),IH=T(TYPES[2]),IL=T(TYPES[3]),PH=T(TYPES[4]),PL=T(TYPES[5]),I33=T(TYPES[6]),F33=T(TYPES[7]),rows=[];
  if(L220.length)rows.push(["220kV bus",S(L220,"i"),S(L220,"e")+S(IH,"i")]);[1,2].forEach(function(n){var re=new RegExp("ICT\\s*"+n+"\\b","i"),h=IH.filter(function(b){return re.test(b.name)}),l=IL.filter(function(b){return re.test(b.name)});if(h.length&&l.length)rows.push(["ICT "+n,S(h,"i"),S(l,"e")])});if(L132.length||IL.length)rows.push(["132kV bus",S(L132,"i")+S(IL,"e"),S(L132,"e")+S(PH,"i")]);if(F33.length&&(PL.length||I33.length))rows.push(["33kV bus",S(PL,"e")+S(I33,"i"),S(F33,"e")]);rows.push(["Whole substation",S(L220,"i")+S(L132,"i"),S(L220,"e")+S(L132,"e")+S(F33,"e")]);return rows}
-function monthlyCloudPayload(snap){
- var month=(snap.periodStart||snap.date||"").slice(0,7),m=monthlyData(month),rows=m.rows.map(function(r){return [r.bay.name,r.first,r.last,r.i.opening,r.i.closing,r.i.mf,r.i.metered,r.i.assessed,r.i.total,r.e.opening,r.e.closing,r.e.mf,r.e.metered,r.e.assessed,r.e.total,r.i.total-r.e.total]});
+function monthlyCloudPayload(snap,monthOverride){
+ var month=monthOverride||(snap.date||snap.periodStart||"").slice(0,7),m=monthlyData(month),rows=m.rows.map(function(r){return [r.bay.name,r.first,r.last,r.i.opening,r.i.closing,r.i.mf,r.i.metered,r.i.assessed,r.i.total,r.e.opening,r.e.closing,r.e.mf,r.e.metered,r.e.assessed,r.e.total,r.i.total-r.e.total]});
  var loss=lossRowsFor((function(){var c={};m.rows.forEach(function(r){c[r.bay.id]={ip:0,ic:r.i.total,imf:1,ida:0,ep:0,ec:r.e.total,emf:1,eda:0}});return c})()).map(function(x){var d=x[1]-x[2];return[x[0],x[1],x[2],d,x[1]?(d/x[1]):""];});
- return {month:month,periodStart:snap.periodStart||"",periodEnd:snap.periodEnd||snap.date||"",unit:snap.unit||"MWh",prepared:snap.prepared||"",designation:snap.designation||"",auditDate:snap.date||"",rows:rows,losses:loss,meterChanges:bays.flatMap(function(b){return (b.meterChanges||[]).filter(function(x){return String(x.when||"").slice(0,7)===month}).map(function(x){return [b.name,x.when,x.oldSerial,x.newSerial,x.oldI,x.newI,x.oldE,x.newE,x.oldIMF,x.newIMF,x.oldEMF,x.newEMF]})}),totalBays:bays.length,enteredBays:rows.length};
+ return {replace:true,monthKey:month,month:month,periodStart:(m.audits[0]&&m.audits[0].date)||snap.periodStart||"",periodEnd:(m.audits.length&&m.audits[m.audits.length-1].date)||snap.periodEnd||snap.date||"",unit:snap.unit||"MWh",prepared:snap.prepared||"",designation:snap.designation||"",auditDate:snap.date||"",rows:rows,losses:loss,meterChanges:bays.flatMap(function(b){return (b.meterChanges||[]).filter(function(x){return String(x.when||"").slice(0,7)===month}).map(function(x){return [b.name,x.when,x.oldSerial,x.newSerial,x.oldI,x.newI,x.oldE,x.newE,x.oldIMF,x.newIMF,x.oldEMF,x.newEMF]})}),totalBays:bays.length,enteredBays:rows.length};
 }
 function updateKPIs(){
  var c=cur(),u=$("unit").value,ent=bays.filter(function(b){return c[b.id]}),ti=0,te=0;
@@ -1502,7 +1523,7 @@ function updateMonthlyBadge(month){
 }
 function renderMonthly(){var month=$("auditMonth").value||D().slice(0,7),m=monthlyData(month),u=$("unit").value;$("auditMonth").value=month;$("monthlyHeading").textContent="Monthly Energy Audit – "+month;
  $("monthlyStats").innerHTML=[["First audit date",m.audits.length?dmy(m.audits[0].date):"—"],["Last audit date",m.audits.length?dmy(m.audits[m.audits.length-1].date):"—"],["Audit days",m.audits.length],["Monthly Import",F(m.totals.i)+" "+u],["Monthly Export",F(m.totals.e)+" "+u],["Net Import − Export",F(m.totals.i-m.totals.e)+" "+u]].map(function(x){return'<div class="stat"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>'}).join("");
- $("monthlyBody").innerHTML=m.rows.map(function(r){return'<tr><td class="l">'+E(r.bay.name)+'</td><td>'+dmy(r.first)+'</td><td>'+dmy(r.last)+'</td><td>'+F(r.i.opening)+'</td><td>'+F(r.i.closing)+'</td><td>'+F(r.i.mf)+'</td><td>'+F(r.i.metered)+'</td><td>'+F(r.i.assessed)+'</td><td><b>'+F(r.i.total)+'</b></td><td>'+F(r.e.opening)+'</td><td>'+F(r.e.closing)+'</td><td>'+F(r.e.mf)+'</td><td>'+F(r.e.metered)+'</td><td>'+F(r.e.assessed)+'</td><td><b>'+F(r.e.total)+'</b></td><td>'+F(r.i.total-r.e.total)+'</td></tr>'}).join("")||'<tr><td colspan="16" class="l">No saved audits for this month.</td></tr>';
+ $("monthlyBody").innerHTML=m.rows.map(function(r){return'<tr><td class="l">'+E(r.bay.name)+'</td><td>'+dmy(r.first)+'</td><td>'+dmy(r.last)+'</td><td>'+F(r.i.opening)+'</td><td>'+F(r.i.closing)+'</td><td>'+mfTxt(r.i.mf)+'</td><td>'+F(r.i.metered)+'</td><td>'+F(r.i.assessed)+'</td><td><b>'+F(r.i.total)+'</b></td><td>'+F(r.e.opening)+'</td><td>'+F(r.e.closing)+'</td><td>'+mfTxt(r.e.mf)+'</td><td>'+F(r.e.metered)+'</td><td>'+F(r.e.assessed)+'</td><td><b>'+F(r.e.total)+'</b></td><td>'+F(r.i.total-r.e.total)+'</td></tr>'}).join("")||'<tr><td colspan="16" class="l">No saved audits for this month.</td></tr>';
  var replacements=[];m.rows.forEach(function(r){(r.replacements||[]).forEach(function(x){replacements.push([r.bay.name,x.when,x.oldSerial,x.newSerial,x.oldI,x.newI,x.oldE,x.newE,x.oldIMF,x.newIMF,x.oldEMF,x.newEMF])})});
  $("monthlyMeterChanges").innerHTML=replacements.map(function(x){return '<tr>'+x.map(function(v){return '<td>'+E(v)+'</td>'}).join('')+'</tr>'}).join('')||'<tr><td colspan="12" class="l mut">No meter replacement recorded for this month.</td></tr>';
  var c={};m.rows.forEach(function(r){var i=r.i,e=r.e;c[r.bay.id]={ip:0,ic:i.total,imf:1,ida:0,ep:0,ec:e.total,emf:1,eda:0}});$("monthlyLossBody").innerHTML=lossRowsFor(c).map(function(r){var d=r[1]-r[2];return'<tr><td class="l">'+r[0]+'</td><td>'+F(r[1])+'</td><td>'+F(r[2])+'</td><td>'+F(d)+'</td><td class="'+(r[1]>0&&d<0?"neg":"")+'">'+(r[1]?F(d/r[1]*100)+"%":"—")+'</td></tr>'}).join("");updateMonthlyBadge(month);drawTrend(month,m.audits);}
@@ -1515,7 +1536,7 @@ function drawTrend(month,audits){
  var surfCol=cs.getPropertyValue("--surface").trim()||"#ffffff";
  var impCol=cs.getPropertyValue("--chart-imp").trim()||"#125496";
  var expCol=cs.getPropertyValue("--chart-exp").trim()||"#0d9488";
- var ctx=cv.getContext("2d"),w=cv.width,h=cv.height;
+ var dpr=window.devicePixelRatio||1,w=cv.clientWidth||1200,h=cv.clientHeight||340;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);var ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);
  ctx.clearRect(0,0,w,h);
  ctx.font="600 13px Inter,Segoe UI,Arial,sans-serif";
  if(!audits.length){
@@ -1591,16 +1612,22 @@ function cloudJsonp(action){
   document.head.appendChild(script);
  });
 }
-function cloudPost(payload){
+var cloudChain=Promise.resolve(),cloudPending={};
+function cloudPost(payload){var key=payload&&payload.action==="saveDaily"&&payload.audit?"daily:"+payload.audit.date:(payload&&payload.action==="saveMonthly"&&payload.monthly?"monthly:"+payload.monthly.month:(payload&&payload.action==="saveSettings"?"settings":""));
+ if(key&&cloudPending[key]){cloudPending[key].payload=payload;return cloudPending[key].promise}
+ var item={payload:payload};
+ item.promise=new Promise(function(resolve,reject){cloudChain=cloudChain.then(function(){if(key&&cloudPending[key]===item)delete cloudPending[key];return cloudPostNow(item.payload).then(resolve,reject)}).then(function(){return new Promise(function(r){setTimeout(r,700)})})});
+ if(key)cloudPending[key]=item;return item.promise}
+function cloudPostNow(payload){
  var c=cloudConfig();if(!c.url||!c.key)return Promise.reject(new Error("Enter the Web App URL and shared access key in Setup."));
  payload.token=c.key;
  return new Promise(function(resolve,reject){
   var frame=document.createElement("iframe"),form=document.createElement("form"),name="warudCloudFrame"+Date.now();
   frame.name=name;frame.style.display="none";form.style.display="none";form.method="POST";form.action=c.url;form.target=name;
-  var inp=document.createElement("input");inp.type="hidden";inp.name="payload";inp.value=JSON.stringify(payload);form.appendChild(inp);
+  var inp=document.createElement("input");inp.type="hidden";inp.name="payload";payload.requestId=name;inp.value=JSON.stringify(payload);form.appendChild(inp);
   var finished=false,timer=setTimeout(function(){finish(new Error("Save was submitted, but no confirmation was received. Check the Google Sheet before retrying."))},25000);
   function finish(err,data){if(finished)return;finished=true;clearTimeout(timer);window.removeEventListener("message",onMsg);form.remove();frame.remove();err?reject(err):resolve(data)}
-  function onMsg(ev){var d=ev.data;if(d&&d.type==="WARUD_EA_CLOUD"){if(d.ok)finish(null,d);else finish(new Error(d.error||"Google Sheets rejected the save."))}}
+  function onMsg(ev){var d=ev.data;if(d&&d.requestId&&d.requestId!==name)return;if(d&&d.type==="WARUD_EA_CLOUD"){if(d.ok)finish(null,d);else finish(new Error(d.error||"Google Sheets rejected the save."))}}
   window.addEventListener("message",onMsg);document.body.appendChild(frame);document.body.appendChild(form);form.submit();
  });
 }
@@ -1691,8 +1718,8 @@ var ACT={
   if(btn)btn.textContent=isOpen?"Hide ▴":"Details ▾";
  },
  saveAll:function(){if(!D()){status("Choose an audit date.");return}var snap=persist();renderAll();status("Audit saved locally for "+dmy(D()));if(cloudReady())cloudSaveDaily(snap,false,null)},
- saveBay:function(){saveBay(false)},saveNext:function(){saveBay(true)},clearBay:function(){var b=bay();if(b){delete cur()[b.id];persist()}loadBay();renderAll()},
- edit:function(id){$("bay").value=id;loadBay();window.scrollTo(0,0)},
+ saveBay:function(){saveBay(false)},saveNext:function(){saveBay(true)},clearBay:function(){var b=bay();if(b&&cur()[b.id]&&!activeEdit){status("This bay is already saved. Press Edit before clearing or changing it.");return}if(b){delete cur()[b.id];persist()}activeEdit=false;loadBay();renderAll()},
+ edit:function(id){$("bay").value=id;loadBay(true);window.scrollTo(0,0)},
  tab:function(id){show(id)},
  printComplete:function(){printComplete()},excelComplete:function(){excelComplete()},
  monthlyGenerate:function(){renderMonthly();updateKPIs();status("Monthly report generated.")},
